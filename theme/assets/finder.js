@@ -132,17 +132,23 @@ const init = async (root) => {
   const list = root.querySelector('[data-rf-steps]'), also = root.querySelector('[data-rf-also]');
   const hero = root.querySelector('[data-rf-hero]'), why = root.querySelector('[data-rf-why]');
   let answered = null;
-  // one sentence from the chosen steps and the visitor's answers, in routine order (wording from the pack benefits)
+  // One personal sentence (DECISIONS 392): an opening that fits (one step, the complete routine, or a simple
+  // routine; no "gentle" wording, which would read as a sensitivity claim) and what the chosen products do for HER answers, each benefit once, in routine order. Built only from
+  // the products she keeps ticked, so it never names a benefit of a product she removed. Wording follows the packs.
   const sentence = () => {
-    const a = answered || {}, C = new Set(a.concerns || []);
-    const oily = a.type === 'oily' || a.type === 'combination' || a.acne === 'yes';
-    const dry = a.type === 'dry' || a.type === 'very_dry';
-    const pick = { 1: oily ? '1_oil' : '1', 2: C.has('tone') || C.has('marks') ? '2_tone' : oily || C.has('oil') ? '2_oil' : '2_hydra', 3: C.has('barrier') ? '3_barrier' : C.has('dehydration') || dry ? '3_hydra' : '3', 4: '4' };
-    const parts = chosen.map((s) => S.why[pick[s]]).filter(Boolean);
+    const a = answered || {}, C = new Set(a.concerns || []), X = S.sx || {};
+    const oily = a.type === 'oily' || a.type === 'combination' || a.acne === 'yes' || C.has('oil');
+    const dry = a.type === 'dry' || a.type === 'very_dry' || C.has('dehydration');
+    const want = { 1: oily ? 'oil' : 'gentle', 2: C.has('tone') || C.has('marks') ? 'tone' : oily ? 'oil' : 'hydra', 3: C.has('barrier') ? 'barrier' : dry ? 'hydra' : 'moist', 4: 'spf' };
+    const out = [];
+    chosen.forEach((s) => { const k = want[s]; if (k && !out.includes(k)) out.push(k); });
+    if (out.includes('hydra') && out.includes('moist')) out.splice(out.indexOf('moist'), 1);
+    const parts = out.map((k) => X[k]).filter(Boolean);
     if (!parts.length) return '';
-    if (ar) return parts.map((x, k) => (k ? S.and + x : x)).join('، ') + '.';
-    const t = parts.length > 1 ? parts.slice(0, -1).join(', ') + ` ${S.and} ` + parts.at(-1) : parts[0];
-    return t[0].toUpperCase() + t.slice(1) + '.';
+    const open = chosen.length === 1 ? X.open_one : !answered && chosen.length === 4 ? X.open_full : X.open;
+    if (ar) return `${open} ${parts.map((x, k) => (k ? S.and + x : x)).join('، ')}.`;
+    const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ` ${S.and} ` + parts.at(-1) : parts[0];
+    return `${open} ${list}.`;
   };
   const result = (full) => {
     const a = answers();

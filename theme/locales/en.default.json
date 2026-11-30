@@ -803,15 +803,15 @@
     "items": {
       "order": {
         "q": "What order should I use them in?",
-        "a": "Morning: Cleanse → Treat → Moisturize → Protect. Evening: Cleanse → Treat → Moisturize."
+        "a": "Morning: Cleanse → Treat → Moisturize → Protect. Evening: Cleanse → Treat → Moisturize. Use only the steps that are part of your routine."
       },
       "am_pm": {
         "q": "Can I use the products morning and night?",
-        "a": "The cleanser, serum and moisturizer are used morning and night. The sunscreen is a morning step."
+        "a": "The cleanser, serum and moisturizer are made for morning and night. Sunscreen is the last step of your morning routine. Follow the directions on each pack and adjust to how your skin feels."
       },
       "reapply": {
         "q": "How often should I reapply sunscreen?",
-        "a": "Every 2 hours, as the pack directs, to keep your protection going."
+        "a": "Every 2 hours, as the pack directs, especially when you’re out in the sun."
       },
       "inci": {
         "q": "Where can I see the full ingredient list?",
@@ -855,7 +855,7 @@
       },
       "spf_last": {
         "q": "Where does sunscreen go in my routine?",
-        "a": "Last, every morning, after your moisturizer. Reapply every 2 hours, as the pack directs."
+        "a": "Last step of your morning routine, after your moisturizer."
       },
       "set_full_size": {
         "q": "Are the products in a set full-size?",
@@ -871,7 +871,7 @@
       },
       "all_four": {
         "q": "Do I need all four products?",
-        "a": "Not necessarily. You can start with one product or build your routine step by step. All four are designed to work together if you want the complete routine."
+        "a": "Not necessarily. Start with what your skin needs and build from there. All four are made to work together if you want the complete routine."
       },
       "delivery_free": {
         "q": "Is delivery free?",
@@ -1311,26 +1311,26 @@
     "title": "Your routine, in 30 seconds.",
     "intro": "Four quick questions. Then your routine, step by step: what each product does for your skin, and why we chose it.",
     "no_js": "The skin check needs JavaScript.",
-    "start": "Let’s find my routine",
+    "start": "Find my routine",
     "next": "Next",
     "back": "Back",
     "see": "Show my routine",
     "progress": "{{ n }} of {{ total }}",
-    "choose_any": "Choose any, or none.",
+    "choose_any": "Choose as many as you like, or skip this question.",
     "q": {
-      "type": "How does your skin feel by midday, with nothing on it?",
+      "type": "How does your skin usually feel by midday, without any products on?",
       "react": "How does your skin react to new products?",
       "acne": "Do you get breakouts?",
-      "concerns": "What would you like help with?"
+      "concerns": "What would you like to focus on?"
     },
     "a": {
       "type_oily": "Shiny all over",
       "type_oily_d": "Oily",
-      "type_combination": "Shiny on the forehead, nose and chin",
+      "type_combination": "Shiny around my forehead, nose and chin",
       "type_combination_d": "Combination",
-      "type_normal": "Comfortable, neither shiny nor tight",
+      "type_normal": "Comfortable, neither oily nor tight",
       "type_normal_d": "Normal",
-      "type_dry": "A little tight or dull",
+      "type_dry": "Slightly tight or dry",
       "type_dry_d": "Mildly dry",
       "type_very_dry": "Very tight, rough or flaky",
       "type_very_dry_d": "Very dry",
@@ -1343,11 +1343,11 @@
       "acne_yes": "Often",
       "acne_yes_d": "Acne-prone",
       "concerns_oil": "Excess oil and shine",
-      "concerns_tone": "Uneven-looking tone",
+      "concerns_tone": "Uneven skin tone",
       "concerns_marks": "Dark spots and post-blemish marks",
       "concerns_dehydration": "Dehydration",
-      "concerns_dehydration_d": "Tight or dull, even if oily",
-      "concerns_barrier": "Barrier support",
+      "concerns_dehydration_d": "Even if your skin is oily",
+      "concerns_barrier": "Supporting my skin barrier",
       "concerns_spf": "Daily sun protection"
     },
     "result_title": "Here’s where we’d start.",
@@ -1357,30 +1357,30 @@
     "total": "Total",
     "add_items": "Add {{ count }} to bag",
     "add_one": "Add to bag",
-    "add_set": "Add {{ set }}",
-    "add_separately": "Add them separately",
+    "add_set": "Add {{ set }} to bag",
+    "add_separately": "Add products individually",
     "set_title": "Same products, as a set",
-    "set_text": "{{ set }} holds exactly these products: {{ price }} instead of {{ singles }}.",
+    "set_text": "Your routine, in one set: these exact products in {{ set }} for {{ price }} instead of {{ singles }}.",
     "nothing": "Choose at least one",
     "reasons": {
-      "cleanser_oil": "Zinc PCA with glycerin and panthenol: a daily cleanse for excess oil.",
-      "cleanser_daily": "Glycerin, panthenol and aloe vera alongside the cleansers, for everyday cleansing.",
-      "serum_oil": "Niacinamide is relevant to excess oil.",
-      "serum_tone": "Niacinamide and tranexamic acid are relevant to uneven tone and the look of dark spots.",
-      "serum_hydra": "Glycerin, sodium hyaluronate and panthenol for hydration.",
+      "cleanser_oil": "Helps remove excess oil, with glycerin and panthenol to help maintain hydration.",
+      "cleanser_daily": "Made for everyday cleansing, with glycerin, panthenol and aloe vera.",
+      "serum_oil": "Niacinamide helps control excess oil and the look of shine.",
+      "serum_tone": "Niacinamide and tranexamic acid help even skin tone and the look of dark spots.",
+      "serum_hydra": "Glycerin, sodium hyaluronate and panthenol help keep skin hydrated.",
       "cream_daily": "Ceramides, squalane and glycerin for everyday moisture.",
-      "cream_barrier": "Ceramides NP, AP and EOP with cholesterol and squalane for barrier support.",
-      "cream_hydra": "Glycerin, sodium hyaluronate and sodium PCA for hydration.",
-      "cream_oil": "Zinc PCA and niacinamide in a lightweight cream.",
-      "spf_daily": "SPF 50+ as the last step every morning."
+      "cream_barrier": "Ceramides, cholesterol and squalane help strengthen the skin barrier.",
+      "cream_hydra": "Glycerin, sodium hyaluronate and sodium PCA help keep skin hydrated.",
+      "cream_oil": "Lightweight moisture with niacinamide and zinc PCA to help control excess oil.",
+      "spf_daily": "SPF 50+ to finish your morning routine."
     },
     "notes": {
-      "tight": "Only if it doesn't leave your skin feeling tight.",
-      "with_moisturiser": "Best used with a moisturizer.",
-      "not_replace": "Adds hydration, but doesn't replace a moisturizer.",
+      "tight": "Use only if your skin feels comfortable after cleansing.",
+      "with_moisturiser": "Best paired with a moisturizer.",
+      "not_replace": "Adds hydration, but doesn’t replace your moisturizer.",
       "not_acne": "Not a treatment for active acne.",
-      "richer": "Very dry skin may need a richer moisturizer as well.",
-      "spf_tone": "Daily sun protection is an important part of any routine for uneven tone.",
+      "richer": "Very dry skin may need a richer moisturizer.",
+      "spf_tone": "Daily sun protection is especially important when you’re working on uneven tone.",
       "patch": "Introduce it slowly and patch test first."
     },
     "guidance_title": "Let's go gently",
@@ -1388,11 +1388,11 @@
     "browse": "Browse the products",
     "restart": "Start again",
     "change": "Change answers",
-    "disclaimer": "Suggestions are based on our ingredients, not a diagnosis, and can't guarantee how your skin will react. Patch test anything new. Not a medical treatment.",
+    "disclaimer": "These recommendations are based on your answers and our formulations. They’re skincare guidance, not a medical diagnosis or treatment. Every skin is different, so patch test new products first.",
     "cta_sets": "Not sure which set? Take the 30-second quiz",
     "cta_product": "Not sure it suits your skin? Find your routine in 30 seconds",
     "result_text": "In the order you use them. Each step shows what it does for your skin and why we chose it.",
-    "for_label": "Helps with",
+    "for_label": "Your skin goals",
     "chips": {
       "oil": "Excess oil",
       "tone": "Uneven tone",
@@ -1402,8 +1402,8 @@
       "spf": "Sun protection"
     },
     "complete_title": "Complete your routine",
-    "complete_text": "Add {{ product }} and all four come as {{ set }}: {{ extra }} more, instead of {{ single }} on its own.",
-    "complete_cta": "Add {{ product }} to my routine"
+    "complete_text": "Complete your routine. Add {{ product }} and get all four in {{ set }} for just {{ extra }} more, instead of {{ single }} on its own.",
+    "complete_cta": "Complete my routine"
   },
   "pdp2": {
     "helps_with": "Helps with",
@@ -1640,28 +1640,28 @@
   },
   "finder": {
     "eyebrow": "Find your routine",
-    "title": "Three questions. Your routine.",
-    "skip": "Just show me the full routine",
+    "title": "Good skincare starts with you.",
+    "skip": "Explore the full routine",
     "morning": "Morning",
     "night": "Night",
-    "intro": "Three quick questions. Then your routine, with what each step does for your skin.",
+    "intro": "Tell us a little about your skin. Three quick questions, and we’ll help you find a routine that makes sense for you.",
     "q_more": "Anything else we should know?",
     "more_breakouts": "I get breakouts",
     "more_sensitive": "My skin is sensitive",
-    "made_for": "Made for",
-    "skin": "{{ type }} skin",
+    "made_for": "Your skin",
+    "skin": "{{ type }}",
     "breakouts": "Breakout-prone",
     "sensitive": "Sensitive",
-    "save": "You save {{ amount }}",
-    "gentle": "If your skin is sensitive, introduce new products one at a time and patch test each one first. If your skin is broken or irritated right now, let it settle before you begin.",
-    "more_rx": "Using prescription skincare or acne medication",
+    "save": "Save {{ amount }}",
+    "gentle": "If your skin is sensitive, take it slow: introduce one new product at a time and patch test each one first. If your skin is irritated or broken right now, give it time to recover before you start anything new.",
+    "more_rx": "I’m using prescription skincare or acne medication",
     "more_none": "None of these",
-    "choose_any": "Choose any that apply.",
+    "choose_any": "Select all that apply.",
     "before": "Before you start",
-    "rx_note": "Using prescription skincare or acne medication: check with your dermatologist before adding these, and introduce them one at a time.",
+    "rx_note": "Already using prescription skincare or acne medication? Check with your dermatologist before adding new products, and introduce them one at a time.",
     "remove": "Remove",
     "add": "Add",
-    "complete_short": "Add {{ product }}: {{ set }} for {{ extra }} more",
+    "complete_short": "Complete my routine: {{ set }} for {{ extra }} more",
     "why_1_oil": "cleanse away excess oil",
     "why_1": "cleanse gently",
     "why_2_tone": "even out tone with the serum",
@@ -1675,7 +1675,19 @@
     "step_of": "{{ n }} of {{ total }}",
     "adj_sensitive": "sensitive",
     "adj_breakouts": "breakout-prone",
-    "why_this": "Why this?"
+    "why_this": "Why this?",
+    "s": {
+      "open": "A simple routine to help",
+      "open_one": "One step to help",
+      "open_full": "The complete routine to help",
+      "gentle": "keep skin clean and fresh",
+      "oil": "keep excess oil in check",
+      "tone": "even out your skin tone",
+      "hydra": "keep skin hydrated",
+      "moist": "keep skin moisturized",
+      "barrier": "strengthen your skin barrier",
+      "spf": "protect your skin from the sun every day"
+    }
   },
   "creator_kit": {
     "title": "Creator kit",
