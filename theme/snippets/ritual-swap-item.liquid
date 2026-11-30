@@ -7,7 +7,11 @@
   assign rsi_n = swap[2] | plus: 0
   assign rsi_p = all_products[rsi_handles[rsi_n]]
   assign rsi_full = 'bundles.names.the-full-ritual' | t | replace: '&amp;', '&'
-  assign rsi_step = rsi_p.metafields.bts.step_label.value | default: rsi_p.title
+  assign rsi_short_key = 'shop_menu.short.' | append: rsi_p.handle
+  assign rsi_step = rsi_short_key | t | downcase
+  if rsi_step contains 'ranslation missing'
+    assign rsi_step = rsi_p.metafields.bts.step_label.value | default: rsi_p.title
+  endif
   assign rsi_extra = swap[3] | plus: 0
   assign rsi_single = swap[4] | plus: 0
   assign rsi_key = 'bts-' | append: rsi_p.handle | append: '-studio.jpg'

@@ -2742,3 +2742,6 @@ Source of truth for the live text: locales `creators.*`, `faq.items.cr_*`. Summa
 - Offer: 10% customer discount and 10% commission are approved for now (may change before launch). Arabic commission wording: "على كل عملية شرا بكودك" (not the legal-sounding "المستوفية للشروط").
 - Every applicant gets a reply within 7 days (owner confirmed), so the confirmation promises that.
 - FAQ refill answer: "as we agree together" (there is no public program-terms page).
+
+## Appendix: Round A system copy (owner's brief + nine adjustments, 30 Nov 2026; DECISIONS 400)
+The live text is in `theme/locales/*.json` under `announcement.*`, `cart.*`, `bundle_offer.*`, `shop_menu.*`, `welcome.*`, `newsletter.*`, `footer.*`. Adjustments to the brief are listed in DECISIONS 400. Order-note hint has no gift message (owner: not offered).

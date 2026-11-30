@@ -83,7 +83,7 @@
   "footer": {
     "title": "Footer",
     "tagline": "fresh skin. always.",
-    "description": "Made in Egypt for the days that don’t slow down. Four essentials to cleanse, treat, moisturize and protect, from the first sun to the second.",
+    "description": "Made in Egypt for life here. Thoughtful formulas, four everyday essentials and skincare that fits the days you actually have.",
     "headings": {
       "shop": "Shop",
       "learn": "Learn",
@@ -111,13 +111,13 @@
   },
   "newsletter": {
     "heading": "Hear it first",
-    "text": "Launches, routines and skin notes, straight to your inbox. No spam.",
-    "success": "You’re in. Watch your inbox.",
+    "text": "New launches, skincare advice and notes worth reading.",
+    "success": "You’re on the list. See you in your inbox.",
     "email_label": "Email address",
     "submit": "Sign up",
-    "consent": "By signing up you agree to receive emails from Between Two Suns. Unsubscribe any time.",
+    "consent": "By signing up, you agree to receive emails from Between Two Suns. You can unsubscribe at any time.",
     "offer_heading": "Something good for your first order.",
-    "offer_text": "Get {{ amount }} off your first order, plus skincare advice, new launches and the occasional note worth opening.",
+    "offer_text": "Enjoy {{ amount }} off your first order, plus skincare advice, new launches and the occasional note worth opening.",
     "offer_submit": "Get {{ amount }} off",
     "offer_success": "You’re in. Your welcome offer is ready."
   },
@@ -518,21 +518,21 @@
     "count_label": "Bag ({{ count }})",
     "title": "Your bag",
     "empty_title": "Your bag is empty",
-    "empty_text": "Start with one essential or find a routine that works for you.",
+    "empty_text": "Start with the essentials, or find a routine that feels right for your skin.",
     "shop_routine": "Shop the routine",
     "routine_progress": "Your routine",
     "decrease": "Decrease quantity of {{ product }}",
     "increase": "Increase quantity of {{ product }}",
     "quantity_for": "Quantity of {{ product }}",
     "remove": "Remove",
-    "complete_routine": "Complete your routine",
+    "complete_routine": "Add to your routine",
     "add_item": "Add {{ product }} to bag",
     "subtotal": "Subtotal",
     "taxes_included": "Taxes included.",
     "taxes_excluded": "Taxes calculated at checkout.",
-    "shipping_at_checkout": "Shipping calculated at checkout.",
-    "shipping_free": "Standard delivery is free.",
-    "shipping_free_remote": "Remote areas: {{ amount }} delivery.",
+    "shipping_at_checkout": "Delivery calculated at checkout.",
+    "shipping_free": "Free delivery to standard areas.",
+    "shipping_free_remote": "Remote area delivery: {{ amount }}.",
     "cod_available": "Cash on delivery available at checkout.",
     "checkout": "Check out",
     "view_cart": "View bag",
@@ -542,28 +542,31 @@
     "total": "Total",
     "continue": "Continue shopping",
     "tier_next": "Add {{ count }} more to save {{ pct }}%",
-    "tier_reached": "You’re saving {{ pct }}% on your routine",
-    "tier_items": "{{ count }} items",
+    "tier_reached": "You’re saving {{ pct }}% on this order",
+    "tier_items": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
     "tier_items_plus": "{{ count }}+ items",
-    "ship_remaining": "You’re {{ amount }} away from free standard delivery",
-    "ship_unlocked": "You’ve unlocked free standard delivery",
-    "ship_label": "Progress to free delivery",
+    "ship_remaining": "You’re {{ amount }} away from free standard delivery.",
+    "ship_unlocked": "Your order qualifies for free standard delivery.",
+    "ship_label": "Progress towards free standard delivery",
     "added_short": "Added",
     "routine_count": "{{ count }} of 4 steps",
     "add_short": "Add",
-    "routine_complete": "Your routine is complete",
-    "added_steps": "{{ count }} steps of your routine",
-    "routine_missing": "Tap a missing step to add it. Each one does a different job.",
+    "routine_complete": "All four steps, together",
+    "added_steps": "{{ count }} steps in your bag",
+    "routine_missing": "Tap a step to add it. Each one has a different purpose.",
     "in_bag": "In your bag",
     "summary": "Order summary",
     "you_save": "You save",
     "add_note": "Add a note to your order",
-    "note_placeholder": "Delivery instructions, a gift message…",
+    "note_placeholder": "Delivery instructions or anything we should know…",
     "secure": "Secure checkout",
     "view_full": "View full bag",
     "swap_title": "Switch to {{ bundle }}",
-    "swap_text": "Add {{ product }} for {{ amount }} instead of {{ single }}",
-    "swap_cta": "Switch for {{ amount }}"
+    "swap_text": "Add the {{ product }} for just {{ amount }} more, instead of {{ single }} on its own.",
+    "swap_cta": "Switch to the set"
   },
   "pages": {
     "contact": {
@@ -1098,17 +1101,17 @@
     "stock_heading": "Stock up"
   },
   "welcome": {
-    "eyebrow": "Welcome to the list",
+    "eyebrow": "A little something to get you started",
     "heading": "{{ amount }} off your first order",
-    "text": "Launch news and skin notes for changing weather. Your code appears here the moment you sign up.",
+    "text": "Skincare notes and new launches, straight to your inbox. Your code appears as soon as you sign up.",
     "submit": "Get my code",
     "success_eyebrow": "You’re on the list",
-    "success_heading": "Here’s your {{ amount }} off",
-    "copy": "Copy",
+    "success_heading": "Your {{ amount }} off is ready",
+    "copy": "Copy code",
     "copied": "Copied",
     "apply": "Apply to my bag",
-    "applied": "Applied. You’ll see it at checkout",
-    "terms": "One use per customer. {{ minimum }} minimum. Not valid on Stock-Up packs. Can’t be combined with other product discounts."
+    "applied": "Saved for checkout",
+    "terms": "One use per customer. Minimum order: {{ minimum }}. Excludes Stock-Up packs. Can’t be combined with other discounts."
   },
   "creators": {
     "eyebrow": "Creators",
@@ -1297,9 +1300,9 @@
     "heat_tag": "Strong sun"
   },
   "bundle_offer": {
-    "complete": "Complete the routine",
-    "stock": "Stock up",
-    "this_one": "(this one)"
+    "complete": "Complete your routine",
+    "stock": "Get two",
+    "this_one": "(this product)"
   },
   "reviews": {
     "eyebrow": "Reviews",
@@ -1792,13 +1795,13 @@
   "shop_menu": {
     "shop_all": "Shop all products",
     "pick": "Our pick",
-    "all_four": "All four steps, morning + night",
-    "empty_lead": "Start with the whole routine, or one step.",
-    "finder": "Not sure? Find your routine in 30 seconds",
+    "all_four": "Four essentials for your daily routine",
+    "empty_lead": "Start with one essential or explore the full routine.",
+    "finder": "Find your routine in three questions",
     "short": {
       "daily-reset-cleanser": "Cleanser",
       "clarity-serum": "Serum",
-      "daily-barrier-moisturizing-cream": "Cream",
+      "daily-barrier-moisturizing-cream": "Moisturizer",
       "daily-defense-sunscreen-spf-50": "Sunscreen"
     },
     "cod_short": "Cash on delivery available",
