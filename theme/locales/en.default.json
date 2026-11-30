@@ -579,7 +579,7 @@
       "way_email": "Email us",
       "way_wa": "Chat with us",
       "way_ig": "Send a DM",
-      "way_hours": "Sunday to Thursday, 9:00–18:00 Egypt time",
+      "way_hours": "Sunday–Thursday, 9 AM–6 PM (Egypt time)",
       "way_faq": "Quick answers",
       "way_faq_sub": "Routine, products, sets and delivery",
       "way_creators": "Creators",
@@ -900,7 +900,7 @@
       },
       "delivery_time": {
         "q": "How long does delivery take?",
-        "a": "Cairo and Giza: {{ main }} business days. Other governorates: {{ other }} business days. Business days are Sunday to Thursday, excluding public holidays. These are estimates, not guarantees."
+        "a": "Cairo and Giza: {{ main }} business days. Other governorates: {{ other }} business days. Business days are Sunday to Thursday, excluding public holidays. Delivery times are estimated and may vary."
       },
       "delivery_cost": {
         "q": "How much is delivery?",
@@ -913,7 +913,7 @@
       },
       "cod": {
         "q": "Can I pay cash on delivery?",
-        "a": "Yes. Cash on delivery is available at no extra charge. Please have the exact amount ready for the courier."
+        "a": "Yes. Where available, cash on delivery carries no additional charge. Please have the exact amount ready for the courier."
       },
       "sensitive": {
         "q": "Are the products suitable for sensitive skin?",
@@ -1743,7 +1743,7 @@
     "creators_text": "Creator applications have their own short form on the Creators page, so they reach the right person.",
     "creators_cta": "Apply on the Creators page",
     "done_title": "Thanks, we’ve got it.",
-    "done_text": "We'll reply by email within one working day (Sunday to Thursday, 9:00–18:00 Egypt time).",
+    "done_text": "We’ll reply by email within one working day (Sunday–Thursday, 9 AM–6 PM (Egypt time)).",
     "done_shop": "Shop the sets",
     "done_finder": "Find your routine in 30 seconds"
   },
@@ -1761,32 +1761,32 @@
     "eyebrow": "Help",
     "nav": "Help pages",
     "toc": "On this page",
-    "how": "How it works",
+    "how": "How returns work",
     "shipping": {
-      "lead": "What delivery costs, how long it takes and how to track it.",
+      "lead": "Everything you need to know about delivery, from placing your order to receiving it.",
       "f1": "Free delivery",
-      "f1_sub": "On orders of {{ amount }} or more, in standard areas",
+      "f1_sub": "On orders of {{ amount }} or more to standard delivery areas.",
       "f2": "{{ days }} business days",
-      "f2_sub": "Cairo & Giza. Other governorates: {{ days }} business days",
+      "f2_sub": "Cairo & Giza. Other governorates: {{ days }} business days.",
       "f3_cod": "Cash on delivery",
-      "f3_cod_sub": "No extra charge",
-      "f3_dmg": "Damaged or wrong?",
-      "f3_dmg_sub": "We replace or refund it, with no shipping cost to you"
+      "f3_cod_sub": "No additional fees.",
+      "f3_dmg": "Something not right?",
+      "f3_dmg_sub": "Received a damaged or incorrect product? We’ll arrange a replacement or refund at no additional shipping cost."
     },
     "returns": {
-      "lead": "How to return something, and how your refund reaches you.",
+      "lead": "Everything you need to know about returns, replacements and refunds.",
       "f1": "14 days",
-      "f1_sub": "To return unopened products in their original sealed packaging",
-      "f2": "No cost to you",
-      "f2_sub": "For damaged, defective or wrong products",
+      "f1_sub": "To return eligible, unopened products in their original sealed packaging.",
+      "f2": "No extra cost",
+      "f2_sub": "For damaged, defective or incorrect products.",
       "f3": "Your refund",
-      "f3_sub": "Back to your card. Cash orders: by InstaPay or another way we agree",
-      "s1_t": "Email us",
-      "s1_d": "With your order number and the items you'd like to return.",
-      "s2_t": "We send instructions",
-      "s2_d": "We reply with how to send it back.",
-      "s3_t": "You're refunded",
-      "s3_d": "Once it reaches us and is checked. Your bank may take a few extra days."
+      "f3_sub": "Back to your original payment method. For cash orders, via InstaPay or another agreed method.",
+      "s1_t": "Get in touch",
+      "s1_d": "Email us with your order number and the products you’d like to return.",
+      "s2_t": "We’ll guide you",
+      "s2_d": "We’ll send you the next steps to arrange your return.",
+      "s3_t": "Receive your refund",
+      "s3_d": "Once we’ve received and checked your return, we’ll process your refund. Your payment provider may take a few additional days."
     }
   },
   "shop_menu": {
