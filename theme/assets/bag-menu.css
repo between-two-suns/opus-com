@@ -193,3 +193,7 @@
 .swap__offer strong { font-weight: 800; white-space: nowrap; }
 .swap__single { font-size: 12.5px; line-height: 1.3; color: color-mix(in srgb, var(--c-ink) 62%, transparent); }
 :root .cart-upsell__item--swap .swap__btn { grid-column: 1 / -1; inline-size: 100%; justify-content: center; min-block-size: 44px; }
+/* Arabic: taller lines for joined script, numbers sit on the same baseline as the words. */
+:lang(ar) .swap__title { font-size: 16px; line-height: 1.45; }
+:lang(ar) .swap__offer { font-size: 15px; line-height: 1.6; }
+:lang(ar) .swap__single { font-size: 13px; line-height: 1.6; }

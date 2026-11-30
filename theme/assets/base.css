@@ -1516,3 +1516,12 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
 
 /* Bag: even line breaks for the delivery line and the "Our pick" line (no single word left alone). */
 .incentive__msg, .cart-drawer strong + em { text-wrap: balance; }
+
+/* Arabic on the welcome card (DECISIONS 402): numbers from the Arabic-friendly sans (the display face has none, so
+   "75" fell back to the narrow Latin display font), no tracking on joined letters, Arabic line heights. */
+:lang(ar) .welcome__title { font-family: var(--font-sans); font-weight: 800; letter-spacing: 0; line-height: 1.3; font-size: clamp(27px, 7.4vw, 32px); }
+:lang(ar) .welcome__text { font-size: 15.5px; line-height: 1.65; }
+:lang(ar) .welcome__terms { font-size: 13px; line-height: 1.7; }
+:lang(ar) .welcome__form .t-eyebrow { font-size: 15px; }
+.welcome__nb { white-space: nowrap; }
+.welcome__line { display: block; }
