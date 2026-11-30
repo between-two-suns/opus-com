@@ -25,8 +25,14 @@
       }
     },
     "story": {
-      "type": "about-story7",
-      "settings": {}
+      "type": "about-story-art",
+      "settings": {
+        "art": "shopify://shop_images/bts-about-woman-cutout.png",
+        "art_bg": "mint",
+        "highlight": "sky",
+        "mark_colour": "ink",
+        "art_mark": "icon"
+      }
     }
   },
   "order": [
