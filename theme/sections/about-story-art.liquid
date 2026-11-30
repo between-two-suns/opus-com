@@ -34,6 +34,17 @@
   [dir='rtl'] .ab8__woman { transform: scaleX(-1); }
   .ab8__word { position: absolute; z-index: 4; inset-block-end: var(--word-y, 8cqi); inset-inline-end: 3cqi; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 52cqi; line-height: .8; letter-spacing: -.01em; color: var(--art-ink); }
   :lang(ar) .ab8__word { font-family: var(--font-sans); font-weight: 800; font-size: 31cqi; line-height: 1.25; inset-block-end: 5cqi; }
+
+  /* Masthead layering (DECISIONS 405 v4): the big word behind her, high on the card like a magazine title; her hair and
+     face sit over its lower half. Kicker small above it, the mark in the top end corner. */
+  .ab8__card[data-layout='mast'] .ab8__woman { block-size: 71%; inset-inline-end: -13cqi; }
+  .ab8__card[data-layout='mast'] .ab8__word { z-index: 1; inset-block-end: auto; inset-block-start: 15cqi; inset-inline-start: 5cqi; inset-inline-end: auto; font-size: 62cqi; line-height: .78; letter-spacing: -.02em; }
+  .ab8__card[data-layout='mast'] .ab8__kicker { z-index: 3; inset-block-start: 6.5cqi; font-size: 7cqi; max-inline-size: none; white-space: nowrap; }
+  .ab8__card[data-layout='mast'] .ab8__logo { inset-inline-start: auto; inset-inline-end: 7cqi; inset-block-start: 6.5cqi; inline-size: 7.5cqi; color: var(--mark-c, var(--c-ink)); }
+  :lang(ar) .ab8__card[data-layout='mast'] .ab8__word { font-size: 40cqi; line-height: 1.1; inset-block-start: 15cqi; }
+  :lang(ar) .ab8__card[data-layout='mast'] .ab8__kicker { font-size: 6.5cqi; inset-block-start: 5cqi; }
+  .ab8__card[data-mark-c='white'] { --mark-c: #fff; }
+  .ab8__card[data-mark-c='sky'] { --mark-c: var(--art-ink); }
   @media (min-width: 990px) {
     .ab8__hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: center; }
     .ab8__text .ab7__q { font-size: clamp(48px, 4.7vw, 80px); }
@@ -117,7 +128,7 @@
 </style>
 <section class="ab7" aria-labelledby="Ab7-{{ section.id }}">
   <div class="container ab8__hero" data-hl="{{ section.settings.highlight | default: 'green' }}">
-    <figure class="ab8__card" data-bg="{{ section.settings.art_bg | default: 'mint' }}" data-r style="margin: 0;">
+    <figure class="ab8__card" data-layout="mast" data-mark-c="{{ section.settings.mark_colour | default: 'ink' }}" data-bg="{{ section.settings.art_bg | default: 'mint' }}" data-r style="margin: 0;">
       {%- unless section.settings.art_mark == 'none' -%}<span class="ab8__logo" aria-hidden="true">{% render 'logo', variant: 'icon' %}</span>{%- endunless -%}
       <p class="ab8__kicker" aria-hidden="true">{{ 'about8.art_kicker' | t }}</p>
       {%- assign art = section.settings.art | default: images['bts-about-woman-cutout.png'] -%}
@@ -187,6 +198,7 @@
     { "type": "image_picker", "id": "art", "label": "Artwork cutout (transparent PNG)" },
     { "type": "select", "id": "art_mark", "label": "Mark on the artwork", "default": "icon", "options": [ { "value": "icon", "label": ")( mark" }, { "value": "none", "label": "None" } ] },
     { "type": "select", "id": "highlight", "label": "\"felt like us?\" colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Sky blue" } ] },
+    { "type": "select", "id": "mark_colour", "label": "Mark colour", "default": "ink", "options": [ { "value": "ink", "label": "Navy" }, { "value": "white", "label": "White" }, { "value": "sky", "label": "Sky blue" } ] },
     { "type": "select", "id": "art_bg", "label": "Artwork card colour", "default": "mint", "options": [ { "value": "mint", "label": "Artwork mint" }, { "value": "sage", "label": "Brand green tint" }, { "value": "lilac", "label": "Lilac" } ] },
     { "type": "image_picker", "id": "shadow", "label": "Shadow image on the closing card", "info": "A soft palm/leaf shadow photo. Empty = the built-in stand-in." }
   ]
