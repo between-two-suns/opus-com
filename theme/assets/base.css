@@ -1532,6 +1532,6 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
    Untouched on purpose: buttons and chips (one line), the Creators layered campaign word, the reel mock-ups. */
 :lang(ar) { --font-display-text: 'BTS Arabic', 'BTS Sans', 'Geeza Pro', 'Noto Kufi Arabic', sans-serif; }
 :root:lang(ar) body :is(.t-display-l, .t-display-m, .t-display-s, .pdp__title, .v2-pair__name, .dayline__title, .rf-title, .cst__title, .ibn__lead, .ab-close__title) { font-family: var(--font-display-text); }
-:root:lang(ar) body :is(.t-display-l, .t-display-m, .t-display-s, .dayline__title, .rf-title, .cst__title, .ibn__lead, .pdp__title) { line-height: 1.4; }
-:root:lang(ar) body .ab-close__title { line-height: 1.35; }
+:root:lang(ar) body :is(.t-display-m, .t-display-s, .dayline__title, .ibn__lead, .pdp__title) { line-height: 1.4; }
+:root:lang(ar) body :is(.t-display-l, .rf-title, .cst__title, .ab-close__title) { line-height: 1.3; }
 :root:lang(ar) body :is(.v2-opt__name, .builder__choice-name, .cst__step-name, .s2-day__name, .bi__name, .v2-ben__title, .s2-ing__what, .callouts__text, .ab7__born, .v2-pair__name) { line-height: 1.45; }
