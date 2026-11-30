@@ -218,7 +218,9 @@ const init = async (root) => {
     cBtn.hidden = !(ready && extra > 0 && extra < single);
     if (!cBtn.hidden) cBtn.textContent = S.complete_short.replace('__P__', P[complete].title).replace('__S__', fullSet.name).replace('__X__', fmt(extra));
     root.querySelectorAll('[data-rf-add]').forEach((b) => { b.disabled = !chosen.length; });
-    txt('[data-rf-add] .btn__label', !chosen.length ? S.nothing : set ? S.add_set.replace('__S__', set.name) : chosen.length === 1 ? S.add_one : S.add_items.replace('__N__', chosen.length));
+    // phones: the set's name is the headline right above, so the button just says "Add to bag" and stays on one line
+    const narrow = matchMedia('(max-width: 749px)').matches;
+    txt('[data-rf-add] .btn__label', !chosen.length ? S.nothing : set ? (narrow ? S.add_one : S.add_set.replace('__S__', set.name)) : chosen.length === 1 ? S.add_one : S.add_items.replace('__N__', chosen.length));
     root.querySelector('[data-rf-singles]').hidden = !set;
   };
 
