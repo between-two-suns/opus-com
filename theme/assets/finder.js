@@ -53,7 +53,9 @@ const init = async (root) => {
   });
   // nothing moves on an assumption: until the skin type is answered all four stand together
   const live = () => {
-    if (i < 0 || !one('type')) return stage({ 1: 'core', 2: 'core', 3: 'core', 4: 'core' });
+    if (i < 0) return stage({ 1: 'core', 2: 'core', 3: 'core', 4: 'core' });
+    // in the questions, before her skin type: all four faint, filling in as her answers suggest them
+    if (!one('type')) return stage({ 1: 'ghost', 2: 'ghost', 3: 'ghost', 4: 'ghost' });
     const r = match(answers()), st = {};
     Object.entries(r.picks).forEach(([k, v]) => { st[k] = v.level === 'core' ? 'core' : 'opt'; });
     stage(st);

@@ -1197,6 +1197,8 @@ main:has(> .shopify-section:last-child .eb) { padding-block-end: 0; }
   .added { inset-block-end: auto; inset-block-start: 92px; inset-inline: auto; inset-inline-end: max(var(--gutter), calc((100vw - 1240px) / 2)); justify-content: flex-end; }
   .added__card { inline-size: 380px; transform-origin: top right; }
   [dir='rtl'] .added__card { transform-origin: top left; }
+  /* the routine finder hides the header (and its bag), so the card sits centred over the products instead (DECISIONS 394) */
+  html.rf-open .added { inset-block-start: 24px; inset-inline: 50% 0; justify-content: center; }
   @keyframes added-up { from { transform: translateY(-14px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes added-down { to { transform: translateY(-10px) scale(.96); opacity: 0; } }
 }

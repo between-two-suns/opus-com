@@ -189,6 +189,10 @@ html.rf-open .dock { display: none; }
 .rf-pack[data-state='off'] { transform: translateY(4%) scale(.8); opacity: .16; filter: saturate(.3); }
 .rf-pack[data-state='off']::after, .rf-pack[data-state='off'] .rf-pack__cap { opacity: 0; }
 .rf-pack[data-state='core'] { transform: none; }
+/* before her skin type is answered the four stand faint, then fill in as her answers suggest them (DECISIONS 394) */
+.rf-pack[data-state='ghost'] { transform: none; opacity: .2; filter: saturate(.2); }
+.rf-pack[data-state='ghost'] .rf-pack__cap { opacity: 0; }
+.rf-mini [data-state='ghost'] { opacity: .2; filter: saturate(.2); }
 .rf-pack.is-pulse img { animation: rf-pulse .6s cubic-bezier(.2,.75,.2,1); }
 @keyframes rf-pulse { 40% { translate: 0 -10px; } }
 /* wide screens: on the result the price and the button sit under the packs, so they're always in view */
