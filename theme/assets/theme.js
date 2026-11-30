@@ -247,7 +247,10 @@ function formToItems(form) {
    a stock claim or any other pressure; the card says only what is true of this bag. */
 const isShown = (el) => !!el && (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0);
 function visibleBag() {
-  return $$('[data-bag-target], #CartToggle').find(isShown) || document.getElementById('CartToggle');
+  // No bag on screen (the routine finder's full-screen mode hides the header): no throw; the "Added" card confirms.
+  // A header slid up out of view still has a size, so the pack still flies up into it there.
+  const fallback = document.getElementById('CartToggle');
+  return $$('[data-bag-target], #CartToggle').find(isShown) || (fallback && fallback.getBoundingClientRect().width > 0 ? fallback : null);
 }
 const inView = (el) => { const r = el?.getBoundingClientRect(); return !!r && r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
