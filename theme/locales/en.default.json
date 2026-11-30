@@ -115,7 +115,7 @@
     "success": "You’re on the list. See you in your inbox.",
     "email_label": "Email address",
     "submit": "Sign up",
-    "consent": "By signing up, you agree to receive emails from Between Two Suns. You can unsubscribe at any time.",
+    "consent": "By signing up, you agree to receive our emails. Unsubscribe any time.",
     "offer_heading": "Something good for your first order.",
     "offer_text": "Enjoy {{ amount }} off your first order, plus skincare advice, new launches and the occasional note worth opening.",
     "offer_submit": "Get {{ amount }} off",
@@ -566,7 +566,9 @@
     "view_full": "View full bag",
     "swap_title": "Switch to {{ bundle }}",
     "swap_text": "Add the {{ product }} for just {{ amount }} more, instead of {{ single }} on its own.",
-    "swap_cta": "Switch to the set"
+    "swap_cta": "Switch to the set",
+    "swap_offer_html": "Add the {{ product }} for <strong>{{ amount }} more</strong>",
+    "swap_single": "{{ single }} on its own"
   },
   "pages": {
     "contact": {
@@ -1101,9 +1103,9 @@
     "stock_heading": "Stock up"
   },
   "welcome": {
-    "eyebrow": "A little something to get you started",
+    "eyebrow": "Your welcome offer",
     "heading": "{{ amount }} off your first order",
-    "text": "Skincare notes and new launches, straight to your inbox. Your code appears as soon as you sign up.",
+    "text": "Skincare notes and new launches. Your code appears as soon as you sign up.",
     "submit": "Get my code",
     "success_eyebrow": "You’re on the list",
     "success_heading": "Your {{ amount }} off is ready",
@@ -1111,7 +1113,7 @@
     "copied": "Copied",
     "apply": "Apply to my bag",
     "applied": "Saved for checkout",
-    "terms": "One use per customer. Minimum order: {{ minimum }}. Excludes Stock-Up packs. Can’t be combined with other discounts."
+    "terms": "Min. order {{ minimum }} · Once per customer · Not valid on Stock-Up packs or with other discounts."
   },
   "creators": {
     "eyebrow": "Creators",

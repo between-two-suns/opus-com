@@ -1492,3 +1492,27 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
   .s2-pack__img, .s3-pack__img, .gallery__slide--studio .gallery__cutout, .routine-strip__media .routine-strip__pack, .creel__icon svg,
   .hh-b img, .hh-fly img, .rf-hero img { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 }
+
+/* Welcome card, award pass (DECISIONS 401): one spacing rhythm (eyebrow 10 → title 10 → text 18 → form 14 → terms),
+   the × centred on the eyebrow line, no faint arcs, balanced headings, the code in a tinted dashed box, terms under a hairline. */
+.welcome__mark { display: none; }
+.welcome__card { padding: 22px 24px 20px; }
+.welcome__form, .welcome__done { gap: 0; }
+.welcome__done { display: grid; }
+.welcome__form .t-eyebrow { margin: 0; min-block-size: 24px; display: flex; align-items: center; padding-inline-end: 44px; }
+.welcome__close { inset-block-start: 12px; inset-inline-end: 12px; }
+.welcome__title { margin-block-start: 10px; padding-inline-end: 0; font-size: clamp(30px, 8.4vw, 38px); line-height: .98; text-wrap: balance; }
+:lang(ar) .welcome__title { font-size: clamp(28px, 7.8vw, 34px); line-height: 1.2; }
+.welcome__text { margin-block-start: 10px; color: color-mix(in srgb, var(--c-ink) 78%, transparent); text-wrap: pretty; }
+.welcome .inline-form { margin-block-start: 18px; }
+.welcome .field__error { margin-block-start: 8px; }
+.welcome__terms { margin-block-start: 14px; padding-block-start: 12px; border-block-start: 1px solid var(--c-line); font-size: 12px; line-height: 1.5; text-wrap: pretty; }
+.welcome__code { position: relative; margin-block-start: 18px; gap: 12px; padding: 12px 12px 12px 20px; border: 1.5px dashed color-mix(in srgb, var(--c-step-2) 75%, var(--c-ink) 10%); border-radius: 14px; background: color-mix(in srgb, var(--c-step-2) 14%, #fff); }
+[dir='rtl'] .welcome__code { padding: 12px 20px 12px 12px; }
+.welcome__code code { font-size: 30px; line-height: 1; }
+.welcome__code .btn { flex: none; background: #fff; }
+.welcome [data-welcome-apply] { margin-block-start: 10px; }
+.welcome.is-mini .welcome__title { margin: 0; }
+
+/* Bag: even line breaks for the delivery line and the "Our pick" line (no single word left alone). */
+.incentive__msg, .cart-drawer strong + em { text-wrap: balance; }
