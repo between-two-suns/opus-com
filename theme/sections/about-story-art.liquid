@@ -49,6 +49,12 @@
   .ab8__card[data-mark-c='white'] { --mark-c: #fff; }
   .ab8__card[data-mark-c='sky'] { --mark-c: var(--art-ink); }
   @media (min-width: 990px) {
+    .ab8__card { aspect-ratio: 1 / 1; }
+    .ab8__card[data-layout='mast'] .ab8__word { font-size: 50cqi; inset-block-start: 14cqi; }
+    .ab8__card[data-layout='mast'] .ab8__woman { block-size: 80%; inset-inline-end: -10cqi; }
+    .ab7 .ab8__card [role='list'].ab8__lines { inset-block-end: 6cqi; font-size: 4.4cqi; }
+    :lang(ar) .ab8__card[data-layout='mast'] .ab8__word { font-size: 31cqi; inset-block-start: 17cqi; }
+    :lang(ar) .ab7 .ab8__card [role='list'].ab8__lines { font-size: 4cqi; }
     .ab8__hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: center; }
     .ab8__text .ab7__q { font-size: clamp(48px, 4.7vw, 80px); }
     :lang(ar) .ab8__text .ab7__q { font-size: clamp(36px, 3.4vw, 56px); }
@@ -125,6 +131,11 @@
   }
   .ab7.is-live [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
   .ab7.is-live [data-r].is-in { opacity: 1; transform: none; }
+  /* Card entrance (DECISIONS 407): the card rises, then the big word rises behind her, then the cover lines fade in. */
+  .ab7.is-live .ab8__card .ab8__word { opacity: 0; transform: translateY(16cqi); transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: .3s; }
+  .ab7.is-live .ab8__card .ab8__kicker { opacity: 0; transition: opacity .7s var(--ease-out); transition-delay: .2s; }
+  .ab7.is-live .ab8__card .ab8__lines li { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(1s + var(--i, 0) * 120ms); }
+  .ab7.is-live .ab8__card.is-in :is(.ab8__word, .ab8__kicker, .ab8__lines li) { opacity: 1; transform: none; }
   /* The question fills word by word from pale to full colour as she scrolls (the highlight; no slant). */
   .ab7.is-live [data-fill] .w { opacity: 0.12; transition: opacity 0.3s linear; }
   .ab7.is-live [data-fill] .w.is-on { opacity: 1; }
@@ -134,11 +145,11 @@
     <figure class="ab8__card" data-layout="mast" data-mark-c="{{ section.settings.mark_colour | default: 'ink' }}" data-bg="{{ section.settings.art_bg | default: 'mint' }}" data-r style="margin: 0;">
       {%- unless section.settings.art_mark == 'none' -%}<span class="ab8__logo" aria-hidden="true">{% render 'logo', variant: 'icon' %}</span>{%- endunless -%}
       <p class="ab8__kicker" aria-hidden="true">{{ 'about8.art_kicker' | t }}</p>
-      {%- assign art = section.settings.art | default: images['bts-about-woman-cutout.png'] -%}
-      {%- if art != blank -%}{{ art | image_url: width: 1400 | image_tag: class: 'ab8__woman', loading: 'eager', widths: '480,720,1000,1400', sizes: '(min-width: 990px) 42vw, 92vw', alt: '' }}{%- endif -%}
+      {%- assign art = images['bts-about-woman-cutout.png'] -%}{%- if section.settings.art -%}{%- assign art = section.settings.art -%}{%- endif -%}
+      {%- if art -%}{{ art | image_url: width: 1400 | image_tag: class: 'ab8__woman', loading: 'eager', widths: '480,720,1000,1400', sizes: '(min-width: 990px) 42vw, 92vw', alt: '' }}{%- endif -%}
       <p class="ab8__word" aria-hidden="true">{{ 'about8.art_word' | t }}</p>
       {%- if s2.size > 4 -%}
-        <ul class="ab8__lines" role="list">{%- for k in (0..3) -%}<li>{{ s2[k] }}.</li>{%- endfor -%}</ul>
+        <ul class="ab8__lines" role="list">{%- for k in (0..3) -%}<li style="--i: {{ k }}">{{ s2[k] }}.</li>{%- endfor -%}</ul>
       {%- endif -%}
     </figure>
     <div class="ab8__text" data-r style="--d: 150">
