@@ -1649,7 +1649,7 @@
     "more_breakouts": "I get breakouts",
     "more_sensitive": "My skin is sensitive",
     "made_for": "Your skin",
-    "skin": "{{ type }}",
+    "skin": "For {{ type }} skin",
     "breakouts": "Breakout-prone",
     "sensitive": "Sensitive",
     "save": "Save {{ amount }}",

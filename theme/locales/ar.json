@@ -1649,7 +1649,7 @@
     "more_breakouts": "بشرتي بيطلع فيها حبوب",
     "more_sensitive": "بشرتي حساسة",
     "made_for": "نوع بشرتك",
-    "skin": "{{ type }}",
+    "skin": "لبشرة {{ type }}",
     "breakouts": "معرّضة للحبوب",
     "sensitive": "حساسة",
     "save": "هتوفّري {{ amount }}",

@@ -116,7 +116,7 @@ const init = async (root) => {
   const row = (step, checked, opt) => {
     const d = P[step];
     const p = picks[step] || {}, type = one('type');
-    const fits = (p.fits || []).map((f) => (f === 'type' ? type && S.skin.replace('__T__', S.types[type]) : f === 'acne' ? S.breakouts : ''));
+    const fits = (p.fits || []).map((f) => (f === 'type' ? type && S.types[type] : f === 'acne' ? S.breakouts : ''));
     const helps = [...fits, ...(p.concerns || []).map((c) => S.chips[c])].filter(Boolean);
     const li = document.createElement('li');
     li.className = 'rf-step' + (opt ? ' rf-step--opt' : '');
@@ -145,6 +145,8 @@ const init = async (root) => {
     const out = [];
     chosen.forEach((s) => { const k = want[s]; if (k && !out.includes(k)) out.push(k); });
     if (out.includes('hydra') && out.includes('moist')) out.splice(out.indexOf('moist'), 1);
+    // phones: at most three benefits; the general ones (clean and fresh, moisturized) give way first
+    if (matchMedia('(max-width: 749px)').matches) ['gentle', 'moist', 'spf'].forEach((k) => { if (out.length > 3 && out.includes(k)) out.splice(out.indexOf(k), 1); });
     const parts = out.map((k) => X[k]).filter(Boolean);
     if (!parts.length) return '';
     const open = chosen.length === 1 ? X.open_one : !answered && chosen.length === 4 ? X.open_full : X.open;
@@ -169,10 +171,11 @@ const init = async (root) => {
     const forEl = root.querySelector('[data-rf-for]');
     // "Made for": the skin in one phrase ("Mildly dry, sensitive skin"); "Helps with": their goals
     const adj = [S.types[a.type], a.sensitive || a.rx ? S.adj_sensitive : '', a.acne === 'yes' ? S.adj_breakouts : ''].filter(Boolean);
-    const skin = full || !a.type ? '' : S.skin.replace('__T__', ar ? adj.join(' و') : adj.join(', '));
+    const words = ar ? adj.join(' و') : adj.map((x, k) => (k ? x : x.charAt(0).toLowerCase() + x.slice(1))).join(', ');
+    const skin = full || !a.type ? '' : S.skin.replace('__T__', words);
     const goals = full ? [] : a.concerns.map((c) => S.chips[c]);
     forEl.hidden = !skin && !goals.length;
-    forEl.innerHTML = (skin ? `<span><b>${forEl.dataset.label}</b>${skin}</span>` : '') + (goals.length ? `<span><b>${forEl.dataset.helps}</b>${goals.join(' · ')}</span>` : '');
+    forEl.innerHTML = (skin ? `<span class="rf-for__skin">${skin}</span>` : '') + goals.map((g) => `<span class="rf-for__goal">${g}</span>`).join('');
     // "Before you start": the cautions that apply, in one line that opens
     const notes = { sensitive: !full && (a.sensitive || a.rx), rx: !full && a.rx };
     Object.entries(notes).forEach(([k, on]) => { root.querySelector(`[data-rf-note="${k}"]`).hidden = !on; });

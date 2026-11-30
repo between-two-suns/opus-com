@@ -121,9 +121,10 @@ html.rf-open .dock { display: none; }
 
 /* result: the routine as products, with why each was chosen, and one button */
 .rf-name { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: .96; font-size: clamp(44px, min(4.6vw, 8svh), 96px); margin-top: 8px; }
-.rf-for { margin-top: 10px; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, currentColor 72%, transparent); max-width: 52ch; }
-.rf-for b { font-weight: 700; color: var(--c-ink); margin-inline-end: 6px; }
-.rf-for span { display: block; }
+.rf-for { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; max-width: 60ch; }
+/* one line for her (DECISIONS 395): "For oily, sensitive skin", then her goals as small tags */
+.rf-for__skin { font-size: 17px; font-weight: 700; color: var(--c-ink); margin-inline-end: 4px; }
+.rf-for__goal { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--c-ink) 6%, transparent); color: color-mix(in srgb, var(--c-ink) 86%, transparent); }
 .rf-for[hidden] { display: none; }
 .rf-hero { display: none; }
 .rf-why { margin-top: 14px; max-width: 46ch; font-size: 16px; line-height: 1.45; font-weight: 500; }
