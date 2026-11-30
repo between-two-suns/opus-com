@@ -20,6 +20,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 ## Later (owner parked, 2026-11-18)
 - Arabic read-aloud test with 3–5 target customers (home + one product page); then rewrite what makes them pause.
 - ICI confirmations: claims sheet, "lasts about" figures, shipping/returns text, founder quote, cash-order refund method.
+- **Shipping & Returns (DECISIONS 398–399):** copy and policy text done in EN + AR, with the owner's answers. Still open: how remote delivery areas are defined (owner to come back).
 - **Owner approved (DECISIONS 397):** About, Ingredients, Creators and Find your routine on Version 1.2. Before launch also delete the demo templates page.creators2–creators7 and confirm the rights to the creator photo (bts-creative-lab-creator-cutout.png).
 - Version 1.2 is fully in sync with the repo (DECISIONS 378); the new About page is the real /pages/about there. Before launch, delete the demo templates page.about2–about12 (Online Store → Themes → Version 1.2 → ⋯ → Edit code).
 - ICI, Find your routine (DECISIONS 392): the "Why this?" lines use the pack claims (Removes oil / Controls oil / Evens skin tone / Hydrates / Strengthens skin barrier); still to confirm: "the look of dark spots" for the serum, "helps strengthen the skin barrier" for ceramides + cholesterol + squalane, sodium hyaluronate in serum and cream, broad-spectrum (left out until confirmed), reapply wording "especially when you're out in the sun".
