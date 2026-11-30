@@ -23,16 +23,17 @@
   @media (max-width: 989px) { .ab7 .ab8__text [role='list'].ab7__four { display: grid; grid-template-columns: 1fr 1fr; letter-spacing: .14em; } }
   .ab8__card { --art-bg: #C3F8E6; --art-ink: #2BA6DE; position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 4 / 5; border-radius: var(--radius-l); background: var(--art-bg); isolation: isolate; }
   .ab8__card[data-bg='lilac'] { --art-bg: #E8DDF7; }
+  .ab8__card[data-bg='sage'] { --art-bg: color-mix(in srgb, var(--c-step-1) 34%, #fff); }
+  /* Option: the question's highlight in the card's sky blue, so question and answer share one colour. */
+  .ab8__hero[data-hl='sky'] .ab7__mint { color: #2BA6DE; }
   .ab8__logo { position: absolute; z-index: 3; inset-block-start: 7cqi; inset-inline-start: 7cqi; inline-size: 9cqi; color: var(--c-ink); line-height: 0; }
   .ab8__logo .logo, .ab8__logo svg { display: block; inline-size: 100% !important; block-size: auto !important; }
   .ab8__kicker { position: absolute; z-index: 1; inset-block-start: 21cqi; inset-inline-start: 7cqi; margin: 0; max-inline-size: 5.6em; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 8.6cqi; line-height: .92; color: var(--art-ink); }
   :lang(ar) .ab8__kicker { font-family: var(--font-sans); font-weight: 800; text-transform: none; font-size: 9cqi; line-height: 1.3; max-inline-size: 4em; inset-block-start: 17cqi; }
   .ab8__woman { position: absolute; z-index: 2; inset-block-end: 0; inset-inline-end: -7cqi; block-size: 84%; inline-size: auto; max-inline-size: none; }
-  /* Layering: the same cutout again, only her head and hand, above the big word (word sits under her chin, over the dress). */
-  .ab8__woman--top { z-index: 5; clip-path: inset(0 0 var(--head-cut, 52%) 0); pointer-events: none; }
   [dir='rtl'] .ab8__woman { transform: scaleX(-1); }
-  .ab8__word { position: absolute; z-index: 4; inset-block-end: var(--word-y, 19cqi); inset-inline-end: 3cqi; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 52cqi; line-height: .8; letter-spacing: -.01em; color: var(--art-ink); }
-  :lang(ar) .ab8__word { font-family: var(--font-sans); font-weight: 800; font-size: 31cqi; line-height: 1.25; inset-block-end: 17cqi; }
+  .ab8__word { position: absolute; z-index: 4; inset-block-end: var(--word-y, 8cqi); inset-inline-end: 3cqi; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 52cqi; line-height: .8; letter-spacing: -.01em; color: var(--art-ink); }
+  :lang(ar) .ab8__word { font-family: var(--font-sans); font-weight: 800; font-size: 31cqi; line-height: 1.25; inset-block-end: 5cqi; }
   @media (min-width: 990px) {
     .ab8__hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: center; }
     .ab8__text .ab7__q { font-size: clamp(48px, 4.7vw, 80px); }
@@ -115,14 +116,13 @@
   .ab7.is-live [data-fill] .w.is-on { opacity: 1; }
 </style>
 <section class="ab7" aria-labelledby="Ab7-{{ section.id }}">
-  <div class="container ab8__hero">
+  <div class="container ab8__hero" data-hl="{{ section.settings.highlight | default: 'green' }}">
     <figure class="ab8__card" data-bg="{{ section.settings.art_bg | default: 'mint' }}" data-r style="margin: 0;">
       {%- unless section.settings.art_mark == 'none' -%}<span class="ab8__logo" aria-hidden="true">{% render 'logo', variant: 'icon' %}</span>{%- endunless -%}
       <p class="ab8__kicker" aria-hidden="true">{{ 'about8.art_kicker' | t }}</p>
       {%- assign art = section.settings.art | default: images['bts-about-woman-cutout.png'] -%}
       {%- if art != blank -%}{{ art | image_url: width: 1400 | image_tag: class: 'ab8__woman', loading: 'eager', widths: '480,720,1000,1400', sizes: '(min-width: 990px) 42vw, 92vw', alt: '' }}{%- endif -%}
       <p class="ab8__word" aria-hidden="true">{{ 'about8.art_word' | t }}</p>
-      {%- if art != blank -%}{{ art | image_url: width: 1400 | image_tag: class: 'ab8__woman ab8__woman--top', loading: 'eager', widths: '480,720,1000,1400', sizes: '(min-width: 990px) 42vw, 92vw', alt: '' }}{%- endif -%}
     </figure>
     <div class="ab8__text" data-r style="--d: 150">
       <p class="t-eyebrow">{{ 'about3.eyebrow' | t }}</p>
@@ -186,7 +186,8 @@
   "settings": [
     { "type": "image_picker", "id": "art", "label": "Artwork cutout (transparent PNG)" },
     { "type": "select", "id": "art_mark", "label": "Mark on the artwork", "default": "icon", "options": [ { "value": "icon", "label": ")( mark" }, { "value": "none", "label": "None" } ] },
-    { "type": "select", "id": "art_bg", "label": "Artwork card colour", "default": "mint", "options": [ { "value": "mint", "label": "Mint" }, { "value": "lilac", "label": "Lilac" } ] },
+    { "type": "select", "id": "highlight", "label": "\"felt like us?\" colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Sky blue" } ] },
+    { "type": "select", "id": "art_bg", "label": "Artwork card colour", "default": "mint", "options": [ { "value": "mint", "label": "Artwork mint" }, { "value": "sage", "label": "Brand green tint" }, { "value": "lilac", "label": "Lilac" } ] },
     { "type": "image_picker", "id": "shadow", "label": "Shadow image on the closing card", "info": "A soft palm/leaf shadow photo. Empty = the built-in stand-in." }
   ]
 }
