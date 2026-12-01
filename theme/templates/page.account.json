@@ -2,7 +2,9 @@
   "sections": {
     "main": {
       "type": "main-account",
-      "settings": {}
+      "settings": {
+        "out_photo": "shopify://shop_images/bts-daily-defense-sunscreen-spf-50-routine.jpg"
+      }
     }
   },
   "order": [
