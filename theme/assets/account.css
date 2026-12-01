@@ -209,8 +209,19 @@
   .acct-out--photo .acct-out__panel { padding: 28px var(--gutter) 8px; max-inline-size: none; }
   .acct-out--photo .acct-out__input, .acct-out--photo .acct-out__go { border-radius: 16px; }
 }
-/* The real Daily Defense pack stands in the photo's corner, as on the product pages' routine row (never mirrored). */
+/* DECISIONS 417 (owner review): no bottle on the photo; one field and button shape on every screen (pill, like the
+   footer and the rest of the site); the photo runs up under the floating menu on laptops (no white strip beside the
+   menu); even space before the footer. */
 .acct-out--photo .acct-out__photo { object-position: 62% 30%; }
-.acct-out__photo-pack { position: absolute; z-index: 0; inset-block-end: clamp(24px, 3.4vw, 48px); inset-inline-end: clamp(24px, 3.4vw, 52px); inline-size: clamp(64px, 7vw, 104px); filter: drop-shadow(0 18px 18px rgba(20, 22, 38, .35)); }
-.acct-out__photo-pack img { display: block; inline-size: 100%; block-size: auto; }
-@media (max-width: 989px) { .acct-out__photo-pack { inline-size: 62px; inset-block-end: 22px; } }
+.acct-out--photo .acct-out__input, .acct-out--photo .acct-out__go { border-radius: 999px !important; }
+.acct--out:has(.acct-out--photo) { padding-block-end: var(--section-y); }
+@media (min-width: 990px) {
+  .acct-out--photo { margin-block-start: calc(-1 * var(--hdr, var(--header-h))) !important; min-block-size: calc(100svh - 36px); }
+  .acct-out--photo .acct-out__panel { padding-block-start: calc(var(--hdr, var(--header-h)) + 40px); }
+}
+@media (max-width: 989px) {
+  .acct-out--photo .acct-out__panel { padding: 28px var(--gutter) 0; }
+  .acct-out--photo .acct-out__perks--panel { margin-block-start: 24px; }
+  .acct-out--photo .acct-out__new { margin-block-start: 24px; }
+}
+:lang(ar) .acct-out--photo .acct-out__title { max-inline-size: 15ch; text-wrap: balance; line-height: 1.3; }

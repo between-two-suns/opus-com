@@ -27,10 +27,15 @@
     {%- assign out_img = nil -%}
     {%- if section.settings.out_photo -%}{%- assign out_img = section.settings.out_photo -%}{%- endif -%}
     <div class="acct-out{% if out_img %} acct-out--photo{% endif %}">
+    {%- if out_img -%}
+      <script>
+        /* The photo runs up under the floating menu: --hdr = the menu's real height, set before paint and on resize. */
+        (() => { const el = document.currentScript.parentElement; const fit = () => { const h = document.querySelector('.shopify-section:has(> .site-header-wrap)') || document.querySelector('.site-header-wrap'); if (h) el.style.setProperty('--hdr', h.offsetHeight + 'px'); }; fit(); addEventListener('resize', fit, { passive: true }); })();
+      </script>
+    {%- endif -%}
       <div class="acct-out__stage" aria-hidden="true">
         {%- if out_img -%}
           {{ out_img | image_url: width: 1800 | image_tag: class: 'acct-out__photo', loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1800', sizes: '(min-width: 990px) 50vw, 100vw', alt: '' }}
-          <span class="acct-out__photo-pack">{%- render 'cut-img', handle: 'daily-defense-sunscreen-spf-50', sizes: '(min-width: 990px) 8vw, 22vw', widths: '120,180,240,360', loading: 'eager' -%}</span>
         {%- endif -%}
         <span class="acct-out__packs">
           {%- for h in step_handles -%}
