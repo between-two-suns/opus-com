@@ -243,7 +243,10 @@
           <div class="cluster u-mt-s">
             {%- assign terms = 'search.popular_terms' | t | split: ',' -%}
             {%- for term in terms -%}
-              <a class="chip" href="{{ routes.search_url }}?q={{ term | strip | url_encode }}">{{ term | strip }}</a>
+              {%- comment -%} "label|query": the chip shows the label but searches the term Shopify can find (DECISIONS 419) {%- endcomment -%}
+              {%- assign tp = term | split: '|' -%}
+              {%- assign tq = tp.last | strip -%}
+              {%- if tq contains '/' -%}<a class="chip" href="{{ routes.root_url | append: tq | replace: '//', '/' }}">{{ tp.first | strip }}</a>{%- else -%}<a class="chip" href="{{ routes.search_url }}?q={{ tq | url_encode }}">{{ tp.first | strip }}</a>{%- endif -%}
             {%- endfor -%}
           </div>
         </div>

@@ -66,19 +66,23 @@
     "title": "Search",
     "label": "Search the store",
     "placeholder": "Search products or ingredients",
-    "popular": "Popular",
+    "popular": "Suggested searches",
     "popular_terms": "Niacinamide, SPF, Oily skin, Cleanser, Dark spots",
-    "no_results": "No results for “{{ terms }}”. Try an ingredient, a skin concern or a product name.",
+    "no_results": "No results for “{{ terms }}”. Try searching for an ingredient, a skin concern or a product name.",
     "products": "Products",
     "learn": "Learn",
     "view_all": "See all results for “{{ terms }}”",
-    "results_count": "{{ count }} results for “{{ terms }}”",
+    "results_count": {
+      "one": "1 result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
     "found": {
+      "zero": "No results",
       "one": "1 result",
       "other": "{{ count }} results"
     },
     "submit": "Search",
-    "empty_hint": "Try an ingredient (niacinamide), a concern (oily skin) or a step (SPF)."
+    "empty_hint": "Try an ingredient (niacinamide), a skin concern (oily skin) or a product type (sunscreen)."
   },
   "footer": {
     "title": "Footer",
@@ -283,7 +287,7 @@
       "caption": "Label artwork from the brand. If anything differs, the pack in your hand is the reference."
     },
     "bundles": {
-      "eyebrow": "Ready-made sets",
+      "eyebrow": "Curated sets",
       "heading": "Choose your set.",
       "text": "Every set is full-size and fixed-price, and saves you money compared with buying the same products separately.",
       "count": "{{ count }} steps",
@@ -730,17 +734,17 @@
     }
   },
   "errors": {
-    "404_title": "This page went out in the sun.",
-    "404_text": "We couldn’t find what you were looking for. Try exploring the routine or searching for a product.",
+    "404_title": "The sun has set on this page.",
+    "404_text": "We couldn’t find this page. Explore the routine or search for a product.",
     "404_cta": "Shop the routine"
   },
   "password": {
-    "heading": "Opening soon",
-    "text": "Skincare for life between two suns, made in Egypt. Leave your email and we’ll tell you first.",
+    "heading": "A new sun is rising.",
+    "text": "Climate-adapted skincare, made in Egypt. Leave your email and be among the first to know when we launch.",
     "login": "Enter with password",
     "password": "Password",
     "enter": "Enter",
-    "admin": "Are you the store owner?",
+    "admin": "Store team?",
     "admin_link": "Log in here"
   },
   "customer": {
@@ -800,8 +804,9 @@
     "copy": "Copy code",
     "balance": "Remaining balance",
     "expired": "This gift card has expired.",
-    "disabled": "This gift card is disabled.",
-    "shop": "Start shopping"
+    "disabled": "This gift card is no longer active.",
+    "shop": "Start shopping",
+    "redeem": "Enter your gift card code at checkout to use your available balance."
   },
   "faq": {
     "heading": "Questions, answered.",
@@ -1829,26 +1834,26 @@
     "sign_out": "Sign out",
     "routine": "Your routine",
     "routine_count": "{{ have }} of 4 steps",
-    "in_routine": "In your routine",
+    "in_routine": "Previously purchased",
     "add": "Add",
-    "routine_full": "All four steps. Running low on one? Reorder below or from its page.",
+    "routine_full": "All four steps, together. Running low on a product? Reorder whenever you need to.",
     "reorder": "Reorder",
-    "reorder_from": "Everything from order {{ name }}",
-    "add_all": "Add it all to your bag",
+    "reorder_from": "From order {{ name }}",
+    "add_all": "Add all to your bag",
     "orders": "Orders",
     "all_orders": "All orders",
-    "no_orders": "No orders yet.",
+    "no_orders": "No orders yet. Your first one will show up here.",
     "details": "Your details",
     "name": "Name",
     "address": "Delivery address",
-    "no_address": "Saved at your first checkout",
+    "no_address": "No saved address yet.",
     "edit": "Edit profile & addresses",
     "help": "Need a hand?",
     "help_contact": "Contact us",
     "help_returns": "Returns",
     "help_delivery": "Delivery",
-    "status_preparing": "Being prepared",
-    "status_partial": "Partly shipped",
+    "status_preparing": "Order received",
+    "status_partial": "Partially shipped",
     "status_shipped": "Shipped",
     "status_cancelled": "Cancelled"
   },
