@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "sky": {
+      "type": "about-space",
+      "settings": {
+        "image": "shopify://shop_images/bts-about-woman-flat.jpg",
+        "image_mobile": "shopify://shop_images/bts-about-woman-flat.jpg"
+      }
+    },
+    "routine": {
+      "type": "about-shelf",
+      "settings": {
+        "look": "texture"
+      }
+    },
+    "made": {
+      "type": "about-here",
+      "settings": {
+        "copy_v3": true
+      }
+    },
+    "rules": {
+      "type": "about-manifesto",
+      "settings": {}
+    },
+    "close": {
+      "type": "about-close",
+      "settings": {
+        "copy_v2": true
+      }
+    },
+    "story": {
+      "type": "about-story-art",
+      "settings": {
+        "art": "shopify://shop_images/bts-about-woman-cutout.png",
+        "art_bg": "mint",
+        "highlight": "sky",
+        "mark_colour": "ink",
+        "art_mark": "icon",
+        "copy_v3": true,
+        "card_tone": "sky"
+      }
+    }
+  },
+  "order": [
+    "sky",
+    "story",
+    "routine",
+    "made",
+    "rules",
+    "close"
+  ]
+}

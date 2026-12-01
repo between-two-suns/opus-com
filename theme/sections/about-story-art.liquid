@@ -6,6 +6,9 @@
 {%- liquid
   assign s2 = 'about3.s2_p1' | t | split: '. '
   assign lead = 'about3.s2_head' | t | split: '. '
+  if section.settings.copy_v3
+    assign lead = 'about9.lead' | t | split: '. '
+  endif
   if section.settings.shadow != blank
     assign shadow_url = section.settings.shadow | image_url: width: 1400
   else
@@ -129,6 +132,8 @@
     .ab7__card::after { inline-size: 100%; opacity: 0.6; }
     .ab7__card-mark { inset-block: 28px auto; block-size: 76px; inset-inline-end: 28px; }
   }
+  /* Demo (DECISIONS 410): closing card in deep sky blue so the page keeps one colour family (mint + sky). */
+  .ab7--sky .ab7__card { background: #1683C8; }
   .ab7.is-live [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
   .ab7.is-live [data-r].is-in { opacity: 1; transform: none; }
   /* Card entrance (DECISIONS 407): the card rises, then the big word rises behind her, then the cover lines fade in. */
@@ -140,7 +145,7 @@
   .ab7.is-live [data-fill] .w { opacity: 0.12; transition: opacity 0.3s linear; }
   .ab7.is-live [data-fill] .w.is-on { opacity: 1; }
 </style>
-<section class="ab7" aria-labelledby="Ab7-{{ section.id }}">
+<section class="ab7{% if section.settings.card_tone == 'sky' %} ab7--sky{% endif %}" aria-labelledby="Ab7-{{ section.id }}">
   <div class="container ab8__hero" data-hl="{{ section.settings.highlight | default: 'green' }}">
     <figure class="ab8__card" data-layout="mast" data-mark-c="{{ section.settings.mark_colour | default: 'ink' }}" data-bg="{{ section.settings.art_bg | default: 'mint' }}" data-r style="margin: 0;">
       {%- unless section.settings.art_mark == 'none' -%}<span class="ab8__logo" aria-hidden="true">{% render 'logo', variant: 'icon' %}</span>{%- endunless -%}
@@ -171,7 +176,7 @@
     <div class="ab7__col" data-r style="--d: 150">
       <p class="ab7__created ab7__d ab7__mint">{{ 'about4.created' | t }}</p>
       <h3 class="ab7__name ab7__d">{{ 'about5.name' | t }}</h3>
-      <p class="ab7__born">{{ 'about3.s3_p1' | t }}</p>
+      <p class="ab7__born">{% if section.settings.copy_v3 %}{{ 'about9.born' | t }}{% else %}{{ 'about3.s3_p1' | t }}{% endif %}</p>
     </div>
   </div>
 
@@ -215,6 +220,8 @@
     { "type": "image_picker", "id": "art", "label": "Artwork cutout (transparent PNG)" },
     { "type": "select", "id": "art_mark", "label": "Mark on the artwork", "default": "icon", "options": [ { "value": "icon", "label": ")( mark" }, { "value": "none", "label": "None" } ] },
     { "type": "select", "id": "highlight", "label": "\"felt like us?\" colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Sky blue" } ] },
+    { "type": "checkbox", "id": "copy_v3", "label": "Fewer \"here\" lines (demo)", "default": false },
+    { "type": "select", "id": "card_tone", "label": "Closing card colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Deep sky blue" } ] },
     { "type": "select", "id": "mark_colour", "label": "Mark colour", "default": "ink", "options": [ { "value": "ink", "label": "Navy" }, { "value": "white", "label": "White" }, { "value": "sky", "label": "Sky blue" } ] },
     { "type": "select", "id": "art_bg", "label": "Artwork card colour", "default": "mint", "options": [ { "value": "mint", "label": "Artwork mint" }, { "value": "sage", "label": "Brand green tint" }, { "value": "lilac", "label": "Lilac" } ] },
     { "type": "image_picker", "id": "shadow", "label": "Shadow image on the closing card", "info": "A soft palm/leaf shadow photo. Empty = the built-in stand-in." }
