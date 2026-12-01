@@ -10,7 +10,11 @@
   "general": {
     "meta": {
       "tags": "Tagged “{{ tags }}”",
-      "page": "Page {{ page }}"
+      "page": "Page {{ page }}",
+      "home_title": "Between Two Suns | Climate-Adapted Skincare in Egypt",
+      "default_description": "Meet four lightweight skincare essentials made in Egypt. Cleanse, treat, moisturize and protect with products designed for everyday life.",
+      "shop_all_title": "Shop Skincare & SPF 50+ | Between Two Suns Egypt",
+      "shop_all_description": "Shop cleanser, Clarity Serum, lightweight moisturizer and SPF 50+ sunscreen. Find individual essentials or save with skincare sets."
     },
     "payment_methods": "Payment methods",
     "language": {

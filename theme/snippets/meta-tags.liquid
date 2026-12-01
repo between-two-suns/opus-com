@@ -1,9 +1,18 @@
 {%- liquid
   assign bts_brand = 'Between Two Suns'
-  assign default_home_description = 'Climate-adapted skincare made for sun, humidity, city pollution and changing environments. Discover the four-step Between Two Suns routine.'
+  comment
+    Home title, the fallback description and the Shop all text come from the copy master Part VIII (locales
+    general.meta.*), so the Arabic site gets Arabic (DECISIONS 424).
+  endcomment
+  assign default_home_description = 'general.meta.default_description' | t | replace: '&amp;', '&'
+  assign bts_home_title = 'general.meta.home_title' | t | replace: '&amp;', '&'
+  if request.page_type == 'collection' and collection.handle == 'all' and collection.metafields.global.description_tag == blank
+    assign page_title = 'general.meta.shop_all_title' | t | replace: '&amp;', '&'
+    assign page_description = 'general.meta.shop_all_description' | t | replace: '&amp;', '&'
+  endif
   assign og_title = page_title | default: bts_brand
   if request.page_type == 'index'
-    assign og_title = 'Between Two Suns — Climate-Adapted Skincare'
+    assign og_title = bts_home_title
   endif
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
@@ -38,7 +47,7 @@
 -%}
 <title>
   {%- if request.page_type == 'index' -%}
-    Between Two Suns — Climate-Adapted Skincare
+    {{ bts_home_title | escape }}
   {%- else -%}
     {{ page_title | escape }}
     {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.first }}{% endif -%}

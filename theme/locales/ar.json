@@ -10,7 +10,11 @@
   "general": {
     "meta": {
       "tags": "الوسم «{{ tags }}»",
-      "page": "صفحة {{ page }}"
+      "page": "صفحة {{ page }}",
+      "home_title": "Between Two Suns | عناية بالبشرة مناسبة لجو مصر",
+      "default_description": "اكتشفي منتجات Between Two Suns للعناية اليومية بالبشرة في مصر: غسول، سيروم، مرطّب وواقي شمس ⁦SPF 50+⁩ بقوامات خفيفة.",
+      "shop_all_title": "تسوّقي منتجات العناية بالبشرة | Between Two Suns",
+      "shop_all_description": "تسوّقي الغسول والسيروم والمرطّب وواقي الشمس ⁦SPF 50+⁩ من Between Two Suns. اختاري منتجات منفردة أو مجموعات روتين كاملة."
     },
     "payment_methods": "طرق الدفع",
     "language": {
