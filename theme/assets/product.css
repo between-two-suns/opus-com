@@ -186,7 +186,7 @@ html.has-open-dialog .sticky-atc { transform: translateY(110%); }
 /* Label callouts: the pack's own benefit words, drawn out from the bottle */
 .callouts { position: absolute; z-index: 1; inset-inline-start: 6%; inset-block-end: 12%; display: grid; gap: clamp(12px, 3vw, 22px); inline-size: 52%; }
 .callouts__item { display: flex; align-items: center; gap: 8px; }
-.callouts__text { flex: none; max-inline-size: 13ch; font-size: clamp(11px, 2.9vw, 13px); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; color: var(--c-ink); }
+.callouts__text { flex: none; max-inline-size: 13ch; font-size: clamp(12px, 3.1vw, 13px); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; color: var(--c-ink); }
 :lang(ar) .callouts__text { text-transform: none; letter-spacing: 0; font-size: clamp(12px, 3.2vw, 14px); }
 .callouts__line { position: relative; flex: 1; block-size: 1.5px; background: color-mix(in srgb, var(--c-ink) 45%, transparent); transform-origin: 0 50%; }
 [dir='rtl'] .callouts__line { transform-origin: 100% 50%; }

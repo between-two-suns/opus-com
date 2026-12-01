@@ -1103,8 +1103,8 @@
     },
     "save_vs": "Save {{ amount }} vs buying separately",
     "save_short": "Save {{ amount }}",
-    "ships_free": "Ships free",
-    "upgrade": "Add {{ product }} for {{ amount }} more and get free delivery",
+    "ships_free": "Free in Cairo & Giza",
+    "upgrade": "Add {{ product }} for {{ amount }} more and get free delivery in Cairo and Giza",
     "upgrade_cta": "Switch to {{ bundle }}",
     "match": "Your picks make {{ bundle }}",
     "qty_limit": "Maximum {{ count }} per order",
@@ -1358,7 +1358,7 @@
       "acne_yes_d": "Acne-prone",
       "concerns_oil": "Excess oil and shine",
       "concerns_tone": "Uneven skin tone",
-      "concerns_marks": "Dark spots and post-blemish marks",
+      "concerns_marks": "Dark spots and uneven skin tone",
       "concerns_dehydration": "Dehydration",
       "concerns_dehydration_d": "Even if your skin is oily",
       "concerns_barrier": "Supporting my skin barrier",
@@ -1410,7 +1410,7 @@
     "chips": {
       "oil": "Excess oil",
       "tone": "Uneven tone",
-      "marks": "Dark spots & marks",
+      "marks": "Dark spots & uneven tone",
       "dehydration": "Dehydration",
       "barrier": "Barrier support",
       "spf": "Sun protection"
@@ -1429,8 +1429,8 @@
     "stock_sub": "{{ count }} × {{ name }}",
     "save": "Save {{ amount }}",
     "add_price": "Add to bag · {{ price }}",
-    "free_left": "{{ amount }} away from free delivery",
-    "free_done": "This order ships free",
+    "free_left": "{{ amount }} away from free delivery in Cairo and Giza",
+    "free_done": "Free delivery in Cairo and Giza",
     "delivery": "Delivery in {{ main }} business days in Cairo & Giza, {{ other }} elsewhere",
     "returns": "Unopened products can be returned within 14 days.",
     "returns_link": "Returns policy",
@@ -1463,11 +1463,11 @@
     "ing": {
       "niacinamide": {
         "what": "Vitamin B3",
-        "why": "Vitamin B3 that helps control excess oil and shine, and supports a more even-looking skin tone."
+        "why": "Vitamin B3 that helps balance excess oil and shine, and improve the appearance of uneven skin tone."
       },
       "tranexamic-acid": {
         "what": "Amino-acid derivative",
-        "why": "Helps reduce the appearance of dark spots and post-acne marks. Paired with niacinamide to target uneven-looking skin tone."
+        "why": "Helps improve the appearance of dark spots and uneven skin tone. Works alongside niacinamide in the serum."
       },
       "sodium-hyaluronate": {
         "what": "Water-binding humectant",
@@ -1549,15 +1549,15 @@
       "serum-stock-up": "Stock-up"
     },
     "ing_ben": {
-      "zinc-pca": "Keeps shine in check",
-      "niacinamide": "Refines the look of pores",
-      "tranexamic-acid": "Fades the look of dark spots",
-      "sodium-hyaluronate": "Bouncy, hydrated skin",
-      "ceramides": "Locks moisture in",
-      "uv-filters": "Guards against sun spots & early aging",
-      "panthenol": "Softer, smoother skin",
-      "centella-asiatica": "Calms stressed skin",
-      "bisabolol": "Keeps skin comfortable in the heat"
+      "zinc-pca": "Helps balance excess oil",
+      "niacinamide": "Helps improve uneven skin tone",
+      "tranexamic-acid": "Helps improve the look of dark spots",
+      "sodium-hyaluronate": "Attracts water to hydrate",
+      "ceramides": "Support the skin barrier",
+      "uv-filters": "Help protect against UVA and UVB",
+      "panthenol": "Helps skin hold on to water",
+      "centella-asiatica": "Traditionally used to soothe",
+      "bisabolol": "Used in soothing formulas"
     },
     "tex_eyebrow": "The textures",
     "tex_heading": "How each step feels."

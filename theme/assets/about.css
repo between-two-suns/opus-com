@@ -586,7 +586,7 @@
 .ab-here__facts { margin: 4px 0 6px; display: grid; inline-size: 100%; }
 .ab-here__lead { margin: 2px 0 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; color: var(--c-ink); }
 .ab-here__credit { margin: 0 0 6px; padding-block-start: 14px; border-block-start: 1px solid var(--c-line); font-size: 13px; line-height: 1.7; color: var(--c-muted); }
-.ab-here__credit span { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; margin-inline-end: 6px; }
+.ab-here__credit span { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; margin-inline-end: 6px; }
 :lang(ar) .ab-here__credit span { letter-spacing: 0; font-size: 12px; }
 .ab-here__fact { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 12px; padding-block: 11px; border-block-start: 1px solid var(--c-line); }
 .ab-here__fact:last-child { border-block-end: 1px solid var(--c-line); }
