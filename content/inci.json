@@ -31,8 +31,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "Skin-conditioning ingredient commonly used in soothing formulas.",
-    "ar": "مكوّن مكيّف للبشرة، وبيُستخدم كتير في التركيبات المهدّية."
+    "en": "A skin-conditioning ingredient commonly used in soothing skincare formulas.",
+    "ar": "مكوّن بيُستخدم في تركيبات العناية بالبشرة للمساعدة على تهدئتها."
    },
    "products": [
     "daily-reset-cleanser",
@@ -45,12 +45,12 @@
    "inci": "Aloe Barbadensis Leaf Extract",
    "name": {
     "en": "Aloe vera leaf extract",
-    "ar": "مستخلص أوراق الصبار"
+    "ar": "مستخلص أوراق الألوفيرا"
    },
    "group": "extract",
    "description": {
-    "en": "Extract of aloe vera leaf, used for skin conditioning.",
-    "ar": "مستخلص من ورق الصبار، بيُستخدم لتكييف البشرة."
+    "en": "Aloe vera leaf extract, commonly used in hydrating and soothing skincare formulas.",
+    "ar": "مستخلص من أوراق الألوفيرا، بيُستخدم في التركيبات اللي بتساعد على ترطيب البشرة وتهدئتها."
    },
    "products": [
     "daily-reset-cleanser",
@@ -103,8 +103,8 @@
    },
    "group": "solvent",
    "description": {
-    "en": "The base of the formula that the other ingredients dissolve in.",
-    "ar": "أساس التركيبة اللي باقي المكونات بتدوب فيه."
+    "en": "Water forms the base of many skincare formulas and acts as a solvent for water-soluble ingredients.",
+    "ar": "المية هي أساس تركيبات كتير من منتجات العناية بالبشرة، وبتعمل كمذيب للمكوّنات القابلة للذوبان فيها."
    },
    "products": [
     "daily-reset-cleanser",
@@ -123,8 +123,8 @@
    },
    "group": "uv_filter",
    "description": {
-    "en": "Broad-spectrum UV filter that absorbs both UVA and UVB.",
-    "ar": "فلتر واسع الطيف بيمتص أشعة UVA وUVB الاتنين."
+    "en": "A broad-spectrum UV filter that absorbs both UVA and UVB radiation.",
+    "ar": "فلتر واسع الطيف بيمتص الأشعة فوق البنفسجية UVA وUVB."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -157,8 +157,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "A component of chamomile, used in comforting formulas.",
-    "ar": "من مكونات البابونج، وبيُستخدم في التركيبات اللي بتريّح البشرة."
+    "en": "An ingredient naturally found in chamomile, commonly used in soothing skincare formulas.",
+    "ar": "مكوّن موجود طبيعيًا في البابونج، وبيُستخدم في تركيبات العناية بالبشرة اللي بتساعد على تهدئتها."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -174,8 +174,8 @@
    },
    "group": "emollient",
    "description": {
-    "en": "Light emollient that helps UV filters spread evenly.",
-    "ar": "مادة مليّنة خفيفة بتساعد فلاتر الشمس تتوزّع بالتساوي."
+    "en": "A lightweight emollient that helps UV filters spread evenly and contributes to a smooth finish.",
+    "ar": "مادة مطرّية خفيفة بتساعد فلاتر الأشعة فوق البنفسجية تتوزّع بالتساوي، وبتدّي التركيبة ملمس ناعم."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -192,7 +192,7 @@
    "group": "emollient",
    "description": {
     "en": "Light emollient made from fatty acids and glycerin.",
-    "ar": "مادة مليّنة خفيفة معمولة من أحماض دهنية وجلسرين."
+    "ar": "مادة مطرّية خفيفة معمولة من أحماض دهنية وجلسرين."
    },
    "products": [
     "daily-barrier-moisturizing-cream",
@@ -226,8 +226,8 @@
    },
    "group": "thickener",
    "description": {
-    "en": "Gelling agent that gives the cream its body.",
-    "ar": "مادة مكوّنة للجل بتدّي الكريم قوامه."
+    "en": "A thickening ingredient that helps give the cream its texture and consistency.",
+    "ar": "مكوّن بيساعد على تكثيف التركيبة، وبيدّي الكريم قوامه."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -260,8 +260,8 @@
    },
    "group": "lipid",
    "description": {
-    "en": "One of the lipids naturally found in the skin’s outer layer.",
-    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة."
+    "en": "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier.",
+    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -277,8 +277,8 @@
    },
    "group": "lipid",
    "description": {
-    "en": "One of the lipids naturally found in the skin’s outer layer.",
-    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة."
+    "en": "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier.",
+    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -294,8 +294,8 @@
    },
    "group": "lipid",
    "description": {
-    "en": "One of the lipids naturally found in the skin’s outer layer.",
-    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة."
+    "en": "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier.",
+    "ar": "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -311,8 +311,8 @@
    },
    "group": "emollient",
    "description": {
-    "en": "Fatty alcohol (not a drying alcohol) that softens and stabilises the cream.",
-    "ar": "كحول دهني (مش من الكحولات اللي بتنشّف البشرة) بيليّن الكريم وبيثبّته."
+    "en": "A fatty alcohol, different from drying alcohols, that helps soften the skin and stabilize the formula.",
+    "ar": "كحول دهني مختلف عن الكحولات اللي ممكن تنشّف البشرة. بيساعد على تنعيم البشرة وثبات التركيبة."
    },
    "products": [
     "daily-barrier-moisturizing-cream",
@@ -376,7 +376,7 @@
    "inci": "Coco-Glucoside",
    "name": {
     "en": "Coco-glucoside",
-    "ar": "كوكو غلوكوسيد"
+    "ar": "كوكو جلوكوسيد"
    },
    "group": "cleansing",
    "description": {
@@ -415,8 +415,8 @@
    },
    "group": "chelating",
    "description": {
-    "en": "Binds trace metals in water to keep the formula stable.",
-    "ar": "بيمسك المعادن البسيطة اللي في المية عشان التركيبة تفضل ثابتة."
+    "en": "Binds trace metal ions to help maintain formula stability.",
+    "ar": "بيرتبط بأيونات المعادن الموجودة بكميات صغيرة، وبيساعد على ثبات التركيبة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -432,8 +432,8 @@
    },
    "group": "chelating",
    "description": {
-    "en": "Binds trace metals in water to keep the formula stable.",
-    "ar": "بيمسك المعادن البسيطة اللي في المية عشان التركيبة تفضل ثابتة."
+    "en": "Binds trace metal ions to help maintain formula stability.",
+    "ar": "بيرتبط بأيونات المعادن الموجودة بكميات صغيرة، وبيساعد على ثبات التركيبة."
    },
    "products": [
     "daily-reset-cleanser",
@@ -451,8 +451,8 @@
    },
    "group": "uv_filter",
    "description": {
-    "en": "UV filter that absorbs UVB.",
-    "ar": "فلتر بيمتص أشعة UVB."
+    "en": "A UV filter that primarily absorbs UVB radiation.",
+    "ar": "فلتر للأشعة فوق البنفسجية بيمتص بشكل أساسي أشعة UVB."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -468,8 +468,8 @@
    },
    "group": "uv_filter",
    "description": {
-    "en": "UV filter that absorbs UVB.",
-    "ar": "فلتر بيمتص أشعة UVB."
+    "en": "A UV filter that primarily absorbs UVB radiation.",
+    "ar": "فلتر للأشعة فوق البنفسجية بيمتص بشكل أساسي أشعة UVB."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -485,8 +485,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "Skin-conditioning agent that also supports the preservative system.",
-    "ar": "مادة مكيّفة للبشرة، وكمان بتدعم نظام الحفظ في التركيبة."
+    "en": "A skin-conditioning ingredient that also helps support the formula’s preservative system.",
+    "ar": "مكوّن للعناية بالبشرة، وكمان بيساعد على تعزيز فعالية المواد الحافظة في التركيبة."
    },
    "products": [
     "daily-reset-cleanser",
@@ -505,8 +505,8 @@
    },
    "group": "humectant",
    "description": {
-    "en": "Humectant that draws water into the skin’s surface.",
-    "ar": "مادة مرطّبة بتشد المية لسطح البشرة."
+    "en": "A humectant that attracts and helps retain water in the skin’s outer layer.",
+    "ar": "مكوّن مرطّب بيجذب المية وبيساعد البشرة تحتفظ بيها."
    },
    "products": [
     "daily-reset-cleanser",
@@ -538,12 +538,12 @@
    "inci": "Glycyrrhiza Glabra Root Extract",
    "name": {
     "en": "Licorice root extract",
-    "ar": "مستخلص جذر العرقسوس"
+    "ar": "مستخلص جذور العرقسوس"
    },
    "group": "extract",
    "description": {
-    "en": "Extract of licorice root, used for skin conditioning.",
-    "ar": "مستخلص من جذر العرقسوس، بيُستخدم لتكييف البشرة."
+    "en": "Licorice root extract, commonly used in soothing skincare formulas.",
+    "ar": "مستخلص من جذور العرقسوس، بيُستخدم في التركيبات اللي بتساعد على تهدئة البشرة."
    },
    "products": [
     "daily-reset-cleanser"
@@ -560,7 +560,7 @@
    "group": "emollient",
    "description": {
     "en": "Light, fast-spreading emollient.",
-    "ar": "مادة مليّنة خفيفة وبتنتشر بسرعة."
+    "ar": "مادة مطرّية خفيفة، وبتنتشر بسرعة على البشرة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -572,7 +572,7 @@
    "inci": "Lauryl Glucoside",
    "name": {
     "en": "Lauryl glucoside",
-    "ar": "لوريل غلوكوسيد"
+    "ar": "لوريل جلوكوسيد"
    },
    "group": "cleansing",
    "description": {
@@ -610,8 +610,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "Vitamin B3. A multitasking ingredient used for oil balance and more even-looking tone.",
-    "ar": "فيتامين B3. مكوّن بيعمل أكتر من حاجة، وبيُستخدم لتوازن الدهون ولون بشرة يبان متجانس أكتر."
+    "en": "Vitamin B3. A versatile skincare ingredient that helps balance excess oil, improve the appearance of uneven skin tone and support the skin barrier.",
+    "ar": "فيتامين B3. مكوّن متعدد الفوايد، بيساعد على توازن الدهون الزايدة، وتحسين مظهر لون البشرة غير الموحّد، ودعم حاجز البشرة."
    },
    "products": [
     "clarity-serum",
@@ -662,12 +662,12 @@
    "inci": "PEG-120 Methyl Glucose Dioleate",
    "name": {
     "en": "PEG-120 methyl glucose dioleate",
-    "ar": "PEG-120 ميثيل غلوكوز ديوليات"
+    "ar": "PEG-120 ميثيل جلوكوز ديوليات"
    },
    "group": "thickener",
    "description": {
-    "en": "Thickens the cleanser into a gel.",
-    "ar": "بيكثّف الغسول ويحوّله لجل."
+    "en": "A thickening ingredient that helps give the cleanser its gel texture.",
+    "ar": "مكوّن بيساعد على تكثيف الغسول ويدّيه قوام الجل."
    },
    "products": [
     "daily-reset-cleanser"
@@ -684,7 +684,7 @@
    "group": "emollient",
    "description": {
     "en": "Coconut-derived emollient used in cleansers.",
-    "ar": "مادة مليّنة مشتقة من جوز الهند، بتُستخدم في الغسولات."
+    "ar": "مادة مطرّية مشتقة من جوز الهند، بتُستخدم في الغسولات."
    },
    "products": [
     "daily-reset-cleanser"
@@ -700,8 +700,8 @@
    },
    "group": "preservative",
    "description": {
-    "en": "Preservative that keeps the formula free from microbial growth.",
-    "ar": "مادة حافظة بتحمي التركيبة من نمو الميكروبات."
+    "en": "A preservative that helps protect the formula against microbial growth.",
+    "ar": "مادة حافظة بتساعد على حماية التركيبة من نمو الميكروبات."
    },
    "products": [
     "daily-reset-cleanser",
@@ -720,8 +720,8 @@
    },
    "group": "lipid",
    "description": {
-    "en": "Lipid building block related to ceramides.",
-    "ar": "وحدة بناء دهنية قريبة من السيراميدات."
+    "en": "A lipid component naturally found in the skin and involved in the structure of certain ceramides.",
+    "ar": "مكوّن دهني موجود طبيعيًا في البشرة، وبيدخل في تكوين بعض أنواع السيراميدات."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -738,7 +738,7 @@
    "group": "cleansing",
    "description": {
     "en": "Surfactant that helps dissolve other ingredients into the cleanser.",
-    "ar": "مادة منظّفة بتساعد باقي المكونات تدوب في الغسول."
+    "ar": "مادة منظّفة بتساعد باقي المكوّنات تدوب في الغسول."
    },
    "products": [
     "daily-reset-cleanser"
@@ -755,7 +755,7 @@
    "group": "conditioning",
    "description": {
     "en": "Conditioning polymer that leaves a soft feel after rinsing.",
-    "ar": "بوليمر مكيّف بيسيب ملمس ناعم بعد الشطف."
+    "ar": "بوليمر بيساعد البشرة تحتفظ بملمس ناعم بعد الشطف."
    },
    "products": [
     "daily-reset-cleanser"
@@ -767,12 +767,12 @@
    "inci": "Propylene Glycol",
    "name": {
     "en": "Propylene glycol",
-    "ar": "بروبيلين غليكول"
+    "ar": "بروبيلين جليكول"
    },
    "group": "humectant",
    "description": {
     "en": "Humectant and solvent that helps other ingredients dissolve.",
-    "ar": "مادة مرطّبة ومذيبة بتساعد باقي المكونات تدوب."
+    "ar": "مادة مرطّبة ومذيبة بتساعد باقي المكوّنات تدوب."
    },
    "products": [
     "daily-reset-cleanser",
@@ -791,8 +791,8 @@
    },
    "group": "humectant",
    "description": {
-    "en": "Salt form of hyaluronic acid. A humectant that binds water for hydration.",
-    "ar": "الصورة الملحية من الهيالورونيك أسيد. مادة مرطّبة بتمسك المية عشان ترطّب البشرة."
+    "en": "A salt form of hyaluronic acid that attracts and retains water to help keep the skin hydrated.",
+    "ar": "شكل من أملاح الهيالورونيك أسيد، بيجذب المية وبيساعد البشرة تحتفظ بالترطيب."
    },
    "products": [
     "clarity-serum",
@@ -843,8 +843,8 @@
    },
    "group": "humectant",
    "description": {
-    "en": "Humectant; a component of skin’s natural moisturizing factor.",
-    "ar": "مادة مرطّبة، ومن مكونات عامل الترطيب الطبيعي في البشرة."
+    "en": "A humectant associated with the skin’s natural moisturizing factor (NMF), helping the skin retain water.",
+    "ar": "مكوّن مرطّب مرتبط بالمواد الموجودة طبيعيًا في البشرة واللي بتساعدها تحتفظ بالمية."
    },
    "products": [
     "daily-reset-cleanser",
@@ -861,8 +861,8 @@
    },
    "group": "emollient",
    "description": {
-    "en": "Stable form of squalene, a lipid found in skin’s own oils.",
-    "ar": "شكل ثابت من السكوالين، وهو دهن موجود في الزيوت الطبيعية للبشرة."
+    "en": "A stable form of squalene, a lipid naturally found in the skin’s oils. Used as an emollient to help soften the skin.",
+    "ar": "شكل ثابت من السكوالين، وهو من الدهون الموجودة طبيعيًا في زيوت البشرة. بيُستخدم كمادة مطرّية بتساعد على تنعيم البشرة."
    },
    "products": [
     "daily-barrier-moisturizing-cream"
@@ -878,8 +878,8 @@
    },
    "group": "antioxidant",
    "description": {
-    "en": "Antioxidant that helps protect the formula from oxidation.",
-    "ar": "مضاد أكسدة بيساعد يحمي التركيبة من التأكسد."
+    "en": "A stable form of vitamin E commonly used in skin-conditioning formulas.",
+    "ar": "شكل ثابت من فيتامين E، بيُستخدم في تركيبات العناية بالبشرة."
    },
    "products": [
     "daily-defense-sunscreen-spf-50"
@@ -895,8 +895,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "Used in cosmetic formulas targeting the appearance of dark spots and uneven tone.",
-    "ar": "بيُستخدم في التركيبات التجميلية اللي بتستهدف شكل البقع الداكنة ولون البشرة غير المتجانس."
+    "en": "Used in skincare formulas to help improve the appearance of dark spots and uneven skin tone.",
+    "ar": "بيُستخدم في تركيبات العناية بالبشرة للمساعدة على تحسين مظهر التصبغات ولون البشرة غير الموحّد."
    },
    "products": [
     "clarity-serum"
@@ -929,7 +929,7 @@
    },
    "group": "thickener",
    "description": {
-    "en": "Gum made by fermentation that thickens and stabilises.",
+    "en": "Gum made by fermentation that thickens and stabilizes.",
     "ar": "صمغ بيتعمل بالتخمير، بيكثّف التركيبة وبيثبّتها."
    },
    "products": [
@@ -959,7 +959,7 @@
    "inci": "Xylitylglucoside",
    "name": {
     "en": "Xylitylglucoside",
-    "ar": "زيليتيل غلوكوسيد"
+    "ar": "زيليتيل جلوكوسيد"
    },
    "group": "humectant",
    "description": {
@@ -980,8 +980,8 @@
    },
    "group": "conditioning",
    "description": {
-    "en": "Zinc salt of PCA, a component of skin's natural moisturizing factor. Used in oil-balancing formulas.",
-    "ar": "ملح زنك من حمض PCA، وده من مكونات عامل الترطيب الطبيعي في البشرة. بيُستخدم في التركيبات اللي بتوازن الدهون."
+    "en": "A zinc salt of PCA. PCA is part of the skin’s natural moisturizing factor, while Zinc PCA is commonly used in formulas that help balance excess oil.",
+    "ar": "مركّب من الزنك وPCA. مادة PCA من المواد الموجودة طبيعيًا في البشرة واللي بتساعدها تحتفظ بالترطيب، أما زنك PCA فبيُستخدم في التركيبات اللي بتساعد على توازن الدهون الزايدة."
    },
    "products": [
     "daily-reset-cleanser",

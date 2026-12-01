@@ -1,0 +1,443 @@
+{
+ "inci": [
+  {
+   "handle": "allantoin",
+   "en": [
+    "Skin-conditioning ingredient commonly used in soothing formulas.",
+    "A skin-conditioning ingredient commonly used in soothing skincare formulas."
+   ],
+   "ar": [
+    "مكوّن مكيّف للبشرة، وبيُستخدم كتير في التركيبات المهدّية.",
+    "مكوّن بيُستخدم في تركيبات العناية بالبشرة للمساعدة على تهدئتها."
+   ]
+  },
+  {
+   "handle": "aloe-barbadensis-leaf-extract",
+   "en": [
+    "Extract of aloe vera leaf, used for skin conditioning.",
+    "Aloe vera leaf extract, commonly used in hydrating and soothing skincare formulas."
+   ],
+   "ar": [
+    "مستخلص من ورق الصبار، بيُستخدم لتكييف البشرة.",
+    "مستخلص من أوراق الألوفيرا، بيُستخدم في التركيبات اللي بتساعد على ترطيب البشرة وتهدئتها."
+   ],
+   "name_ar": [
+    "مستخلص أوراق الصبار",
+    "مستخلص أوراق الألوفيرا"
+   ]
+  },
+  {
+   "handle": "aqua",
+   "en": [
+    "The base of the formula that the other ingredients dissolve in.",
+    "Water forms the base of many skincare formulas and acts as a solvent for water-soluble ingredients."
+   ],
+   "ar": [
+    "أساس التركيبة اللي باقي المكونات بتدوب فيه.",
+    "المية هي أساس تركيبات كتير من منتجات العناية بالبشرة، وبتعمل كمذيب للمكوّنات القابلة للذوبان فيها."
+   ]
+  },
+  {
+   "handle": "bis-ethylhexyloxyphenol-methoxyphenyl-triazine",
+   "en": [
+    "Broad-spectrum UV filter that absorbs both UVA and UVB.",
+    "A broad-spectrum UV filter that absorbs both UVA and UVB radiation."
+   ],
+   "ar": [
+    "فلتر واسع الطيف بيمتص أشعة UVA وUVB الاتنين.",
+    "فلتر واسع الطيف بيمتص الأشعة فوق البنفسجية UVA وUVB."
+   ]
+  },
+  {
+   "handle": "bisabolol",
+   "en": [
+    "A component of chamomile, used in comforting formulas.",
+    "An ingredient naturally found in chamomile, commonly used in soothing skincare formulas."
+   ],
+   "ar": [
+    "من مكونات البابونج، وبيُستخدم في التركيبات اللي بتريّح البشرة.",
+    "مكوّن موجود طبيعيًا في البابونج، وبيُستخدم في تركيبات العناية بالبشرة اللي بتساعد على تهدئتها."
+   ]
+  },
+  {
+   "handle": "c12-15-alkyl-benzoate",
+   "en": [
+    "Light emollient that helps UV filters spread evenly.",
+    "A lightweight emollient that helps UV filters spread evenly and contributes to a smooth finish."
+   ],
+   "ar": [
+    "مادة مليّنة خفيفة بتساعد فلاتر الشمس تتوزّع بالتساوي.",
+    "مادة مطرّية خفيفة بتساعد فلاتر الأشعة فوق البنفسجية تتوزّع بالتساوي، وبتدّي التركيبة ملمس ناعم."
+   ]
+  },
+  {
+   "handle": "caprylic-capric-triglyceride",
+   "ar": [
+    "مادة مليّنة خفيفة معمولة من أحماض دهنية وجلسرين.",
+    "مادة مطرّية خفيفة معمولة من أحماض دهنية وجلسرين."
+   ]
+  },
+  {
+   "handle": "carbomer",
+   "en": [
+    "Gelling agent that gives the cream its body.",
+    "A thickening ingredient that helps give the cream its texture and consistency."
+   ],
+   "ar": [
+    "مادة مكوّنة للجل بتدّي الكريم قوامه.",
+    "مكوّن بيساعد على تكثيف التركيبة، وبيدّي الكريم قوامه."
+   ]
+  },
+  {
+   "handle": "ceramide-ap",
+   "en": [
+    "One of the lipids naturally found in the skin’s outer layer.",
+    "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier."
+   ],
+   "ar": [
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة.",
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
+   ]
+  },
+  {
+   "handle": "ceramide-eop",
+   "en": [
+    "One of the lipids naturally found in the skin’s outer layer.",
+    "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier."
+   ],
+   "ar": [
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة.",
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
+   ]
+  },
+  {
+   "handle": "ceramide-np",
+   "en": [
+    "One of the lipids naturally found in the skin’s outer layer.",
+    "One of the lipids naturally found in the skin’s outer layer, where ceramides play an important role in the skin barrier."
+   ],
+   "ar": [
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة.",
+    "واحد من الدهون الموجودة طبيعيًا في الطبقة الخارجية من البشرة، والسيراميدات ليها دور مهم في دعم حاجز البشرة."
+   ]
+  },
+  {
+   "handle": "cetearyl-alcohol",
+   "en": [
+    "Fatty alcohol (not a drying alcohol) that softens and stabilises the cream.",
+    "A fatty alcohol, different from drying alcohols, that helps soften the skin and stabilize the formula."
+   ],
+   "ar": [
+    "كحول دهني (مش من الكحولات اللي بتنشّف البشرة) بيليّن الكريم وبيثبّته.",
+    "كحول دهني مختلف عن الكحولات اللي ممكن تنشّف البشرة. بيساعد على تنعيم البشرة وثبات التركيبة."
+   ]
+  },
+  {
+   "handle": "coco-glucoside",
+   "name_ar": [
+    "كوكو غلوكوسيد",
+    "كوكو جلوكوسيد"
+   ]
+  },
+  {
+   "handle": "disodium-edta",
+   "en": [
+    "Binds trace metals in water to keep the formula stable.",
+    "Binds trace metal ions to help maintain formula stability."
+   ],
+   "ar": [
+    "بيمسك المعادن البسيطة اللي في المية عشان التركيبة تفضل ثابتة.",
+    "بيرتبط بأيونات المعادن الموجودة بكميات صغيرة، وبيساعد على ثبات التركيبة."
+   ]
+  },
+  {
+   "handle": "edta",
+   "en": [
+    "Binds trace metals in water to keep the formula stable.",
+    "Binds trace metal ions to help maintain formula stability."
+   ],
+   "ar": [
+    "بيمسك المعادن البسيطة اللي في المية عشان التركيبة تفضل ثابتة.",
+    "بيرتبط بأيونات المعادن الموجودة بكميات صغيرة، وبيساعد على ثبات التركيبة."
+   ]
+  },
+  {
+   "handle": "ethylhexyl-methoxycinnamate",
+   "en": [
+    "UV filter that absorbs UVB.",
+    "A UV filter that primarily absorbs UVB radiation."
+   ],
+   "ar": [
+    "فلتر بيمتص أشعة UVB.",
+    "فلتر للأشعة فوق البنفسجية بيمتص بشكل أساسي أشعة UVB."
+   ]
+  },
+  {
+   "handle": "ethylhexyl-salicylate",
+   "en": [
+    "UV filter that absorbs UVB.",
+    "A UV filter that primarily absorbs UVB radiation."
+   ],
+   "ar": [
+    "فلتر بيمتص أشعة UVB.",
+    "فلتر للأشعة فوق البنفسجية بيمتص بشكل أساسي أشعة UVB."
+   ]
+  },
+  {
+   "handle": "ethylhexylglycerin",
+   "en": [
+    "Skin-conditioning agent that also supports the preservative system.",
+    "A skin-conditioning ingredient that also helps support the formula’s preservative system."
+   ],
+   "ar": [
+    "مادة مكيّفة للبشرة، وكمان بتدعم نظام الحفظ في التركيبة.",
+    "مكوّن للعناية بالبشرة، وكمان بيساعد على تعزيز فعالية المواد الحافظة في التركيبة."
+   ]
+  },
+  {
+   "handle": "glycerin",
+   "en": [
+    "Humectant that draws water into the skin’s surface.",
+    "A humectant that attracts and helps retain water in the skin’s outer layer."
+   ],
+   "ar": [
+    "مادة مرطّبة بتشد المية لسطح البشرة.",
+    "مكوّن مرطّب بيجذب المية وبيساعد البشرة تحتفظ بيها."
+   ]
+  },
+  {
+   "handle": "glycyrrhiza-glabra-root-extract",
+   "en": [
+    "Extract of licorice root, used for skin conditioning.",
+    "Licorice root extract, commonly used in soothing skincare formulas."
+   ],
+   "ar": [
+    "مستخلص من جذر العرقسوس، بيُستخدم لتكييف البشرة.",
+    "مستخلص من جذور العرقسوس، بيُستخدم في التركيبات اللي بتساعد على تهدئة البشرة."
+   ],
+   "name_ar": [
+    "مستخلص جذر العرقسوس",
+    "مستخلص جذور العرقسوس"
+   ]
+  },
+  {
+   "handle": "isohexadecane",
+   "ar": [
+    "مادة مليّنة خفيفة وبتنتشر بسرعة.",
+    "مادة مطرّية خفيفة، وبتنتشر بسرعة على البشرة."
+   ]
+  },
+  {
+   "handle": "lauryl-glucoside",
+   "name_ar": [
+    "لوريل غلوكوسيد",
+    "لوريل جلوكوسيد"
+   ]
+  },
+  {
+   "handle": "niacinamide",
+   "en": [
+    "Vitamin B3. A multitasking ingredient used for oil balance and more even-looking tone.",
+    "Vitamin B3. A versatile skincare ingredient that helps balance excess oil, improve the appearance of uneven skin tone and support the skin barrier."
+   ],
+   "ar": [
+    "فيتامين B3. مكوّن بيعمل أكتر من حاجة، وبيُستخدم لتوازن الدهون ولون بشرة يبان متجانس أكتر.",
+    "فيتامين B3. مكوّن متعدد الفوايد، بيساعد على توازن الدهون الزايدة، وتحسين مظهر لون البشرة غير الموحّد، ودعم حاجز البشرة."
+   ]
+  },
+  {
+   "handle": "peg-120-methyl-glucose-dioleate",
+   "en": [
+    "Thickens the cleanser into a gel.",
+    "A thickening ingredient that helps give the cleanser its gel texture."
+   ],
+   "ar": [
+    "بيكثّف الغسول ويحوّله لجل.",
+    "مكوّن بيساعد على تكثيف الغسول ويدّيه قوام الجل."
+   ],
+   "name_ar": [
+    "PEG-120 ميثيل غلوكوز ديوليات",
+    "PEG-120 ميثيل جلوكوز ديوليات"
+   ]
+  },
+  {
+   "handle": "peg-7-glyceryl-cocoate",
+   "ar": [
+    "مادة مليّنة مشتقة من جوز الهند، بتُستخدم في الغسولات.",
+    "مادة مطرّية مشتقة من جوز الهند، بتُستخدم في الغسولات."
+   ]
+  },
+  {
+   "handle": "phenoxyethanol",
+   "en": [
+    "Preservative that keeps the formula free from microbial growth.",
+    "A preservative that helps protect the formula against microbial growth."
+   ],
+   "ar": [
+    "مادة حافظة بتحمي التركيبة من نمو الميكروبات.",
+    "مادة حافظة بتساعد على حماية التركيبة من نمو الميكروبات."
+   ]
+  },
+  {
+   "handle": "phytosphingosine",
+   "en": [
+    "Lipid building block related to ceramides.",
+    "A lipid component naturally found in the skin and involved in the structure of certain ceramides."
+   ],
+   "ar": [
+    "وحدة بناء دهنية قريبة من السيراميدات.",
+    "مكوّن دهني موجود طبيعيًا في البشرة، وبيدخل في تكوين بعض أنواع السيراميدات."
+   ]
+  },
+  {
+   "handle": "poloxamer-184",
+   "ar": [
+    "مادة منظّفة بتساعد باقي المكونات تدوب في الغسول.",
+    "مادة منظّفة بتساعد باقي المكوّنات تدوب في الغسول."
+   ]
+  },
+  {
+   "handle": "polyquaternium-10",
+   "ar": [
+    "بوليمر مكيّف بيسيب ملمس ناعم بعد الشطف.",
+    "بوليمر بيساعد البشرة تحتفظ بملمس ناعم بعد الشطف."
+   ]
+  },
+  {
+   "handle": "propylene-glycol",
+   "ar": [
+    "مادة مرطّبة ومذيبة بتساعد باقي المكونات تدوب.",
+    "مادة مرطّبة ومذيبة بتساعد باقي المكوّنات تدوب."
+   ],
+   "name_ar": [
+    "بروبيلين غليكول",
+    "بروبيلين جليكول"
+   ]
+  },
+  {
+   "handle": "sodium-hyaluronate",
+   "en": [
+    "Salt form of hyaluronic acid. A humectant that binds water for hydration.",
+    "A salt form of hyaluronic acid that attracts and retains water to help keep the skin hydrated."
+   ],
+   "ar": [
+    "الصورة الملحية من الهيالورونيك أسيد. مادة مرطّبة بتمسك المية عشان ترطّب البشرة.",
+    "شكل من أملاح الهيالورونيك أسيد، بيجذب المية وبيساعد البشرة تحتفظ بالترطيب."
+   ]
+  },
+  {
+   "handle": "sodium-pca",
+   "en": [
+    "Humectant; a component of skin’s natural moisturizing factor.",
+    "A humectant associated with the skin’s natural moisturizing factor (NMF), helping the skin retain water."
+   ],
+   "ar": [
+    "مادة مرطّبة، ومن مكونات عامل الترطيب الطبيعي في البشرة.",
+    "مكوّن مرطّب مرتبط بالمواد الموجودة طبيعيًا في البشرة واللي بتساعدها تحتفظ بالمية."
+   ]
+  },
+  {
+   "handle": "squalane",
+   "en": [
+    "Stable form of squalene, a lipid found in skin’s own oils.",
+    "A stable form of squalene, a lipid naturally found in the skin’s oils. Used as an emollient to help soften the skin."
+   ],
+   "ar": [
+    "شكل ثابت من السكوالين، وهو دهن موجود في الزيوت الطبيعية للبشرة.",
+    "شكل ثابت من السكوالين، وهو من الدهون الموجودة طبيعيًا في زيوت البشرة. بيُستخدم كمادة مطرّية بتساعد على تنعيم البشرة."
+   ]
+  },
+  {
+   "handle": "tocopheryl-acetate",
+   "en": [
+    "Antioxidant that helps protect the formula from oxidation.",
+    "A stable form of vitamin E commonly used in skin-conditioning formulas."
+   ],
+   "ar": [
+    "مضاد أكسدة بيساعد يحمي التركيبة من التأكسد.",
+    "شكل ثابت من فيتامين E، بيُستخدم في تركيبات العناية بالبشرة."
+   ]
+  },
+  {
+   "handle": "tranexamic-acid",
+   "en": [
+    "Used in cosmetic formulas targeting the appearance of dark spots and uneven tone.",
+    "Used in skincare formulas to help improve the appearance of dark spots and uneven skin tone."
+   ],
+   "ar": [
+    "بيُستخدم في التركيبات التجميلية اللي بتستهدف شكل البقع الداكنة ولون البشرة غير المتجانس.",
+    "بيُستخدم في تركيبات العناية بالبشرة للمساعدة على تحسين مظهر التصبغات ولون البشرة غير الموحّد."
+   ]
+  },
+  {
+   "handle": "xanthan-gum",
+   "en": [
+    "Gum made by fermentation that thickens and stabilises.",
+    "Gum made by fermentation that thickens and stabilizes."
+   ]
+  },
+  {
+   "handle": "xylitylglucoside",
+   "name_ar": [
+    "زيليتيل غلوكوسيد",
+    "زيليتيل جلوكوسيد"
+   ]
+  },
+  {
+   "handle": "zinc-pca",
+   "en": [
+    "Zinc salt of PCA, a component of skin's natural moisturizing factor. Used in oil-balancing formulas.",
+    "A zinc salt of PCA. PCA is part of the skin’s natural moisturizing factor, while Zinc PCA is commonly used in formulas that help balance excess oil."
+   ],
+   "ar": [
+    "ملح زنك من حمض PCA، وده من مكونات عامل الترطيب الطبيعي في البشرة. بيُستخدم في التركيبات اللي بتوازن الدهون.",
+    "مركّب من الزنك وPCA. مادة PCA من المواد الموجودة طبيعيًا في البشرة واللي بتساعدها تحتفظ بالترطيب، أما زنك PCA فبيُستخدم في التركيبات اللي بتساعد على توازن الدهون الزايدة."
+   ]
+  }
+ ],
+ "key": {
+  "zinc-pca": {
+   "id": "gid://shopify/Metaobject/326932660482",
+   "en_old": "Zinc salt of PCA, a component of skin's natural moisturizing factor. Used in oil-balancing formulas.",
+   "ar_old": "ملح زنك من حمض PCA، وده من مكونات عامل الترطيب الطبيعي في البشرة. بيُستخدم في التركيبات اللي بتوازن الدهون.",
+   "en": "Commonly used in formulas that help balance excess oil.",
+   "ar": "بيُستخدم في التركيبات اللي بتساعد على توازن الدهون الزايدة."
+  },
+  "niacinamide": {
+   "id": "gid://shopify/Metaobject/326932758786",
+   "en_old": "Vitamin B3. A multitasking ingredient used for oil balance and more even-looking tone.",
+   "ar_old": "فيتامين B3. مكوّن بيعمل أكتر من حاجة، وبيُستخدم لتوازن الدهون ولون بشرة يبان متجانس أكتر.",
+   "en": "Vitamin B3. Helps balance excess oil, improve the appearance of uneven skin tone and support the skin barrier.",
+   "ar": "فيتامين B3. بيساعد على توازن الدهون الزايدة، وتحسين مظهر لون البشرة غير الموحّد، ودعم حاجز البشرة."
+  },
+  "tranexamic-acid": {
+   "id": "gid://shopify/Metaobject/326932791554",
+   "en_old": "Used in cosmetic formulas targeting the appearance of dark spots and uneven tone.",
+   "ar_old": "بيُستخدم في التركيبات التجميلية اللي بتستهدف شكل البقع الداكنة ولون البشرة غير المتجانس.",
+   "en": "Helps improve the appearance of dark spots and uneven skin tone.",
+   "ar": "بيساعد على تحسين مظهر التصبغات ولون البشرة غير الموحّد."
+  },
+  "sodium-hyaluronate": {
+   "id": "gid://shopify/Metaobject/326932824322",
+   "en_old": "Salt form of hyaluronic acid. A humectant that binds water for hydration.",
+   "ar_old": "الصورة الملحية من الهيالورونيك أسيد. مادة مرطّبة بتمسك المية عشان ترطّب البشرة.",
+   "en": "Attracts and helps retain water for skin hydration.",
+   "ar": "بيجذب المية وبيساعد البشرة تحتفظ بالترطيب."
+  },
+  "bisabolol": {
+   "id": "gid://shopify/Metaobject/326932889858",
+   "en_old": "A component of chamomile, used in comforting formulas.",
+   "ar_old": "من مكونات البابونج، وبيُستخدم في التركيبات اللي بتريّح البشرة.",
+   "en": "An ingredient naturally found in chamomile, commonly used in soothing skincare formulas.",
+   "ar": "مكوّن موجود طبيعيًا في البابونج، وبيُستخدم في تركيبات العناية بالبشرة اللي بتساعد على تهدئتها."
+  }
+ },
+ "labels": {
+  "cleansing": "منظّف",
+  "humectant": "مرطّب جاذب للماء",
+  "emollient": "مطرّي",
+  "conditioning": "للعناية بالبشرة",
+  "chelating": "عامل رابط للمعادن",
+  "texture": "محسّن للقوام"
+ }
+}
