@@ -20,6 +20,20 @@
     </ol>
   </div>
 </section>
+<script>
+  /* The rules light up as she reads (DECISIONS 412): each one is faded until it reaches the middle of the screen, then
+     turns full colour, its dot grows and a line in its step colour draws under it. Rules she has passed stay lit. */
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = [...root.querySelectorAll('.ab-mf__item')];
+    root.classList.add('is-live');
+    let ticking = false;
+    const tick = () => { ticking = false; const line = innerHeight * 0.62; items.forEach((el) => el.classList.toggle('is-on', el.getBoundingClientRect().top < line)); };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+    addEventListener('resize', tick); tick();
+  })();
+</script>
 
 {% schema %}
 {
