@@ -1,0 +1,93 @@
+{
+ "entries": {
+  "allantoin": {
+   "ar": "مكوّن بيحافظ على نعومة البشرة، وبيُستخدم كتير في التركيبات اللي بتهدّي البشرة.",
+   "why": "\"مكيّف\" reads like an air conditioner"
+  },
+  "aloe-barbadensis-leaf-extract": {
+   "ar": "مستخلص من ورق الصبار، بيُستخدم عشان يحافظ على نعومة البشرة.",
+   "why": "\"تكييف البشرة\" reads like air conditioning"
+  },
+  "c12-15-alkyl-benzoate": {
+   "ar": "مادة مطرّية خفيفة بتساعد فلاتر الشمس تتوزّع بالتساوي.",
+   "why": "\"مليّنة\" also means laxative"
+  },
+  "caprylic-capric-triglyceride": {
+   "ar": "مادة مطرّية خفيفة معمولة من أحماض دهنية وجلسرين.",
+   "why": "\"مليّنة\" also means laxative"
+  },
+  "carbomer": {
+   "ar": "مادة بتحوّل التركيبة لجل، وبتدّي الكريم قوامه.",
+   "why": "\"مكوّنة للجل\" is a literal translation"
+  },
+  "cetearyl-alcohol": {
+   "en": "Fatty alcohol (not a drying alcohol) that softens and stabilizes the cream.",
+   "why": "EN: one spelling (US) across the site"
+  },
+  "disodium-edta": {
+   "ar": "بيرتبط بالمعادن اللي بتكون في المية بكميات صغيرة، عشان التركيبة تفضل ثابتة.",
+   "why": "\"المعادن البسيطة\" is unclear"
+  },
+  "edta": {
+   "ar": "بيرتبط بالمعادن اللي بتكون في المية بكميات صغيرة، عشان التركيبة تفضل ثابتة.",
+   "why": "\"المعادن البسيطة\" is unclear"
+  },
+  "ethylhexylglycerin": {
+   "ar": "مادة بتحافظ على نعومة البشرة، وكمان بتدعم المادة الحافظة في التركيبة.",
+   "why": "\"مكيّفة\" and \"نظام الحفظ\" are literal"
+  },
+  "glycyrrhiza-glabra-root-extract": {
+   "ar": "مستخلص من جذر العرقسوس، بيُستخدم عشان يحافظ على نعومة البشرة.",
+   "why": "\"تكييف البشرة\" reads like air conditioning"
+  },
+  "isohexadecane": {
+   "ar": "مادة مطرّية خفيفة، وبتنتشر بسرعة على البشرة.",
+   "why": "\"مليّنة\" also means laxative"
+  },
+  "niacinamide": {
+   "ar": "فيتامين B3. مكوّن بيعمل أكتر من حاجة، وبيُستخدم لتوازن الدهون وعشان لون البشرة يبان موحّد أكتر.",
+   "why": "\"لون بشرة يبان متجانس\" is awkward; the site says \"موحّد\""
+  },
+  "peg-7-glyceryl-cocoate": {
+   "ar": "مادة مطرّية مشتقة من جوز الهند، بتُستخدم في الغسولات.",
+   "why": "\"مليّنة\" also means laxative"
+  },
+  "phytosphingosine": {
+   "ar": "مكوّن دهني قريب من السيراميدات، وبيدخل في تكوينها.",
+   "why": "\"وحدة بناء دهنية\" is a literal translation"
+  },
+  "polyquaternium-10": {
+   "ar": "بوليمر بيسيب البشرة ناعمة بعد الشطف.",
+   "why": "\"مكيّف\" reads like an air conditioner"
+  },
+  "sodium-hyaluronate": {
+   "ar": "الشكل الملحي من الهيالورونيك أسيد. مادة مرطّبة بتمسك المية عشان ترطّب البشرة.",
+   "why": "\"الصورة الملحية\" is a literal translation"
+  },
+  "sodium-pca": {
+   "ar": "مادة مرطّبة، ومن مكوّنات الترطيب الطبيعية في البشرة.",
+   "why": "\"عامل الترطيب الطبيعي\" is a literal translation"
+  },
+  "tranexamic-acid": {
+   "ar": "بيُستخدم في التركيبات التجميلية اللي بتستهدف مظهر البقع الداكنة ولون البشرة غير الموحّد.",
+   "why": "\"شكل\" → \"مظهر\" (appearance); the site says \"موحّد\""
+  },
+  "xanthan-gum": {
+   "en": "Gum made by fermentation that thickens and stabilizes.",
+   "why": "EN: one spelling (US) across the site"
+  },
+  "zinc-pca": {
+   "ar": "ملح الزنك من حمض PCA، وPCA من مكوّنات الترطيب الطبيعية في البشرة. بيُستخدم في التركيبات اللي بتوازن الدهون.",
+   "en": "Zinc salt of PCA (PCA is part of skin's natural moisturizing factor). Used in oil-balancing formulas.",
+   "why": "accuracy: PCA, not zinc PCA, is the part of skin’s moisturizing factor"
+  }
+ },
+ "groups": {
+  "cleansing": "منظّف",
+  "emollient": "مطرّي",
+  "conditioning": "منعّم للبشرة",
+  "uv_filter": "فلتر حماية من الشمس",
+  "chelating": "مثبّت للتركيبة",
+  "texture": "مُحسّن للقوام"
+ }
+}
