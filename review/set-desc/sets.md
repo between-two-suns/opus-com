@@ -205,3 +205,27 @@ How to use: Apply a few drops to clean, dry skin on the face and neck, morning a
 *وصف البحث:* عبوتين سيروم كلاريتي بـ 5% نياسيناميد و3% ترانيكساميك أسيد: واحدة تستخدميها، وواحدة مستنياكي.
 
 *Arabic name in Shopify:* عبوتان من السيروم → **عبوتين سيروم**
+
+---
+
+# Also for approval: search text for 3 pages that have none
+
+Google and shared links show a run-on piece of the page text today (e.g. "…EGP 1,200 or more.Delivery feesOr…").
+
+## Shipping
+- **EN title:** Delivery in Egypt | Between Two Suns
+- **EN description:** We deliver across Egypt, free in Cairo and Giza on orders of EGP 1,200 or more. See delivery fees, delivery times and order tracking.
+- **AR title:** التوصيل في مصر | Between Two Suns
+- **AR description:** بنوصل لكل مصر، والتوصيل مجاني للقاهرة والجيزة للطلبات من 1,200 ج.م أو أكتر. اعرفي رسوم ومواعيد التوصيل وإزاي تتابعي طلبك.
+
+## Returns
+- **EN title:** Returns & Refunds | Between Two Suns
+- **EN description:** Return unopened products within 14 days of delivery. Damaged, defective or incorrect items are replaced or refunded at no extra shipping cost.
+- **AR title:** الاسترجاع والاسترداد | Between Two Suns
+- **AR description:** تقدري ترجّعي المنتجات المقفولة خلال 14 يوم من الاستلام. والمنتجات التالفة أو المعيبة أو الغلط بنبدّلها أو نرجّع تمنها من غير مصاريف شحن إضافية.
+
+## Creators
+- **EN title:** Creators | Between Two Suns
+- **EN description:** Create skincare content on your own terms with Between Two Suns. Apply to join our creators in Egypt.
+- **AR title:** صنّاع المحتوى | Between Two Suns
+- **AR description:** اعملي محتوى عن العناية بالبشرة بطريقتك مع Between Two Suns. قدّمي وانضمي لصنّاع المحتوى بتوعنا في مصر.
