@@ -214,13 +214,17 @@
    menu); even space before the footer. */
 .acct-out--photo .acct-out__photo { object-position: 62% 30%; }
 .acct-out--photo .acct-out__input, .acct-out--photo .acct-out__go { border-radius: 999px !important; }
-.acct--out:has(.acct-out--photo) { padding-block-end: var(--section-y); }
+.acct--out:has(.acct-out--photo) { padding-block-end: 0; }
+/* Owner (DECISIONS 418): the sign-in takes over the whole screen, no footer under it (the menu stays for navigation;
+   the privacy link is in the form). Signed-in pages keep the footer. */
+body:has(.acct-out--photo) .shopify-section-group-footer-group { display: none; }
+body:has(.acct-out--photo) main { padding-block-end: 0 !important; }
 @media (min-width: 990px) {
-  .acct-out--photo { margin-block-start: calc(-1 * var(--hdr, var(--header-h))) !important; min-block-size: calc(100svh - 36px); }
+  .acct-out--photo { margin-block-start: calc(-1 * var(--hdr, var(--header-h))) !important; min-block-size: calc(100svh - var(--ann-h, 36px)); }
   .acct-out--photo .acct-out__panel { padding-block-start: calc(var(--hdr, var(--header-h)) + 40px); }
 }
 @media (max-width: 989px) {
-  .acct-out--photo .acct-out__panel { padding: 28px var(--gutter) 0; }
+  .acct-out--photo .acct-out__panel { padding: 28px var(--gutter) 40px; }
   .acct-out--photo .acct-out__perks--panel { margin-block-start: 24px; }
   .acct-out--photo .acct-out__new { margin-block-start: 24px; }
 }

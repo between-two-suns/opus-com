@@ -30,7 +30,7 @@
     {%- if out_img -%}
       <script>
         /* The photo runs up under the floating menu: --hdr = the menu's real height, set before paint and on resize. */
-        (() => { const el = document.currentScript.parentElement; const fit = () => { const h = document.querySelector('.shopify-section:has(> .site-header-wrap)') || document.querySelector('.site-header-wrap'); if (h) el.style.setProperty('--hdr', h.offsetHeight + 'px'); }; fit(); addEventListener('resize', fit, { passive: true }); })();
+        (() => { const el = document.currentScript.parentElement; const fit = () => { const h = document.querySelector('.shopify-section:has(> .site-header-wrap)') || document.querySelector('.site-header-wrap'); if (h) el.style.setProperty('--hdr', h.offsetHeight + 'px'); const a = document.querySelector('.shopify-section:has(> .announcement), .announcement'); el.style.setProperty('--ann-h', (a ? a.offsetHeight : 0) + 'px'); }; fit(); addEventListener('resize', fit, { passive: true }); })();
       </script>
     {%- endif -%}
       <div class="acct-out__stage" aria-hidden="true">
