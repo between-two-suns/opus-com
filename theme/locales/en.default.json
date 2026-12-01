@@ -35,7 +35,7 @@
   "announcement": {
     "default_1": "Climate-adapted skincare",
     "default_2": "Made in Egypt",
-    "free_delivery": "Free standard delivery on orders {{ amount }}+"
+    "free_delivery": "Free delivery in Cairo & Giza on orders {{ amount }}+"
   },
   "header": {
     "menu": "Menu",
@@ -535,8 +535,8 @@
     "taxes_included": "Taxes included.",
     "taxes_excluded": "Taxes calculated at checkout.",
     "shipping_at_checkout": "Delivery calculated at checkout.",
-    "shipping_free": "Free delivery to standard areas.",
-    "shipping_free_remote": "Remote area delivery: {{ amount }}.",
+    "shipping_free": "Free delivery in Cairo and Giza.",
+    "shipping_free_remote": "Outside Cairo and Giza: {{ amount }} delivery.",
     "cod_available": "Cash on delivery available at checkout.",
     "checkout": "Check out",
     "view_cart": "View bag",
@@ -552,9 +552,9 @@
       "other": "{{ count }} items"
     },
     "tier_items_plus": "{{ count }}+ items",
-    "ship_remaining": "You’re {{ amount }} away from free standard delivery.",
-    "ship_unlocked": "Your order qualifies for free standard delivery.",
-    "ship_label": "Progress towards free standard delivery",
+    "ship_remaining": "You’re {{ amount }} away from free delivery in Cairo and Giza.",
+    "ship_unlocked": "Your order qualifies for free delivery in Cairo and Giza.",
+    "ship_label": "Progress towards free delivery in Cairo and Giza",
     "added_short": "Added",
     "routine_count": "{{ count }} of 4 steps",
     "add_short": "Add",
@@ -885,7 +885,7 @@
       },
       "delivery_free": {
         "q": "Is delivery free?",
-        "a": "Standard delivery is free on eligible orders of {{ amount }} or more. The delivery cost for your order is shown at checkout before you pay."
+        "a": "Delivery in Cairo and Giza is free on eligible orders of {{ amount }} or more. The delivery cost for your order is shown at checkout before you pay."
       },
       "returns": {
         "q": "Can I return a product?",
@@ -914,11 +914,11 @@
       },
       "delivery_cost": {
         "q": "How much is delivery?",
-        "a": "Standard delivery is {{ fee }}, and free on orders of {{ amount }} or more (after discounts).",
-        "a_flat": "Standard delivery is {{ fee }}.",
-        "remote": "Remote areas pay {{ remote }}, or {{ remote_over }} on orders of {{ amount }} or more.",
-        "remote_free": "Remote areas pay {{ remote }}; on orders of {{ amount }} or more, delivery is free everywhere.",
-        "remote_flat": "Remote areas pay {{ remote }}.",
+        "a": "Delivery in Cairo and Giza is {{ fee }}, and free on orders of {{ amount }} or more (after discounts).",
+        "a_flat": "Delivery in Cairo and Giza is {{ fee }}.",
+        "remote": "Outside Cairo and Giza, it’s {{ remote }}, or {{ remote_over }} on orders of {{ amount }} or more.",
+        "remote_free": "Outside Cairo and Giza, it’s {{ remote }}; on orders of {{ amount }} or more, delivery is free everywhere.",
+        "remote_flat": "Outside Cairo and Giza, it’s {{ remote }}.",
         "checkout": "The exact cost for your address is shown at checkout before you pay."
       },
       "cod": {
@@ -1775,7 +1775,7 @@
     "shipping": {
       "lead": "Everything you need to know about delivery, from placing your order to receiving it.",
       "f1": "Free delivery",
-      "f1_sub": "On orders of {{ amount }} or more to standard delivery areas.",
+      "f1_sub": "On orders of {{ amount }} or more in Cairo and Giza.",
       "f2": "{{ days }} business days",
       "f2_sub": "Cairo & Giza. Other governorates: {{ days }} business days.",
       "f3_cod": "Cash on delivery",

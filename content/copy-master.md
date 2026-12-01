@@ -249,7 +249,7 @@ PART II — HOMEPAGE COPY
 
 EN
 
-Climate-adapted skincare · Made in Egypt · Free standard delivery on orders EGP 1,200+
+Climate-adapted skincare · Made in Egypt · Free delivery in Cairo & Giza on orders EGP 1,200+
 
 AR
 
@@ -2131,19 +2131,19 @@ Shop all / تسوّقي المنتجات
 
 Delivery progress — EN
 
-You’re EGP {remaining} away from free standard delivery.
+You’re EGP {remaining} away from free delivery in Cairo and Giza.
 
 Delivery progress — AR
 
-فاضلك {remaining} ج.م على التوصيل العادي المجاني.
+فاضلك {remaining} ج.م على التوصيل المجاني للقاهرة والجيزة.
 
 Delivery achieved — EN
 
-You’ve unlocked free standard delivery.
+You’ve unlocked free delivery in Cairo and Giza.
 
 Delivery achieved — AR
 
-طلبك وصل لحد التوصيل العادي المجاني.
+طلبك وصل لحد التوصيل المجاني للقاهرة والجيزة.
 
 Set upgrade — EN
 
@@ -2315,11 +2315,11 @@ When is delivery free?
 
 EN
 
-Free standard delivery applies to eligible orders of EGP 1,200 or more.
+Free delivery in Cairo and Giza applies to eligible orders of EGP 1,200 or more.
 
 AR
 
-التوصيل العادي مجاني للطلبات المؤهّلة بقيمة 1,200 ج.م أو أكتر.
+التوصيل للقاهرة والجيزة مجاني للطلبات المؤهّلة بقيمة 1,200 ج.م أو أكتر.
 
 Can I use the products together?
 
@@ -2371,7 +2371,7 @@ Intro — AR
 
 Summary — EN
 
-Free standard delivery on eligible orders EGP 1,200+.
+Free delivery in Cairo & Giza on eligible orders EGP 1,200+.
 
 Estimated delivery: 1–3 business days in Cairo and Giza, 3–5 business days in other covered areas.
 
