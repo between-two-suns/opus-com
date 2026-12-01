@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "sky": {
+      "type": "about-space",
+      "settings": {}
+    },
+    "routine": {
+      "type": "about-shelf",
+      "settings": {
+        "look": "texture"
+      }
+    },
+    "made": {
+      "type": "about-here",
+      "settings": {}
+    },
+    "rules": {
+      "type": "about-manifesto",
+      "settings": {}
+    },
+    "close": {
+      "type": "about-close",
+      "settings": {
+        "copy_v2": true
+      }
+    },
+    "story": {
+      "type": "about-story-art",
+      "settings": {
+        "art": "shopify://shop_images/bts-about-woman-cutout.png",
+        "art_bg": "mint",
+        "highlight": "sky",
+        "mark_colour": "ink",
+        "art_mark": "icon",
+        "merge_close": true
+      }
+    }
+  },
+  "order": [
+    "sky",
+    "story",
+    "routine",
+    "made",
+    "rules",
+    "close"
+  ]
+}

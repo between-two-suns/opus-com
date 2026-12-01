@@ -148,6 +148,10 @@
   }
   /* Demo (DECISIONS 410): closing card in deep sky blue so the page keeps one colour family (mint + sky). */
   .ab7--sky .ab7__card { background: #1683C8; }
+  /* Demo (DECISIONS 414): the closing card's line merged under "Between Two Suns"; no separate green card. */
+  .ab7 .ab7__merge { margin-block-start: clamp(10px, 1vw, 14px) !important; }
+  .ab7__merge-sign { margin: clamp(10px, 1vw, 14px) 0 0 !important; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 40px); line-height: .95; color: #2BA6DE; }
+  :lang(ar) .ab7__merge-sign { font-family: var(--font-sans); font-weight: 800; text-transform: none; line-height: 1.35; }
   .ab7.is-live [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
   .ab7.is-live [data-r].is-in { opacity: 1; transform: none; }
   /* Card entrance (DECISIONS 407): the card rises, then the big word rises behind her, then the cover lines fade in. */
@@ -191,9 +195,14 @@
       <p class="ab7__created ab7__d ab7__mint">{{ 'about4.created' | t }}</p>
       <h3 class="ab7__name ab7__d">{{ 'about5.name' | t }}</h3>
       <p class="ab7__born">{% if section.settings.copy_v3 %}{{ 'about9.born' | t }}{% else %}{{ 'about3.s3_p1' | t }}{% endif %}</p>
+      {%- if section.settings.merge_close -%}
+        <p class="ab7__born ab7__merge">{{ 'about3.close' | t }}</p>
+        <p class="ab7__merge-sign">{{ 'about3.close_2' | t }}</p>
+      {%- endif -%}
     </div>
   </div>
 
+  {%- unless section.settings.merge_close -%}
   <div class="container ab7__s4">
     <div class="ab7__card" data-r style="--shadow: url('{{ shadow_url }}')">
       <span class="ab7__card-mark" aria-hidden="true"></span>
@@ -202,6 +211,7 @@
       <p class="ab7__sign ab7__d"><span>{{ sw | slice: 0, half | join: ' ' }}</span> <span>{{ sw | slice: half, 20 | join: ' ' }}</span></p>
     </div>
   </div>
+  {%- endunless -%}
 </section>
 <script>
   (() => {
@@ -234,6 +244,7 @@
     { "type": "image_picker", "id": "art", "label": "Artwork cutout (transparent PNG)" },
     { "type": "select", "id": "art_mark", "label": "Mark on the artwork", "default": "icon", "options": [ { "value": "icon", "label": ")( mark" }, { "value": "none", "label": "None" } ] },
     { "type": "select", "id": "highlight", "label": "\"felt like us?\" colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Sky blue" } ] },
+    { "type": "checkbox", "id": "merge_close", "label": "Closing line under the brand name, no green card (demo)", "default": false },
     { "type": "checkbox", "id": "copy_v3", "label": "Fewer \"here\" lines (demo)", "default": false },
     { "type": "select", "id": "card_tone", "label": "Closing card colour", "default": "green", "options": [ { "value": "green", "label": "Brand green" }, { "value": "sky", "label": "Deep sky blue" } ] },
     { "type": "select", "id": "mark_colour", "label": "Mark colour", "default": "ink", "options": [ { "value": "ink", "label": "Navy" }, { "value": "white", "label": "White" }, { "value": "sky", "label": "Sky blue" } ] },
