@@ -23,8 +23,14 @@
         assign login_query = login_parts.last | split: '&'
       endif
     -%}
-    <div class="acct-out">
+    {%- comment -%} DECISIONS 415: choosing a sign-in photo switches to the full-height photo look {%- endcomment -%}
+    {%- assign out_img = nil -%}
+    {%- if section.settings.out_photo -%}{%- assign out_img = section.settings.out_photo -%}{%- endif -%}
+    <div class="acct-out{% if out_img %} acct-out--photo{% endif %}">
       <div class="acct-out__stage" aria-hidden="true">
+        {%- if out_img -%}
+          {{ out_img | image_url: width: 1800 | image_tag: class: 'acct-out__photo', loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1800', sizes: '(min-width: 990px) 50vw, 100vw', alt: '' }}
+        {%- endif -%}
         <span class="acct-out__packs">
           {%- for h in step_handles -%}
             <span class="acct-out__pack" data-step="{{ forloop.index }}" style="--k: {{ forloop.index0 }}">{%- render 'cut-img', handle: h, sizes: '(min-width: 990px) 9vw, 18vw', widths: '120,180,240,360', loading: 'eager', class: 'acct-out__cut' -%}</span>
@@ -247,10 +253,7 @@
   "name": "Account",
   "tag": "div",
   "settings": [
-    {
-      "type": "paragraph",
-      "content": "Every text box starts empty and shows the site's built-in English and Arabic text. Type to replace it, then add the Arabic in Translate & Adapt (free Shopify app), or Arabic visitors will see your English."
-    },
+    { "type": "image_picker", "id": "out_photo", "label": "Sign-in photo", "info": "Portrait or square, at least 1600 px. Choosing a photo switches to the full-height photo look. Empty = the four packs." },
     {
       "type": "header",
       "content": "Text"

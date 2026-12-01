@@ -177,3 +177,35 @@
   .acct-step[data-step='2'] .acct-step__pack { block-size: 72px; margin-block-start: 32px; }
   .acct-step[data-step='3'] .acct-step__pack, .acct-step[data-step='4'] .acct-step__pack { block-size: 84px; margin-block-start: 20px; }
 }
+
+/* ---------- Signed out, photo look (DECISIONS 415, demo): a full-height photo on one side, one calm sign-in on the
+   other, no card. The claim sits on the photo in white; the form column is narrow and centred. ---------- */
+.acct--out:has(.acct-out--photo) { padding-block: 0; }
+.acct-out--photo { margin: 0 !important; max-inline-size: none; border-radius: 0; background: #fff; box-shadow: none; }
+.acct-out--photo .acct-out__stage { padding: 0; background: var(--c-step-4-tint); isolation: isolate; }
+.acct-out--photo .acct-out__packs { display: none; }
+.acct-out--photo .acct-out__photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 30% 40%; z-index: -1; }
+.acct-out--photo .acct-out__stage::after { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(to top, rgba(20, 22, 38, .62), rgba(20, 22, 38, 0)); }
+.acct-out--photo .acct-out__claim { align-self: end; grid-row: 2; padding: 0 clamp(24px, 3.4vw, 52px) clamp(28px, 3.4vw, 48px); color: #fff; gap: 14px; }
+.acct-out--photo .acct-out__title { font-size: clamp(34px, 3.6vw, 56px); max-inline-size: 11ch; }
+.acct-out--photo .acct-out__perks { font-size: 15px; }
+.acct-out--photo .acct-out__perks .icon { background: #fff; color: var(--c-ink); }
+.acct-out--photo .acct-out__panel { justify-items: stretch; max-inline-size: 500px; inline-size: 100%; margin-inline: auto; padding-block: 48px; }
+.acct-out--photo .acct-out__h { font-size: clamp(36px, 3.1vw, 46px); }
+.acct-out--photo .acct-out__lead { margin-block-end: 26px; }
+.acct-out--photo .acct-out__row { flex-direction: column; gap: 12px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none !important; }
+.acct-out--photo .acct-out__input { flex: none; inline-size: 100%; min-block-size: 58px; padding: 0 22px; border: 1.5px solid var(--c-line-strong); border-radius: 999px; background: #fff; }
+.acct-out--photo .acct-out__input:focus { border-color: var(--c-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 18%, transparent); }
+.acct-out--photo .acct-out__go { inline-size: 100%; min-block-size: 56px; justify-content: center; }
+@media (min-width: 990px) {
+  .acct-out--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-block-size: calc(100svh - var(--hdr, var(--header-h)) - 36px); }
+  .acct-out--photo .acct-out__stage { min-block-size: 100%; }
+}
+@media (max-width: 989px) {
+  .acct-out--photo .acct-out__stage { display: grid; grid-template-rows: 1fr auto; block-size: 52svh; min-block-size: 360px; border-radius: 0 0 28px 28px; overflow: hidden; }
+  .acct-out--photo .acct-out__claim { display: grid; padding: 0 var(--gutter) 26px; }
+  .acct-out--photo .acct-out__claim .acct-out__perks { display: none; }
+  .acct-out--photo .acct-out__title { font-size: 38px; }
+  .acct-out--photo .acct-out__panel { padding: 28px var(--gutter) 8px; max-inline-size: none; }
+  .acct-out--photo .acct-out__input, .acct-out--photo .acct-out__go { border-radius: 16px; }
+}
