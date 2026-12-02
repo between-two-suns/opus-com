@@ -12,7 +12,7 @@
     {%- if img %}
     "image": [{{ img | image_url: width: 1200 | prepend: 'https:' | json }}],
     {%- endif %}
-    "description": {{ description | strip_html | strip | truncate: 500 | json }},
+    "description": {{ description | replace: '</p>', '</p> ' | replace: '<br>', ' ' | replace: '</li>', '</li> ' | replace: '</h2>', '</h2> ' | strip_html | strip_newlines | strip | truncate: 500 | json }},
     {%- if v.sku != blank %}
     "sku": {{ v.sku | json }},
     {%- endif %}

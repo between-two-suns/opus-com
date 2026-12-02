@@ -1,0 +1,142 @@
+{
+ "sets": {
+  "the-full-ritual": {
+   "id": "gid://shopify/Product/10408389083394",
+   "en": "<p>Four essentials. One daily routine. Cleanse, treat, moisturize and protect with our complete skincare set, from morning to night.</p><p><strong>Inside the set:</strong> Daily Reset Cleanser (200 mL), Clarity Serum (30 mL), Daily Barrier Moisturizing Cream (50 g), Daily Defense Sunscreen SPF 50+ (50 g).</p><p><strong>Key ingredients across the set:</strong> Zinc PCA, Niacinamide (5% in Clarity Serum), Tranexamic Acid (3% in Clarity Serum), Ceramides, UVA and UVB filters.</p><p><strong>How to use:</strong><br>Morning: Cleanse, apply serum, moisturize and finish with sunscreen.<br>Evening: Cleanse, apply serum and moisturize.</p>",
+   "ar": "<p>أربع أساسيات في روتين واحد. مجموعة متكاملة لتنظيف بشرتك، والعناية بيها، وترطيبها وحمايتها، من الصبح لحد بالليل.</p><p><strong>جوّه المجموعة:</strong> غسول ديلي ريست (200 مل)، سيروم كلاريتي (30 مل)، كريم ديلي باريير المرطّب (50 جم)، واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (50 جم).</p><p><strong>أبرز المكوّنات في المجموعة:</strong> زنك PCA، نياسيناميد (⁦5%⁩ في سيروم كلاريتي)، ترانيكساميك أسيد (⁦3%⁩ في سيروم كلاريتي)، سيراميدات، فلاتر أشعة UVA وUVB.</p><p><strong>طريقة الاستخدام:</strong><br>الصبح: استخدمي الغسول، وبعده السيروم، وبعده المرطّب، وواقي الشمس كآخر خطوة.<br>بالليل: استخدمي الغسول، وبعده السيروم، وبعده المرطّب.</p>",
+   "seo_en": [
+    "The Full Ritual – 4-Step Skincare Set | Between Two Suns",
+    "Four daily skincare essentials in one set: cleanser, serum, moisturizer and SPF 50+ sunscreen. Your morning and evening routine."
+   ],
+   "seo_ar": [
+    "الروتين الكامل للعناية بالبشرة – 4 منتجات | Between Two Suns",
+    "أربع أساسيات للعناية ببشرتك في مجموعة واحدة: غسول، سيروم، مرطّب وواقي شمس ⁦SPF 50+⁩، لروتين الصبح وبالليل."
+   ]
+  },
+  "the-clear-protect-trio": {
+   "id": "gid://shopify/Product/10408389181698",
+   "en": "<p>Cleanse, treat and protect. Three daily essentials for excess oil, uneven skin tone and sun protection, in one streamlined routine.</p><p><strong>Inside the set:</strong> Daily Reset Cleanser (200 mL), Clarity Serum (30 mL), Daily Defense Sunscreen SPF 50+ (50 g).</p><p><strong>Key ingredients across the set:</strong> Zinc PCA, Niacinamide (5% in Clarity Serum), Tranexamic Acid (3% in Clarity Serum), UVA and UVB filters.</p><p><strong>How to use:</strong><br>Morning: Cleanse, apply serum and moisturize if needed. Finish with sunscreen.<br>Evening: Cleanse, apply serum and follow with moisturizer as needed.</p>",
+   "ar": "<p>نضّفي بشرتك، واهتمي بيها، واحميها من الشمس. تلات أساسيات في روتين بسيط للعناية بالدهون الزايدة ولون البشرة غير الموحّد والحماية من الشمس.</p><p><strong>جوّه المجموعة:</strong> غسول ديلي ريست (200 مل)، سيروم كلاريتي (30 مل)، واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (50 جم).</p><p><strong>أبرز المكوّنات في المجموعة:</strong> زنك PCA، نياسيناميد (⁦5%⁩ في سيروم كلاريتي)، ترانيكساميك أسيد (⁦3%⁩ في سيروم كلاريتي)، فلاتر أشعة UVA وUVB.</p><p><strong>طريقة الاستخدام:</strong><br>الصبح: استخدمي الغسول وبعده السيروم، والمرطّب لو بشرتك محتاجاه. وواقي الشمس كآخر خطوة.<br>بالليل: استخدمي الغسول وبعده السيروم والمرطّب حسب احتياج بشرتك.</p>",
+   "seo_en": [
+    "Clear & Protect Trio – Cleanser, Serum & SPF | Between Two Suns",
+    "A three-product skincare set for excess oil, uneven skin tone and daily sun protection. Includes cleanser, serum and SPF 50+ sunscreen."
+   ],
+   "seo_ar": [
+    "ثلاثي الصفاء والحماية – غسول وسيروم وواقي شمس | Between Two Suns",
+    "مجموعة من تلات منتجات للدهون الزايدة ولون البشرة غير الموحّد والحماية من الشمس: غسول وسيروم وواقي شمس ⁦SPF 50+⁩."
+   ]
+  },
+  "the-night-ritual": {
+   "id": "gid://shopify/Product/10408389214466",
+   "en": "<p>End the day with three essentials. Cleanse away the day, care for your skin and replenish hydration before bed.</p><p><strong>Inside the set:</strong> Daily Reset Cleanser (200 mL), Clarity Serum (30 mL), Daily Barrier Moisturizing Cream (50 g).</p><p><strong>Key ingredients across the set:</strong> Zinc PCA, Niacinamide (5% in Clarity Serum), Tranexamic Acid (3% in Clarity Serum), Ceramides.</p><p><strong>How to use:</strong> Evening: Cleanse, apply serum and moisturize. You can also use all three in the morning, followed by sunscreen.</p>",
+   "ar": "<p>اختمي يومك بتلات أساسيات. نضّفي بشرتك، واهتمي بيها، ورطّبيها قبل النوم.</p><p><strong>جوّه المجموعة:</strong> غسول ديلي ريست (200 مل)، سيروم كلاريتي (30 مل)، كريم ديلي باريير المرطّب (50 جم).</p><p><strong>أبرز المكوّنات في المجموعة:</strong> زنك PCA، نياسيناميد (⁦5%⁩ في سيروم كلاريتي)، ترانيكساميك أسيد (⁦3%⁩ في سيروم كلاريتي)، سيراميدات.</p><p><strong>طريقة الاستخدام:</strong> بالليل: استخدمي الغسول، وبعده السيروم، وبعده المرطّب. وتقدري تستخدميهم الصبح كمان، وبعدهم واقي الشمس.</p>",
+   "seo_en": [
+    "The Night Ritual – Evening Skincare Set | Between Two Suns",
+    "Three evening skincare essentials: Daily Reset Cleanser, Clarity Serum and Daily Barrier Moisturizing Cream."
+   ],
+   "seo_ar": [
+    "روتين الليل – مجموعة العناية بالبشرة | Between Two Suns",
+    "تلات أساسيات لروتين العناية ببشرتك بالليل: غسول ديلي ريست، سيروم كلاريتي وكريم ديلي باريير المرطّب."
+   ]
+  },
+  "clear-protect-duo": {
+   "id": "gid://shopify/Product/10408389247234",
+   "en": "<p>Care for uneven skin tone and protect your skin from the sun. Clarity Serum and Daily Defense Sunscreen SPF 50+, together in one set.</p><p><strong>Inside the set:</strong> Clarity Serum (30 mL), Daily Defense Sunscreen SPF 50+ (50 g).</p><p><strong>Key ingredients across the set:</strong> Niacinamide (5% in Clarity Serum), Tranexamic Acid (3% in Clarity Serum), UVA and UVB filters.</p><p><strong>How to use:</strong><br>Morning: Apply serum to clean, dry skin, followed by moisturizer if needed. Finish with sunscreen.<br>Evening: Apply serum to clean, dry skin and follow with moisturizer.</p>",
+   "ar": "<p>اهتمي بلون بشرتك واحميها من الشمس. سيروم كلاريتي وواقي الشمس ديلي ديفنس ⁦SPF 50+⁩ في مجموعة واحدة.</p><p><strong>جوّه المجموعة:</strong> سيروم كلاريتي (30 مل)، واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (50 جم).</p><p><strong>أبرز المكوّنات في المجموعة:</strong> نياسيناميد (⁦5%⁩ في سيروم كلاريتي)، ترانيكساميك أسيد (⁦3%⁩ في سيروم كلاريتي)، فلاتر أشعة UVA وUVB.</p><p><strong>طريقة الاستخدام:</strong><br>الصبح: حطّي السيروم على بشرة نضيفة وناشفة، وبعده المرطّب لو محتاجاه، وواقي الشمس كآخر خطوة.<br>بالليل: استخدمي السيروم على بشرة نضيفة وناشفة، وبعده المرطّب.</p>",
+   "seo_en": [
+    "Clear & Protect Duo – Serum & SPF 50+ | Between Two Suns",
+    "Clarity Serum with 5% Niacinamide and 3% Tranexamic Acid, paired with Daily Defense SPF 50+ for targeted skincare and daily sun protection."
+   ],
+   "seo_ar": [
+    "ثنائي الصفاء والحماية – سيروم وواقي شمس ⁦SPF 50+⁩ | Between Two Suns",
+    "سيروم كلاريتي بـ ⁦5%⁩ نياسيناميد و⁦3%⁩ ترانيكساميك أسيد، مع واقي شمس ⁦SPF 50+⁩ للعناية ببشرتك وحمايتها من الشمس."
+   ]
+  },
+  "the-core-duo": {
+   "id": "gid://shopify/Product/10408389312770",
+   "en": "<p>Start with two essentials. Daily Reset Cleanser and Clarity Serum for daily cleansing, hydration and care for excess oil and uneven skin tone.</p><p><strong>Inside the set:</strong> Daily Reset Cleanser (200 mL), Clarity Serum (30 mL).</p><p><strong>Key ingredients across the set:</strong> Zinc PCA, Niacinamide (5% in Clarity Serum), Tranexamic Acid (3% in Clarity Serum).</p><p><strong>How to use:</strong> Morning and evening: Cleanse, then apply serum to clean, dry skin. Follow with moisturizer as needed, and finish with sunscreen in the morning.</p>",
+   "ar": "<p>ابدئي بمنتجين أساسيين. غسول ديلي ريست وسيروم كلاريتي لتنظيف بشرتك وترطيبها والعناية بالدهون الزايدة ولون البشرة غير الموحّد.</p><p><strong>جوّه المجموعة:</strong> غسول ديلي ريست (200 مل)، سيروم كلاريتي (30 مل).</p><p><strong>أبرز المكوّنات في المجموعة:</strong> زنك PCA، نياسيناميد (⁦5%⁩ في سيروم كلاريتي)، ترانيكساميك أسيد (⁦3%⁩ في سيروم كلاريتي).</p><p><strong>طريقة الاستخدام:</strong> الصبح وبالليل: استخدمي الغسول، وبعده السيروم على بشرة نضيفة وناشفة. استخدمي المرطّب حسب احتياج بشرتك، وواقي الشمس كآخر خطوة في الصبح.</p>",
+   "seo_en": [
+    "The Core Duo – Daily Cleanser & Serum Set | Between Two Suns",
+    "Two daily skincare essentials: Daily Reset Cleanser and Clarity Serum with 5% Niacinamide and 3% Tranexamic Acid."
+   ],
+   "seo_ar": [
+    "الثنائي الأساسي – مجموعة غسول وسيروم | Between Two Suns",
+    "غسول ديلي ريست وسيروم كلاريتي بـ ⁦5%⁩ نياسيناميد و⁦3%⁩ ترانيكساميك أسيد، في مجموعة واحدة لروتينك اليومي."
+   ]
+  },
+  "spf-stock-up": {
+   "id": "gid://shopify/Product/10408389345538",
+   "en": "<p>Your daily SPF, with a spare ready. Two packs of Daily Defense Sunscreen SPF 50+, so your everyday essential is always on hand.</p><p><strong>Inside the set:</strong> 2 × Daily Defense Sunscreen SPF 50+ (50 g each).</p><p><strong>Key ingredients:</strong> UVA and UVB filters, Niacinamide, Panthenol, Bisabolol.</p><p><strong>How to use:</strong> Apply evenly to the face and neck every morning as the last step in your routine. Reapply every 2 hours.</p>",
+   "ar": "<p>واقي الشمس اللي بتستخدميه كل يوم، ومعاكي عبوة احتياطية. عبوتين من واقي الشمس ديلي ديفنس ⁦SPF 50+⁩.</p><p><strong>جوّه المجموعة:</strong> عبوتين من واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (50 جم لكل عبوة).</p><p><strong>المكوّنات الأساسية:</strong> فلاتر أشعة UVA وUVB، نياسيناميد، بانثينول، بيسابولول.</p><p><strong>طريقة الاستخدام:</strong> وزّعي كمية كافية بالتساوي على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين.</p>",
+   "seo_en": [
+    "SPF Stock-Up – 2 × Sunscreen SPF 50+ | Between Two Suns",
+    "Two 50 g packs of Daily Defense Sunscreen SPF 50+. Lightweight daily sun protection, with a spare ready when you need it."
+   ],
+   "seo_ar": [
+    "عبوتين واقي شمس ⁦SPF 50+⁩ | Between Two Suns",
+    "عبوتين من واقي الشمس ديلي ديفنس ⁦SPF 50+⁩، كل عبوة 50 جم. حماية يومية خفيفة من الشمس، وعبوة احتياطية معاكي."
+   ],
+   "title": [
+    "SPF Stock-Up",
+    "عبوتين واقي شمس"
+   ]
+  },
+  "serum-stock-up": {
+   "id": "gid://shopify/Product/10408389378306",
+   "en": "<p>One to use, one on the shelf. Two bottles of Clarity Serum to keep your daily skincare routine going.</p><p><strong>Inside the set:</strong> 2 × Clarity Serum (30 mL each).</p><p><strong>Key ingredients:</strong> 5% Niacinamide, 3% Tranexamic Acid, Hyaluronic Acid.</p><p><strong>How to use:</strong> Apply a few drops to clean, dry skin on the face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer and use sunscreen in the morning.</p>",
+   "ar": "<p>واحدة تستخدميها، وواحدة مستنياكي. عبوتين من سيروم كلاريتي عشان تكمّلي روتينك اليومي.</p><p><strong>جوّه المجموعة:</strong> عبوتين من سيروم كلاريتي (30 مل لكل عبوة).</p><p><strong>المكوّنات الأساسية:</strong> ⁦5%⁩ نياسيناميد، ⁦3%⁩ ترانيكساميك أسيد، هيالورونيك أسيد.</p><p><strong>طريقة الاستخدام:</strong> حطّي كام نقطة على وشك ورقبتك بعد تنظيف وتجفيف البشرة، الصبح وبالليل. وزّعيه بلطف لحد ما البشرة تمتصّه. استخدمي بعده المرطّب، وواقي الشمس في الصبح.</p>",
+   "seo_en": [
+    "Serum Stock-Up – 2 × Clarity Serum | Between Two Suns",
+    "Two 30 mL bottles of Clarity Serum with 5% Niacinamide and 3% Tranexamic Acid. One to use, one on the shelf."
+   ],
+   "seo_ar": [
+    "عبوتين سيروم كلاريتي | Between Two Suns",
+    "عبوتين من سيروم كلاريتي بـ ⁦5%⁩ نياسيناميد و⁦3%⁩ ترانيكساميك أسيد، كل عبوة 30 مل. واحدة تستخدميها، وواحدة مستنياكي."
+   ],
+   "title": [
+    "Serum Stock-Up",
+    "عبوتين سيروم"
+   ]
+  }
+ },
+ "pages": {
+  "shipping": {
+   "id": "gid://shopify/Page/161633992962",
+   "seo_en": [
+    "Delivery in Egypt | Between Two Suns",
+    "We deliver across Egypt, free in Cairo and Giza on orders of EGP 1,200 or more. See delivery fees, delivery times and order tracking."
+   ],
+   "seo_ar": [
+    "التوصيل في مصر | Between Two Suns",
+    "بنوصل لكل مصر، والتوصيل مجاني للقاهرة والجيزة للطلبات من 1,200 ج.م أو أكتر. اعرفي رسوم ومواعيد التوصيل وإزاي تتابعي طلبك."
+   ]
+  },
+  "returns": {
+   "id": "gid://shopify/Page/161634025730",
+   "seo_en": [
+    "Returns & Refunds | Between Two Suns",
+    "Return eligible, unopened products within 14 days of delivery. Damaged, defective or incorrect items are replaced or refunded at no extra shipping cost."
+   ],
+   "seo_ar": [
+    "الاسترجاع واسترداد المبلغ | Between Two Suns",
+    "تقدري ترجّعي المنتجات غير المفتوحة خلال 14 يوم من الاستلام، وفقًا لشروط الاسترجاع. المنتجات التالفة أو المعيبة أو غير المطابقة للطلب بنستبدلها أو بنرجّع تمنها من غير رسوم شحن إضافية."
+   ]
+  },
+  "creators": {
+   "id": "gid://shopify/Page/161874182402",
+   "seo_en": [
+    "Skincare Creator Program | Between Two Suns",
+    "Your skin, your perspective, your way of creating. Apply to join the Between Two Suns skincare creator community in Egypt."
+   ],
+   "seo_ar": [
+    "برنامج صانعات المحتوى | Between Two Suns",
+    "بشرتك، وجهة نظرك، وطريقتك في صناعة المحتوى. قدّمي للانضمام لمجتمع صانعات المحتوى مع Between Two Suns في مصر."
+   ],
+   "title": [
+    "Creators",
+    "صانعات المحتوى"
+   ]
+  }
+ }
+}
