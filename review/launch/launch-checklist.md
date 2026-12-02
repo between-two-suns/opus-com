@@ -7,15 +7,16 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 
 | | Item | Who | Status |
 |---|---|---|---|
-| 1 | ICI answers questions 7, 8 and 13: SPF 50+ test, broad-spectrum (UVA) test, final sunscreen directions | 🧪 | ⬜ **launch blocker** |
-| 2 | ICI answers the rest of the question sheet (review/ici/ici-confirmation-sheet.md) | 🧪 | ⬜ |
-| 3 | After ICI replies: update the sunscreen text everywhere from one source (product page, descriptions, sets, FAQ, glossary, search text) | 🤖 | ⬜ |
-| 4 | Shipping rates in Shopify: Cairo & Giza 100 / free from 1,200; outside 150 / 50 from 1,200; delete International if not shipping abroad | 👤 | ⬜ **launch blocker** |
+| 1 | ICI answers questions 7, 8 and 13: SPF 50+ test, broad-spectrum (UVA) test, final sunscreen directions | 🧪 | ✅ owner confirmed 2 Dec: SPF and UVA reports received, broad-spectrum approved, directions from ICI |
+| 2 | ICI answers the rest of the question sheet (review/ici/ici-confirmation-sheet.md) | 🧪 | ✅ answered via the owner's questionnaire; left for later: shelf life/PAO, supplier papers, final specs (not website items) |
+| 3 | After ICI replies: update the sunscreen text everywhere from one source (product page, descriptions, sets, FAQ, glossary, search text) | 🤖 | ✅ nothing to change: the site already matches (review/launch/pack-vs-website.md) |
+| 4 | Shipping rates in Shopify: Cairo & Giza 100 / free from 1,200; outside 150 / 50 from 1,200; delete International if not shipping abroad | 👤 | ⬜ **launch blocker** · waiting for the courier's final numbers (then 🤖 updates the site text in one pass) |
 | 5 | Bilingual search: search page and suggestions, English and Arabic, right order | 🤖 | ✅ 37/37 test searches pass |
 | 6 | Titles, descriptions, share tags, canonical and language links on every page type, EN + AR | 🤖 | ✅ |
 | 7 | Google product data valid on all 4 products and 7 sets | 🤖 | ✅ (re-check with Google's tool after launch) |
 | 8 | Arabic right-to-left, phone layouts, both languages | 🤖 | ✅ (audit 1 Dec) |
 | 9 | Arabic Stock-Up names in the bag | 🤖 | ✅ |
+| 9b | Printed pack badges on product pages; refund 1–3 business days; Google product data from the approved descriptions | 🤖 | ✅ 2 Dec |
 | 10 | Test order (cash on delivery) to check Arabic checkout and order emails, then cancel it | 👤 | ⬜ can be done now, while the store is password-protected |
 | 11 | Upload the new email logo (156 px) | 👤 | ⬜ |
 | 12 | Delete demo pages in the theme: page.about2–16, page.account2, page.creators2–7, product.demo and the demo assets in STATUS.md (Online Store → Themes → Version 1.2 → ⋯ → Edit code) | 👤 / 🤖 list | ⬜ |

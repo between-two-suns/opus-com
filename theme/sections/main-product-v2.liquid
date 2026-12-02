@@ -26,7 +26,7 @@
     assign skip_media = 1
     assign media_count = media_count | at_least: 1
   endif
-  assign description = mf.description.value | default: product.description
+  assign description = product.description | default: mf.description.value
   assign form_id = 'ProductForm-' | append: section.id
   capture bdef
     render 'bundle-def', handle: product.handle
