@@ -267,6 +267,18 @@
                 {{ who }}
               </div>
             {%- endif -%}
+            {%- comment -%}
+              The claims printed on the pack (bts.badges, e.g. Soap-free, Non-comedogenic), as one quiet line of ticks.
+              Owner: "If it's printed then add it" (DECISIONS 427). Only what the approved pack says, in its own words.
+            {%- endcomment -%}
+            {%- assign pack_claims = mf.badges.value -%}
+            {%- if pack_claims != blank -%}
+              <ul class="v2-claims" role="list" aria-label="{{ 'product.claims' | t | escape }}">
+                {%- for b in pack_claims -%}
+                  <li>{% render 'icon', name: 'check', class: 'icon--sm' %}<span>{{ b | escape }}</span></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           {%- endif -%}
         </div>
 

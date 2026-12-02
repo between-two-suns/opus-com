@@ -86,8 +86,8 @@
    },
    "group": "humectant",
    "description": {
-    "en": "Sugar-derived humectant (from xylitol) that attracts water.",
-    "ar": "مادة مرطّبة مشتقة من السكر (من الزيليتول) بتجذب المية."
+    "en": "A humectant typically made from xylitol, a sugar-derived ingredient. It attracts water.",
+    "ar": "مادة مرطّبة بتتعمل عادةً من الزيليتول (مكوّن مشتق من السكر)، وبتجذب المية."
    },
    "products": [
     "clarity-serum"
@@ -363,8 +363,8 @@
    },
    "group": "cleansing",
    "description": {
-    "en": "Coconut-derived surfactant that cleanses and boosts foam.",
-    "ar": "مادة منظّفة مشتقة من جوز الهند، بتنظّف وبتزوّد الرغوة."
+    "en": "A cleansing ingredient typically made using coconut-derived fatty acids. It cleanses and boosts foam.",
+    "ar": "مادة منظّفة بتتعمل عادةً من أحماض دهنية مشتقة من جوز الهند، بتنظّف وبتزوّد الرغوة."
    },
    "products": [
     "daily-reset-cleanser"
@@ -380,8 +380,8 @@
    },
    "group": "cleansing",
    "description": {
-    "en": "Surfactant made from coconut fatty alcohol and sugar.",
-    "ar": "مادة منظّفة معمولة من كحول جوز الهند الدهني والسكر."
+    "en": "A cleansing ingredient typically made from coconut fatty alcohol and sugar.",
+    "ar": "مادة منظّفة بتتعمل عادةً من كحول جوز الهند الدهني والسكر."
    },
    "products": [
     "daily-reset-cleanser"
@@ -576,8 +576,8 @@
    },
    "group": "cleansing",
    "description": {
-    "en": "Sugar-based surfactant.",
-    "ar": "مادة منظّفة أساسها السكر."
+    "en": "A cleansing ingredient typically made using glucose and fatty alcohols.",
+    "ar": "مادة منظّفة بتتعمل عادةً من الجلوكوز وكحولات دهنية."
    },
    "products": [
     "daily-reset-cleanser"
@@ -683,8 +683,8 @@
    },
    "group": "emollient",
    "description": {
-    "en": "Coconut-derived emollient used in cleansers.",
-    "ar": "مادة مطرّية مشتقة من جوز الهند، بتُستخدم في الغسولات."
+    "en": "An emollient typically made using coconut-derived fatty acids, used in cleansers.",
+    "ar": "مادة مطرّية بتتعمل عادةً من أحماض دهنية مشتقة من جوز الهند، وبتُستخدم في الغسولات."
    },
    "products": [
     "daily-reset-cleanser"
@@ -963,8 +963,8 @@
    },
    "group": "humectant",
    "description": {
-    "en": "Sugar-derived humectant (from xylitol and glucose).",
-    "ar": "مادة مرطّبة مشتقة من السكر (من الزيليتول والجلوكوز)."
+    "en": "A humectant typically made from xylitol and glucose.",
+    "ar": "مادة مرطّبة بتتعمل عادةً من الزيليتول والجلوكوز."
    },
    "products": [
     "clarity-serum"
