@@ -214,7 +214,7 @@
   <div class="search-modal__panel">
     <div class="container search-modal__inner">
       <h2 class="visually-hidden" id="SearchModalTitle">{% if section.settings.t_search_title != blank %}{{ section.settings.t_search_title }}{% else %}{{ 'search.title' | t }}{% endif %}</h2>
-      <predictive-search data-url="{{ routes.predictive_search_url }}">
+      <predictive-search data-url="{{ routes.predictive_search_url }}" data-fallback-url="{{ routes.search_url }}">
         <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
           <label class="visually-hidden" for="SearchModalInput">{% if section.settings.t_search_label != blank %}{{ section.settings.t_search_label }}{% else %}{{ 'search.label' | t }}{% endif %}</label>
           {% render 'icon', name: 'search', class: 'icon--lg' %}

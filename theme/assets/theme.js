@@ -801,7 +801,11 @@ class PredictiveSearch extends HTMLElement {
     this.controller = new AbortController();
     try {
       const params = new URLSearchParams({ q, section_id: 'predictive-search', 'resources[type]': 'product,article,page', 'resources[limit]': '6' });
-      const res = await fetch(`${this.url}?${params}`, { signal: this.controller.signal });
+      let res = await fetch(`${this.url}?${params}`, { signal: this.controller.signal });
+      // Shopify's suggestion service refuses some languages (Arabic: 417); ask the normal search for the same section
+      if (!res.ok && this.dataset.fallbackUrl) {
+        res = await fetch(`${this.dataset.fallbackUrl}?${new URLSearchParams({ q, section_id: 'predictive-search' })}`, { signal: this.controller.signal });
+      }
       if (!res.ok) throw new Error(res.status);
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, 'text/html');

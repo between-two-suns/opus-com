@@ -1,31 +1,59 @@
-{%- comment -%} Rendered by /search/suggest?section_id=predictive-search {%- endcomment -%}
+{%- comment -%}
+  Rendered by /search/suggest?section_id=predictive-search. Shopify's suggestion service refuses Arabic
+  ("Unsupported buyer locale"), so on Arabic pages theme.js asks /ar/search?section_id=predictive-search instead and
+  this section reads the normal search object (DECISIONS 426). Known searches get the right products in the right
+  order from search-intent, in both languages.
+{%- endcomment -%}
+{%- liquid
+  assign on = false
+  assign terms = ''
+  if predictive_search.performed
+    assign on = true
+    assign terms = predictive_search.terms
+  elsif search.performed
+    assign on = true
+    assign terms = search.terms
+  endif
+-%}
 <div data-predictive class="predictive">
-  {%- if predictive_search.performed -%}
-    {%- comment -%} Same known searches as the search page (search-intent, DECISIONS 426): the right products first, in Arabic too. {%- endcomment -%}
-    {%- capture intent_handles -%}{% render 'search-intent', q: predictive_search.terms %}{%- endcapture -%}
+  {%- if on -%}
+    {%- capture intent_handles -%}{% render 'search-intent', q: terms %}{%- endcapture -%}
     {%- assign intent_handles = intent_handles | strip -%}
     {%- assign intent_list = intent_handles | split: ',' -%}
-    {%- assign product_count = predictive_search.resources.products.size -%}
-    {%- if intent_handles != blank -%}{%- assign product_count = intent_list.size -%}{%- endif -%}
-    {%- assign total = product_count | plus: predictive_search.resources.articles.size | plus: predictive_search.resources.pages.size -%}
-    {%- if total == 0 -%}
-      <p class="predictive__empty">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- comment -%} Fallback product handles and the pages/articles to link, from whichever search ran. {%- endcomment -%}
+    {%- assign fallback = '' -%}
+    {%- capture links_html -%}
+      {%- if predictive_search.performed -%}
+        {%- for p in predictive_search.resources.products -%}{%- assign fallback = fallback | append: ',' | append: p.handle -%}{%- endfor -%}
+        {%- for page in predictive_search.resources.pages -%}<li><a href="{{ page.url }}">{{ page.title | escape }}</a></li>{%- endfor -%}
+        {%- for article in predictive_search.resources.articles -%}<li><a href="{{ article.url }}">{{ article.title | escape }}</a></li>{%- endfor -%}
+      {%- else -%}
+        {%- assign n_links = 0 -%}
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- assign fallback = fallback | append: ',' | append: item.handle -%}
+          {%- elsif item.object_type == 'page' or item.object_type == 'article' -%}
+            {%- if n_links < 3 -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- assign n_links = n_links | plus: 1 -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if intent_handles != blank -%}
+      {%- assign show = intent_list -%}
     {%- else -%}
-      {%- if product_count > 0 -%}
+      {%- assign show = fallback | remove_first: ',' | split: ',' -%}
+    {%- endif -%}
+    {%- assign has_links = false -%}
+    {%- if links_html contains '<li' -%}{%- assign has_links = true -%}{%- endif -%}
+    {%- if show.size == 0 and has_links == false -%}
+      <p class="predictive__empty">{{ 'search.no_results' | t: terms: terms }}</p>
+    {%- else -%}
+      {%- if show.size > 0 -%}
         <p class="t-eyebrow t-muted">{{ 'search.products' | t }}</p>
         <ul class="predictive__products" role="list">
-          {%- assign loop_src = predictive_search.resources.products -%}
-          {%- for i in (0..9) -%}
-            {%- if intent_handles != blank -%}
-              {%- assign h = intent_list[i] -%}
-              {%- if h == blank -%}{%- break -%}{%- endif -%}
-              {%- if i > 5 -%}{%- break -%}{%- endif -%}
-              {%- assign product = all_products[h] -%}
-              {%- unless product.id -%}{%- continue -%}{%- endunless -%}
-            {%- else -%}
-              {%- assign product = loop_src[i] -%}
-              {%- if product == blank -%}{%- break -%}{%- endif -%}
-            {%- endif -%}
+          {%- for h in show limit: 6 -%}
+            {%- assign product = all_products[h] -%}
+            {%- unless product.id -%}{%- continue -%}{%- endunless -%}
             {%- capture step -%}{% render 'product-step', product: product %}{%- endcapture -%}
             {%- assign cutout = product.metafields.bts.cutout.value -%}
             <li data-step="{{ step | strip }}">
@@ -47,18 +75,11 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
-      {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
+      {%- if has_links -%}
         <p class="t-eyebrow t-muted u-mt-m">{{ 'search.learn' | t }}</p>
-        <ul class="predictive__links" role="list">
-          {%- for page in predictive_search.resources.pages -%}
-            <li><a href="{{ page.url }}">{{ page.title | escape }}</a></li>
-          {%- endfor -%}
-          {%- for article in predictive_search.resources.articles -%}
-            <li><a href="{{ article.url }}">{{ article.title | escape }}</a></li>
-          {%- endfor -%}
-        </ul>
+        <ul class="predictive__links" role="list">{{ links_html }}</ul>
       {%- endif -%}
-      <a class="link-arrow u-mt-m" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">{{ 'search.view_all' | t: terms: predictive_search.terms }} {% render 'icon', name: 'arrow', class: 'icon--sm icon--flip' %}</a>
+      <a class="link-arrow u-mt-m" href="{{ routes.search_url }}?q={{ terms | url_encode }}">{{ 'search.view_all' | t: terms: terms }} {% render 'icon', name: 'arrow', class: 'icon--sm icon--flip' %}</a>
     {%- endif -%}
   {%- endif -%}
 </div>
