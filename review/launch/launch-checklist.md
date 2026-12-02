@@ -27,8 +27,10 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 16 | Turn off test payments (theme setting `preview_payments`) | 🤖 | ⬜ on launch day |
 | 17 | Rollback reference noted: Version 1.1 theme stays unpublished; restore files in review/ (backups) | 🤖 | ✅ |
 | 15b | Turn the Judge.me app embed off until real reviews exist (speed; review/launch/speed-2026-12-02.md) | 👤 | ⬜ |
-| 15c | Retention emails: brand settings + Welcome and Checkout recovery automations on (content/retention/retention-plan.md §5) | 👤 (🤖 helps) | ⬜ before launch |
-| 15d | Brand the Order cancelled and Refund emails (EN + AR, InstaPay refunds) | 🤖 then 👤 installs | ⬜ |
+| 15c | Retention emails: approve designs (review/emails/sheets), brand settings, Welcome + Checkout + Bag automations built from content/retention/lifecycle-plan.md §5 (EN + AR) | 👤 (🤖 step list + checks) | ⬜ before launch |
+| 15c2 | Connect betweentwosuns.co, authenticate the sender (DNS), DMARC | 👤 | ⬜ before any marketing email |
+| 15d | Order cancelled + Refund emails (EN + AR, InstaPay): built in notifications/, owner installs | 🤖 ✅ built · 👤 install | ⬜ install |
+| 15f | WELCOME75 first-order only (done 2 Dec): test with a new email (works) and an existing customer (refused) | 👤 test order | ⬜ |
 | 15e | Analytics: Google & YouTube + Facebook & Instagram apps (free, by Shopify); 🤖 checks purchase events with the test order | 👤 + 🤖 | ⬜ |
 | 18 | Owner approves publishing | 👤 | ⬜ |
 

@@ -2,7 +2,7 @@
 
 > New session? Read **CLAUDE.md** first (handover: rules, copy system, next steps).
 
-_Updated: 2026-12-02 (DECISIONS 429: speed test 8/10 + product-page fix, retention plan content/retention/; 428: final labels checked, EDA numbers added; 427: owner questionnaire applied; ICI sunscreen questions resolved; shipping fees wait for the courier; see review/launch/)_
+_Updated: 2026-12-02 (DECISIONS 430: lifecycle plan v2 content/retention/lifecycle-plan.md, email designs review/emails/, WELCOME75 first-order only; 429: speed test 8/10 + product-page fix, retention plan content/retention/; 428: final labels checked, EDA numbers added; 427: owner questionnaire applied; ICI sunscreen questions resolved; shipping fees wait for the courier; see review/launch/)_
 
 ## Current build state
 Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, with store content (metafields, metaobjects, pages, Arabic translations) wired up. QA on the local preview is green. Real-storefront visual verification is still outstanding: the build sandbox cannot reach `*.myshopify.com`.
