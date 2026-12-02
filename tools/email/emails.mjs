@@ -92,7 +92,7 @@ export const EMAILS = [
         text: tx(lang, 'Every set is a ready-made routine, and costs less than the same products bought separately.', 'كل مجموعة روتين جاهز، وسعرها أقل من نفس المنتجات لو اشتريتي كل واحد لوحده.') },
       { type: 'cards', items: [
         { img: 'bts-the-core-duo.jpg', tag: tx(lang, 'Excess oil and shine', 'للدهون واللمعان'), name: c.sets.core, line: c.setLine('the-core-duo'), price: c.price.core },
-        { img: STUDIO.s, tag: tx(lang, 'Dark spots and sun', 'للتصبغات والشمس'), name: c.sets.cpduo, line: c.setLine('clear-protect-duo'), price: c.price.cpduo, alt: c.sets.cpduo },
+        { img: 'bts-clear-protect-duo.jpg', tag: tx(lang, 'Dark spots and sun', 'للتصبغات والشمس'), name: c.sets.cpduo, line: c.setLine('clear-protect-duo'), price: c.price.cpduo, alt: c.sets.cpduo },
         { img: 'bts-the-night-ritual.jpg', tag: tx(lang, 'Evenings', 'لروتين الليل'), name: c.sets.night, line: c.setLine('the-night-ritual'), price: c.price.night },
         { img: 'bts-the-full-ritual.jpg', tag: tx(lang, 'The whole routine', 'للروتين كله'), name: c.sets.full, line: c.setLine('the-full-ritual'), price: c.price.full },
       ] },
