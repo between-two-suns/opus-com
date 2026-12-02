@@ -1,6 +1,6 @@
 # Pack vs website: comparison report (2 December 2026)
 
-**Source used for "pack":** content/products.json, the text record of the Figma v5 FINAL labels (names, sizes, claims, INCI, directions, warnings). The label images in the questionnaire are too small to read, so the record was used. A check against the original high-resolution label files can be done when they are shared (Figma link).
+**Source used for "pack":** the four final approved label PDFs the owner sent on 2 December (v5 Cleanser Correct Final, Serum Final, Moisturizer Final, Sunscreen Final-N). Every English line, all 87 ingredients and the Arabic text were checked word by word against the website and the store data.
 **Website:** Version 1.2 (theme text) + Shopify product data, English and Arabic.
 
 | Product | Checked | Pack | Website | Result |
@@ -31,7 +31,20 @@
 | Sunscreen | Sunburn, sun spots, early aging | Not on pack | Kept on the product page (owner: "this is what sunscreen does") | ✅ Owner decision |
 | All | Product duration ("lasts about") | — | None on the site | ✅ Nothing to remove |
 
-## Found and fixed
+## Final labels (2 December): what was new, now on the site
+- **EDA numbers:** serum COSMTOL26131936 and sunscreen COSMTOL26131933 are now printed. Added to the product pages' legal line (all four now read "Cosmetic product. Manufactured by … Made in Egypt. EDA notification no: …"). Cleanser COSMTOL26130966 and cream COSMTOL26129668 confirmed.
+- **Serum front** now spells "Niacinamide" correctly (the old typo is gone).
+- **Sunscreen description** on the label says "SPF 50+"; the store's product data said "SPF 50". Fixed in English and Arabic (Arabic now uses the label's wording).
+- **Serum Arabic directions** updated to the label's wording in the store data.
+- Serum label: no skin type, no badges, no icons. The site shows none, as before.
+
+## To fix on the next print run (labels, not the website)
+1. **All four labels show the same barcode (640509 040147).** Each product needs its own barcode, or shops and couriers scanning a pack will get the wrong product. Ask the designer or ICI which number belongs to which product before printing.
+2. **Cream, Arabic description:** "للحماية البشرة" is a grammar error; it should be "لحماية البشرة". The website already uses the correct form.
+3. Small: the cream and sunscreen say "50 gm"; the standard short form is "50 g" (the website uses "50 g"). Optional.
+4. The caution box is printed in English only. Ask ICI whether an Arabic caution is required.
+
+## Found and fixed earlier
 - **Google product data** (what Google reads about each product) used an old summary field. For the sunscreen it said "SPF 50" (not 50+), and it mentioned "environmental stress". It now uses the approved product descriptions. Version 1.2 only; the old field stays as it was for 1.1.
 - **Refund time** now says 1–3 business days on the Returns page (EN + AR) and in the returns steps.
 - **Coconut/sugar-derived** (6 glossary entries) now say "typically made from…", until supplier papers confirm.
