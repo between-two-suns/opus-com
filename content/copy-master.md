@@ -29,7 +29,7 @@ Heading: **Everything your skin needs. One routine.** / **كل اللي بشرت
 | Tranexamic Acid | Fades the look of dark spots | يخفّف مظهر البقع الداكنة |
 | Hyaluronic Acid | Bouncy, hydrated skin | بشرة مرطّبة ومشدودة |
 | Ceramides | Locks moisture in | يحبس الترطيب جوّه البشرة |
-| UVA + UVB filters | Guards against sun spots & early ageing | يحمي من بقع الشمس وعلامات التقدّم في السن |
+| UVA + UVB filters | Guards against sun spots & early aging | يحمي من بقع الشمس وعلامات التقدّم في السن |
 | Panthenol | Softer, smoother skin | بشرة أنعم وأملس |
 | Centella | Calms stressed skin | يهدّي البشرة المجهدة |
 | Bisabolol | Keeps skin comfortable in the heat | يخلّي البشرة مرتاحة في الحر |
@@ -249,7 +249,7 @@ PART II — HOMEPAGE COPY
 
 EN
 
-Climate-adapted skincare · Made in Egypt · Free standard delivery on orders EGP 1,200+
+Climate-adapted skincare · Made in Egypt · Free delivery in Cairo & Giza on orders EGP 1,200+
 
 AR
 
@@ -285,7 +285,7 @@ Body — AR
 
 من شمس الصبح لزحمة القاهرة، ومن الحر للتكييف… بشرتك بتعدّي على حاجات كتير في يوم واحد.
 
-عشان كده عملنا 4 أساسيات لروتينك اليومي: تساعدك تتحكّمي في الدهون الزيادة، وتوحّدي لون بشرتك، وتحافظي على ترطيبها، وتحميها من الشمس — بخطوات بسيطة تناسب يومك.
+عشان كده عملنا 4 أساسيات لروتينك اليومي: تساعدك تتحكّمي في الدهون الزايدة، وتوحّدي لون بشرتك، وتحافظي على ترطيبها، وتحميها من الشمس — بخطوات بسيطة تناسب يومك.
 
 Primary CTA — EN
 
@@ -351,7 +351,7 @@ All the fresh, clean feeling you want. None of the uncomfortable aftermath. Wash
 
 Body — AR
 
-إحساس النظافة والانتعاش اللي بتحبّيه، من غير ما تحسّي إن بشرتك اتشدّت بعد الغسيل. الغسول بيشيل الدهون الزيادة وتراكمات اليوم، وبيساعد يحافظ على ترطيب بشرتك.
+إحساس النظافة والانتعاش اللي بتحبّيه، من غير ما تحسّي إن بشرتك اتشدّت بعد الغسيل. الغسول بيشيل الدهون الزايدة وتراكمات اليوم، وبيساعد يحافظ على ترطيب بشرتك.
 
 Benefits — EN
 
@@ -359,7 +359,7 @@ Removes excess oil · Maintains hydration · Feels fresh
 
 Benefits — AR
 
-يزيل الدهون الزيادة · يحافظ على الترطيب · إحساس منعش
+يزيل الدهون الزايدة · يحافظ على الترطيب · إحساس منعش
 
 CTA — EN
 
@@ -389,7 +389,7 @@ Excess oil and uneven tone? You don’t need two separate routines. Niacinamide 
 
 Body — AR
 
-لو الدهون الزيادة وعدم توحّد لون البشرة من الحاجات اللي بتشغلك، مش محتاجة روتين منفصل لكل مشكلة. النياسيناميد والترانيكساميك أسيد مع بعض في سيروم خفيف بيساعد يتحكّم في الدهون، ويوحّد لون البشرة، ويرطّبها.
+لو الدهون الزايدة وعدم توحّد لون البشرة من الحاجات اللي بتشغلك، مش محتاجة روتين منفصل لكل مشكلة. النياسيناميد والترانيكساميك أسيد مع بعض في سيروم خفيف بيساعد يتحكّم في الدهون، ويوحّد لون البشرة، ويرطّبها.
 
 Benefits — EN
 
@@ -427,7 +427,7 @@ Even oily skin needs hydration. Give yours the moisture and barrier support it n
 
 Body — AR
 
-حتى البشرة الدهنية محتاجة ترطيب. الكريم بيساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزيادة، بقوام خفيف يخلي الترطيب خطوة مريحة في روتينك.
+حتى البشرة الدهنية محتاجة ترطيب. الكريم بيساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزايدة، بقوام خفيف يخلي الترطيب خطوة مريحة في روتينك.
 
 Benefits — EN
 
@@ -595,7 +595,7 @@ By the time you get home, your skin has been through enough. A good evening clea
 
 Body — AR
 
-بعد يوم طويل برّه، غسلة كويسة تساعدك تشيلي الدهون الزيادة وتراكمات اليوم، من غير إحساس مزعج بالشد.
+بعد يوم طويل برّه، غسلة كويسة تساعدك تشيلي الدهون الزايدة وتراكمات اليوم، من غير إحساس مزعج بالشد.
 
 Step — EN / AR
 
@@ -661,7 +661,7 @@ Keep your routine simple: wash away excess oil, choose comfortable textures and 
 
 Body — AR
 
-خلي روتينك بسيط: نظّفي الدهون الزيادة، اختاري قوامات مريحة، وما تنسيش واقي الشمس.
+خلي روتينك بسيط: نظّفي الدهون الزايدة، اختاري قوامات مريحة، وما تنسيش واقي الشمس.
 
 Steps — EN / AR
 
@@ -713,7 +713,7 @@ Cleanser — AR
 
 Zinc PCA + Centella
 
-مكوّنات مختارة لروتين تنظيف يراعي الدهون الزيادة وراحة البشرة.
+مكوّنات مختارة لروتين تنظيف يراعي الدهون الزايدة وراحة البشرة.
 
 Serum — EN
 
@@ -725,7 +725,7 @@ Serum — AR
 
 5% Niacinamide + 3% Tranexamic Acid
 
-مكوّنين بيساعدوا في التحكّم في الدهون الزيادة وتحسين مظهر لون البشرة غير الموحّد.
+مكوّنين بيساعدوا في التحكّم في الدهون الزايدة وتحسين مظهر لون البشرة غير الموحّد.
 
 Moisturizer — EN
 
@@ -737,7 +737,7 @@ Moisturizer — AR
 
 Ceramides + Zinc PCA
 
-مكوّنات لدعم حاجز البشرة والعناية بالدهون الزيادة، في كريم خفيف.
+مكوّنات لدعم حاجز البشرة والعناية بالدهون الزايدة، في كريم خفيف.
 
 Sunscreen — EN
 
@@ -833,7 +833,7 @@ Q1 — AR
 
 A1 — AR
 
-ابدئي باحتياجات بشرتك. الغسول والمرطّب وواقي الشمس أساس مناسب لروتينات كتير. ولو الدهون الزيادة أو عدم توحّد لون البشرة من الحاجات اللي عايزة تشتغلي عليها، ممكن تضيفي Clarity Serum.
+ابدئي باحتياجات بشرتك. الغسول والمرطّب وواقي الشمس أساس مناسب لروتينات كتير. ولو الدهون الزايدة أو عدم توحّد لون البشرة من الحاجات اللي عايزة تشتغلي عليها، ممكن تضيفي Clarity Serum.
 
 Q2 — EN
 
@@ -991,7 +991,7 @@ That just-washed feeling should be fresh, not uncomfortable. Daily Reset removes
 
 Short description — AR
 
-بعد ما تغسلي وشك، المفروض تحسّي بالانتعاش، مش بالشد. Daily Reset بيزيل الدهون الزيادة وتراكمات اليوم، وبيساعد يحافظ على ترطيب بشرتك، عشان كل غسلة تبقى بداية منعشة.
+بعد ما تغسلي وشك، المفروض تحسّي بالانتعاش، مش بالشد. Daily Reset بيزيل الدهون الزايدة وتراكمات اليوم، وبيساعد يحافظ على ترطيب بشرتك، عشان كل غسلة تبقى بداية منعشة.
 
 Benefit 1 — EN
 
@@ -1003,7 +1003,7 @@ Benefit 1 — AR
 
 نظافة وانتعاش
 
-بيشيل الدهون الزيادة وتراكمات اليوم.
+بيشيل الدهون الزايدة وتراكمات اليوم.
 
 Benefit 2 — EN
 
@@ -1107,7 +1107,7 @@ When excess oil and uneven-looking tone are both on your mind, your routine does
 
 Short description — AR
 
-لو الدهون الزيادة وعدم توحّد لون البشرة من الحاجات اللي بتشغلك، مش لازم روتينك يبقى أعقد. Clarity Serum بيجمع 5% نياسيناميد و3% ترانيكساميك أسيد في خطوة خفيفة تساعد تتحكّمي في الدهون، وتوحّدي لون بشرتك، وترطّبيها.
+لو الدهون الزايدة وعدم توحّد لون البشرة من الحاجات اللي بتشغلك، مش لازم روتينك يبقى أعقد. Clarity Serum بيجمع 5% نياسيناميد و3% ترانيكساميك أسيد في خطوة خفيفة تساعد تتحكّمي في الدهون، وتوحّدي لون بشرتك، وترطّبيها.
 
 Benefit 1 — EN
 
@@ -1119,7 +1119,7 @@ Benefit 1 — AR
 
 دهون زيادة أقل
 
-بيساعد يتحكّم في الدهون الزيادة.
+بيساعد يتحكّم في الدهون الزايدة.
 
 Benefit 2 — EN
 
@@ -1223,7 +1223,7 @@ Oily skin needs moisture, too. Daily Barrier gives your skin lightweight hydrati
 
 Short description — AR
 
-البشرة الدهنية محتاجة ترطيب هي كمان. Daily Barrier بيدي بشرتك ترطيب خفيف، وبيساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزيادة. راحة المرطّب، من غير الإحساس التقيل.
+البشرة الدهنية محتاجة ترطيب هي كمان. Daily Barrier بيدي بشرتك ترطيب خفيف، وبيساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزايدة. راحة المرطّب، من غير الإحساس التقيل.
 
 Benefit 1 — EN
 
@@ -1259,7 +1259,7 @@ Benefit 3 — AR
 
 عناية تناسب البشرة الدهنية
 
-بيساعد يتحكّم في الدهون الزيادة.
+بيساعد يتحكّم في الدهون الزايدة.
 
 Key ingredients — EN
 
@@ -1523,7 +1523,7 @@ Cleanse, target oiliness and uneven-looking tone, then finish your morning routi
 
 Description — AR
 
-نظّفي بشرتك، واهتمي بالدهون الزيادة وعدم توحّد اللون، وكمّلي روتين الصبح بواقي الشمس.
+نظّفي بشرتك، واهتمي بالدهون الزايدة وعدم توحّد اللون، وكمّلي روتين الصبح بواقي الشمس.
 
 CLEAR & PROTECT DUO
 
@@ -1713,7 +1713,7 @@ Excess oil · Uneven-looking tone · Dryness or tightness · Keeping my routine 
 
 Options — AR
 
-الدهون الزيادة · عدم توحّد لون البشرة · الجفاف أو الشد · روتين بسيط
+الدهون الزايدة · عدم توحّد لون البشرة · الجفاف أو الشد · روتين بسيط
 
 Question 3 — EN
 
@@ -1879,7 +1879,7 @@ A versatile skincare ingredient used to help manage excess oil and support more 
 
 AR
 
-مكوّن متعدد الفوايد بيساعد في التحكّم في الدهون الزيادة وتحسين مظهر لون البشرة.
+مكوّن متعدد الفوايد بيساعد في التحكّم في الدهون الزايدة وتحسين مظهر لون البشرة.
 
 Tranexamic Acid
 
@@ -1909,7 +1909,7 @@ An ingredient commonly used in oil-conscious skincare formulas.
 
 AR
 
-مكوّن بيُستخدم في تركيبات العناية بالبشرة اللي بتركّز على الدهون الزيادة.
+مكوّن بيُستخدم في تركيبات العناية بالبشرة اللي بتركّز على الدهون الزايدة.
 
 Centella Asiatica
 
@@ -2131,19 +2131,19 @@ Shop all / تسوّقي المنتجات
 
 Delivery progress — EN
 
-You’re EGP {remaining} away from free standard delivery.
+You’re EGP {remaining} away from free delivery in Cairo and Giza.
 
 Delivery progress — AR
 
-فاضلك {remaining} ج.م على التوصيل العادي المجاني.
+فاضلك {remaining} ج.م على التوصيل المجاني للقاهرة والجيزة.
 
 Delivery achieved — EN
 
-You’ve unlocked free standard delivery.
+You’ve unlocked free delivery in Cairo and Giza.
 
 Delivery achieved — AR
 
-طلبك وصل لحد التوصيل العادي المجاني.
+طلبك وصل لحد التوصيل المجاني للقاهرة والجيزة.
 
 Set upgrade — EN
 
@@ -2315,11 +2315,11 @@ When is delivery free?
 
 EN
 
-Free standard delivery applies to eligible orders of EGP 1,200 or more.
+Free delivery in Cairo and Giza applies to eligible orders of EGP 1,200 or more.
 
 AR
 
-التوصيل العادي مجاني للطلبات المؤهّلة بقيمة 1,200 ج.م أو أكتر.
+التوصيل للقاهرة والجيزة مجاني للطلبات المؤهّلة بقيمة 1,200 ج.م أو أكتر.
 
 Can I use the products together?
 
@@ -2371,7 +2371,7 @@ Intro — AR
 
 Summary — EN
 
-Free standard delivery on eligible orders EGP 1,200+.
+Free delivery in Cairo & Giza on eligible orders EGP 1,200+.
 
 Estimated delivery: 1–3 business days in Cairo and Giza, 3–5 business days in other covered areas.
 
@@ -2475,7 +2475,7 @@ AR title
 
 AR description
 
-غسول جل يزيل الدهون الزيادة ويساعد يحافظ على ترطيب البشرة. اكتشفي Daily Reset Cleanser للبشرة الدهنية والمختلطة.
+غسول جل يزيل الدهون الزايدة ويساعد يحافظ على ترطيب البشرة. اكتشفي Daily Reset Cleanser للبشرة الدهنية والمختلطة.
 
 35. SERUM
 
@@ -2511,7 +2511,7 @@ AR title
 
 AR description
 
-كريم Daily Barrier بترطيب خفيف يساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزيادة من غير إحساس تقيل.
+كريم Daily Barrier بترطيب خفيف يساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزايدة من غير إحساس تقيل.
 
 37. SUNSCREEN
 
@@ -2727,3 +2727,21 @@ sunscreen "Every morning · Reapply every 2 hours" / "كل يوم الصبح · 
 the mint card; Made in Egypt: no "two languages" fact, maker + brand owner as a quiet credit line.
 Positioning to protect: don't ask her to love the brand because it's Egyptian; challenge the idea that a brand she
 loves has to come from somewhere else. Never position it as a cheaper alternative to imported skincare.
+
+---
+
+## Appendix: Creators page final copy (owner's refinement brief + my six fixes, 25 Nov 2026; DECISIONS 387)
+Source of truth for the live text: locales `creators.*`, `faq.items.cr_*`. Summary of the decisions:
+- Top: "Create on your own terms." / "اعملي محتوى بطريقتك." (echoes About's "From here. On our terms."); the climate list is removed from this page; the brief's closing line "Let's create together." is dropped because the Apply heading says the same.
+- Reel captions: The everyday reset. · Keeping it light. · From nine to five. · SPF on repeat. (AR card 3 shortened to "طول يوم الشغل.")
+- How it works: "Let's get started." Steps: Introduce yourself / Let's connect / Make it part of your day / Create and earn.
+- Campaign block: "Let's make it more than a one-off." / "خلّينا نكمّل سوا."
+- Ideas: "A little creative freedom." Night card: "Washing off the day." / "تغسلي اليوم عن بشرتك." (owner, replacing "Taking off the day.")
+- Rules: "A few things we believe in." Keep it honest · Keep skin real · Keep it grounded · Keep it yours (shown as title + one line).
+- Apply: "Create with us." + "You don't need a huge following. You need a point of view."
+- Offer: 10% customer discount and 10% commission are approved for now (may change before launch). Arabic commission wording: "على كل عملية شرا بكودك" (not the legal-sounding "المستوفية للشروط").
+- Every applicant gets a reply within 7 days (owner confirmed), so the confirmation promises that.
+- FAQ refill answer: "as we agree together" (there is no public program-terms page).
+
+## Appendix: Round A system copy (owner's brief + nine adjustments, 30 Nov 2026; DECISIONS 400)
+The live text is in `theme/locales/*.json` under `announcement.*`, `cart.*`, `bundle_offer.*`, `shop_menu.*`, `welcome.*`, `newsletter.*`, `footer.*`. Adjustments to the brief are listed in DECISIONS 400. Order-note hint has no gift message (owner: not offered).

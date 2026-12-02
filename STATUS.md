@@ -2,7 +2,7 @@
 
 > New session? Read **CLAUDE.md** first (handover: rules, copy system, next steps).
 
-_Updated: 2026-11-17_
+_Updated: 2026-12-02 (DECISIONS 427: owner questionnaire applied; ICI sunscreen questions resolved; shipping fees wait for the courier; see review/launch/)_
 
 ## Current build state
 Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, with store content (metafields, metaobjects, pages, Arabic translations) wired up. QA on the local preview is green. Real-storefront visual verification is still outstanding: the build sandbox cannot reach `*.myshopify.com`.
@@ -20,6 +20,17 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 ## Later (owner parked, 2026-11-18)
 - Arabic read-aloud test with 3–5 target customers (home + one product page); then rewrite what makes them pause.
 - ICI confirmations: claims sheet, "lasts about" figures, shipping/returns text, founder quote, cash-order refund method.
+- **Shipping & Returns (DECISIONS 398–399):** copy and policy text done in EN + AR, with the owner's answers. Still open: how remote delivery areas are defined (owner to come back).
+- **Round A system copy (DECISIONS 400):** bag, popup, newsletter, footer done on 1.2 (EN + AR). Round B (account, search, sets, 404, password, gift card) done on 1.2 (DECISIONS 419); Arabic email label is "البريد الإلكتروني" with stacked fields where narrow. Ingredient glossary final copy live (DECISIONS 422; review/glossary/glossary-final.md); ICI questions listed at its end. WELCOME75 is once per customer, not limited to first orders: owner to decide if that matters.
+- **Search (DECISIONS 426):** theme search map (snippets/search-intent.liquid) gives the right products in the right order in EN + AR, search page and drop-down (Arabic drop-down fixed: Shopify refuses Arabic suggestions, theme falls back to /ar/search). 37/37 test searches pass. Add new words to the map from the "searches with no results" report after launch. Launch checklist: review/launch/launch-checklist.md.
+- **Pre-launch (DECISIONS 424):** audit 8.5/10 (review/audit-1201/audit.md). Set descriptions + page search text live (DECISIONS 425, review/set-desc/completion-report.md). Waiting for the owner: shipping rates; Search & Discovery synonyms; send ICI the sheet (review/ici/ici-confirmation-sheet.md). Launch-day clean-up list is in the audit.
+- **Design pass (DECISIONS 401–404):** welcome card, bag switch-to-set card and site-wide Arabic line spacing are on 1.2. Audit tool: `node tools/qa/ar-type-audit.mjs`.
+- **About top (DECISIONS 405–406):** campaign artwork card with "Made for US." on 1.2. Images in Content → Files (bts-about-woman-*). Optional next: a scroll-in entrance for the card.
+- **Sign-in page (DECISIONS 415–416):** full-height blue-sky photo + the Daily Defense pack, one calm form column; "Your routine, one tap away." on 1.2. Photo is a setting on the Account page (Customize → Account → Sign-in photo).
+- **Owner approved (DECISIONS 397):** About, Ingredients, Creators and Find your routine on Version 1.2. Before launch also delete the demo templates page.creators2–creators7 and confirm the rights to the creator photo (bts-creative-lab-creator-cutout.png).
+- Version 1.2 is fully in sync with the repo (DECISIONS 378); the new About page is the real /pages/about there. Before launch, delete the demo templates page.about2–about12 (Online Store → Themes → Version 1.2 → ⋯ → Edit code).
+- ICI, Find your routine (DECISIONS 392): the "Why this?" lines use the pack claims (Removes oil / Controls oil / Evens skin tone / Hydrates / Strengthens skin barrier); still to confirm: "the look of dark spots" for the serum, "helps strengthen the skin barrier" for ceramides + cholesterol + squalane, sodium hyaluronate in serum and cream, broad-spectrum (left out until confirmed), reapply wording "especially when you're out in the sun".
+- ICI, Ingredients page (DECISIONS 377): serum skin type; final sunscreen filters + SPF 50+ / broad-spectrum test; no-white-cast wording; ceramides + Sodium Hyaluronate on final INCI; no Bisabolol sourcing claim.
 - Optional: re-save the home SEO title with "in Egypt" (Online Store → Preferences).
 
 ## Editor audit (2026-11-18, owner: "anyone can edit anything, for all pages")

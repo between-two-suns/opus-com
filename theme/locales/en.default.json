@@ -10,7 +10,11 @@
   "general": {
     "meta": {
       "tags": "Tagged “{{ tags }}”",
-      "page": "Page {{ page }}"
+      "page": "Page {{ page }}",
+      "home_title": "Between Two Suns | Climate-Adapted Skincare in Egypt",
+      "default_description": "Meet four lightweight skincare essentials made in Egypt. Cleanse, treat, moisturize and protect with products designed for everyday life.",
+      "shop_all_title": "Shop Skincare & SPF 50+ | Between Two Suns Egypt",
+      "shop_all_description": "Shop cleanser, Clarity Serum, lightweight moisturizer and SPF 50+ sunscreen. Find individual essentials or save with skincare sets."
     },
     "payment_methods": "Payment methods",
     "language": {
@@ -35,7 +39,7 @@
   "announcement": {
     "default_1": "Climate-adapted skincare",
     "default_2": "Made in Egypt",
-    "free_delivery": "Free standard delivery on orders {{ amount }}+"
+    "free_delivery": "Free delivery in Cairo & Giza on orders {{ amount }}+"
   },
   "header": {
     "menu": "Menu",
@@ -66,24 +70,28 @@
     "title": "Search",
     "label": "Search the store",
     "placeholder": "Search products or ingredients",
-    "popular": "Popular",
+    "popular": "Suggested searches",
     "popular_terms": "Niacinamide, SPF, Oily skin, Cleanser, Dark spots",
-    "no_results": "No results for “{{ terms }}”. Try an ingredient, a skin concern or a product name.",
+    "no_results": "No results for “{{ terms }}”. Try searching for an ingredient, a skin concern or a product name.",
     "products": "Products",
     "learn": "Learn",
     "view_all": "See all results for “{{ terms }}”",
-    "results_count": "{{ count }} results for “{{ terms }}”",
+    "results_count": {
+      "one": "1 result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
     "found": {
+      "zero": "No results",
       "one": "1 result",
       "other": "{{ count }} results"
     },
     "submit": "Search",
-    "empty_hint": "Try an ingredient (niacinamide), a concern (oily skin) or a step (SPF)."
+    "empty_hint": "Try an ingredient (niacinamide), a skin concern (oily skin) or a product type (sunscreen)."
   },
   "footer": {
     "title": "Footer",
     "tagline": "fresh skin. always.",
-    "description": "Made in Egypt for the days that don’t slow down. Four essentials to cleanse, treat, moisturize and protect, from the first sun to the second.",
+    "description": "Made in Egypt for life here. Thoughtful formulas, four everyday essentials and skincare that fits the days you actually have.",
     "headings": {
       "shop": "Shop",
       "learn": "Learn",
@@ -111,13 +119,13 @@
   },
   "newsletter": {
     "heading": "Hear it first",
-    "text": "Launches, routines and skin notes, straight to your inbox. No spam.",
-    "success": "You’re in. Watch your inbox.",
+    "text": "New launches, skincare advice and notes worth reading.",
+    "success": "You’re on the list. See you in your inbox.",
     "email_label": "Email address",
     "submit": "Sign up",
-    "consent": "By signing up you agree to receive emails from Between Two Suns. Unsubscribe any time.",
+    "consent": "By signing up, you agree to receive our emails. Unsubscribe any time.",
     "offer_heading": "Something good for your first order.",
-    "offer_text": "Get {{ amount }} off your first order, plus skincare advice, new launches and the occasional note worth opening.",
+    "offer_text": "Enjoy {{ amount }} off your first order, plus skincare advice, new launches and the occasional note worth opening.",
     "offer_submit": "Get {{ amount }} off",
     "offer_success": "You’re in. Your welcome offer is ready."
   },
@@ -263,7 +271,7 @@
           "text": "A gel cleanser and a lightweight cream for oily to combination skin."
         },
         "routine": {
-          "title": "Four steps, colour-coded",
+          "title": "Four steps, color-coded",
           "text": "Mint, blue, lilac, peach — always in that order."
         }
       }
@@ -283,7 +291,7 @@
       "caption": "Label artwork from the brand. If anything differs, the pack in your hand is the reference."
     },
     "bundles": {
-      "eyebrow": "Ready-made sets",
+      "eyebrow": "Curated sets",
       "heading": "Choose your set.",
       "text": "Every set is full-size and fixed-price, and saves you money compared with buying the same products separately.",
       "count": "{{ count }} steps",
@@ -518,21 +526,21 @@
     "count_label": "Bag ({{ count }})",
     "title": "Your bag",
     "empty_title": "Your bag is empty",
-    "empty_text": "Start with one essential or find a routine that works for you.",
+    "empty_text": "Start with the essentials, or find a routine that feels right for your skin.",
     "shop_routine": "Shop the routine",
     "routine_progress": "Your routine",
     "decrease": "Decrease quantity of {{ product }}",
     "increase": "Increase quantity of {{ product }}",
     "quantity_for": "Quantity of {{ product }}",
     "remove": "Remove",
-    "complete_routine": "Complete your routine",
+    "complete_routine": "Add to your routine",
     "add_item": "Add {{ product }} to bag",
     "subtotal": "Subtotal",
     "taxes_included": "Taxes included.",
     "taxes_excluded": "Taxes calculated at checkout.",
-    "shipping_at_checkout": "Shipping calculated at checkout.",
-    "shipping_free": "Standard delivery is free.",
-    "shipping_free_remote": "Remote areas: {{ amount }} delivery.",
+    "shipping_at_checkout": "Delivery calculated at checkout.",
+    "shipping_free": "Free delivery in Cairo and Giza.",
+    "shipping_free_remote": "Outside Cairo and Giza: {{ amount }} delivery.",
     "cod_available": "Cash on delivery available at checkout.",
     "checkout": "Check out",
     "view_cart": "View bag",
@@ -542,28 +550,33 @@
     "total": "Total",
     "continue": "Continue shopping",
     "tier_next": "Add {{ count }} more to save {{ pct }}%",
-    "tier_reached": "You’re saving {{ pct }}% on your routine",
-    "tier_items": "{{ count }} items",
+    "tier_reached": "You’re saving {{ pct }}% on this order",
+    "tier_items": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
     "tier_items_plus": "{{ count }}+ items",
-    "ship_remaining": "You’re {{ amount }} away from free standard delivery",
-    "ship_unlocked": "You’ve unlocked free standard delivery",
-    "ship_label": "Progress to free delivery",
+    "ship_remaining": "You’re {{ amount }} away from free delivery in Cairo and Giza.",
+    "ship_unlocked": "Your order qualifies for free delivery in Cairo and Giza.",
+    "ship_label": "Progress towards free delivery in Cairo and Giza",
     "added_short": "Added",
     "routine_count": "{{ count }} of 4 steps",
     "add_short": "Add",
-    "routine_complete": "Your routine is complete",
-    "added_steps": "{{ count }} steps of your routine",
-    "routine_missing": "Tap a missing step to add it. Each one does a different job.",
+    "routine_complete": "All four steps, together",
+    "added_steps": "{{ count }} steps in your bag",
+    "routine_missing": "Tap a step to add it. Each one has a different purpose.",
     "in_bag": "In your bag",
     "summary": "Order summary",
     "you_save": "You save",
     "add_note": "Add a note to your order",
-    "note_placeholder": "Delivery instructions, a gift message…",
+    "note_placeholder": "Delivery instructions or anything we should know…",
     "secure": "Secure checkout",
     "view_full": "View full bag",
     "swap_title": "Switch to {{ bundle }}",
-    "swap_text": "Add {{ product }} for {{ amount }} instead of {{ single }}",
-    "swap_cta": "Switch for {{ amount }}"
+    "swap_text": "Add the {{ product }} for just {{ amount }} more, instead of {{ single }} on its own.",
+    "swap_cta": "Switch to the set",
+    "swap_offer_html": "Add the {{ product }} for <strong>{{ amount }} more</strong>",
+    "swap_single": "{{ single }} on its own"
   },
   "pages": {
     "contact": {
@@ -579,7 +592,7 @@
       "way_email": "Email us",
       "way_wa": "Chat with us",
       "way_ig": "Send a DM",
-      "way_hours": "Sunday to Thursday, 9:00–18:00 Egypt time",
+      "way_hours": "Sunday–Thursday, 9 AM–6 PM (Egypt time)",
       "way_faq": "Quick answers",
       "way_faq_sub": "Routine, products, sets and delivery",
       "way_creators": "Creators",
@@ -652,13 +665,59 @@
         "extract": "Plant extract"
       },
       "jump_label": "On this page",
-      "ref_eyebrow": "Nothing hidden",
-      "ref_heading": "Every ingredient, A to Z.",
-      "ref_text": "All of them, by their label (INCI) name, with what each one is there to do and which products contain it.",
-      "ref_open": "Open the full list",
+      "ref_eyebrow": "The full list",
+      "ref_heading": "Every ingredient. A to Z.",
+      "ref_text": "What it is, why it’s there and which products you’ll find it in. Every ingredient listed by its official name (INCI), exactly as it appears on the pack.",
+      "ref_open": "Explore all ingredients",
       "ref_close": "Close the list",
-      "built_around": "What does it",
-      "benefits_label": "What each formula does for your skin"
+      "built_around": "Key ingredients",
+      "benefits_label": "What each formula does for your skin",
+      "p1": {
+        "tab": "Remove excess oil",
+        "lead": "Removes excess oil.",
+        "rest": "Maintains hydration. Leaves skin feeling fresh.",
+        "i1_name": "Zinc PCA",
+        "i1_role": "Helps balance excess oil.",
+        "i2_name": "Panthenol",
+        "i2_role": "Pro-vitamin B5 that helps skin retain moisture.",
+        "i3_name": "Centella Asiatica",
+        "i3_role": "A botanical ingredient known for its soothing properties."
+      },
+      "p2": {
+        "tab": "Even skin tone",
+        "lead": "Helps even skin tone.",
+        "rest": "Balances excess oil. Hydrates.",
+        "i1_name": "Niacinamide",
+        "i1_role": "Vitamin B3 that helps balance excess oil and improve the appearance of uneven skin tone.",
+        "i2_name": "Tranexamic Acid",
+        "i2_role": "Targets the appearance of dark spots and pigmentation.",
+        "i3_name": "Sodium Hyaluronate",
+        "i3_role": "A form of hyaluronic acid that attracts water to help keep skin hydrated."
+      },
+      "p3": {
+        "tab": "Support the skin barrier",
+        "lead": "Supports the skin barrier.",
+        "rest": "Helps balance excess oil. Lightweight hydration.",
+        "i1_name": "Ceramides",
+        "i1_role": "Essential skin lipids that help reinforce the skin’s protective barrier and reduce moisture loss.",
+        "i2_name": "Niacinamide",
+        "i2_role": "Vitamin B3 that helps support healthy skin barrier function.",
+        "i3_name": "Zinc PCA",
+        "i3_role": "Helps balance excess oil."
+      },
+      "p4": {
+        "tab": "Protect from the sun",
+        "lead": "Broad-spectrum protection.",
+        "rest": "No white cast. Lightweight finish.",
+        "i1_name": "UVA + UVB filters",
+        "i1_role": "A combination of UV filters designed to protect skin against UVA and UVB rays.",
+        "i2_name": "Niacinamide",
+        "i2_role": "Helps support the skin barrier alongside daily sun protection.",
+        "i3_name": "Panthenol",
+        "i3_role": "Helps maintain skin hydration.",
+        "i4_name": "Bisabolol",
+        "i4_role": "Helps soothe and comfort skin."
+      }
     },
     "routines": {
       "am_title": "Morning",
@@ -679,17 +738,17 @@
     }
   },
   "errors": {
-    "404_title": "This page went out in the sun.",
-    "404_text": "We couldn’t find what you were looking for. Try exploring the routine or searching for a product.",
+    "404_title": "The sun has set on this page.",
+    "404_text": "We couldn’t find this page. Explore the routine or search for a product.",
     "404_cta": "Shop the routine"
   },
   "password": {
-    "heading": "Opening soon",
-    "text": "Skincare for life between two suns, made in Egypt. Leave your email and we’ll tell you first.",
+    "heading": "A new sun is rising.",
+    "text": "Climate-adapted skincare, made in Egypt. Leave your email and be among the first to know when we launch.",
     "login": "Enter with password",
     "password": "Password",
     "enter": "Enter",
-    "admin": "Are you the store owner?",
+    "admin": "Store team?",
     "admin_link": "Log in here"
   },
   "customer": {
@@ -736,7 +795,7 @@
     "set_default": "Set as default address",
     "welcome_back": "Welcome back.",
     "join_title": "Join Between Two Suns.",
-    "perks_title": "Your routine, remembered.",
+    "perks_title": "Your routine, one tap away.",
     "perk_orders": "Track every order",
     "perk_address": "Save your address for faster checkout",
     "perk_reorder": "See what you bought, reorder in a tap",
@@ -749,23 +808,24 @@
     "copy": "Copy code",
     "balance": "Remaining balance",
     "expired": "This gift card has expired.",
-    "disabled": "This gift card is disabled.",
-    "shop": "Start shopping"
+    "disabled": "This gift card is no longer active.",
+    "shop": "Start shopping",
+    "redeem": "Enter your gift card code at checkout to use your available balance."
   },
   "faq": {
     "heading": "Questions, answered.",
     "items": {
       "order": {
         "q": "What order should I use them in?",
-        "a": "Morning: Cleanse → Treat → Moisturize → Protect. Evening: Cleanse → Treat → Moisturize."
+        "a": "Morning: Cleanse → Treat → Moisturize → Protect. Evening: Cleanse → Treat → Moisturize. Use only the steps that are part of your routine."
       },
       "am_pm": {
         "q": "Can I use the products morning and night?",
-        "a": "The cleanser, serum and moisturizer are used morning and night. The sunscreen is a morning step."
+        "a": "The cleanser, serum and moisturizer are made for morning and night. Sunscreen is the last step of your morning routine. Follow the directions on each pack and adjust to how your skin feels."
       },
       "reapply": {
         "q": "How often should I reapply sunscreen?",
-        "a": "Every 2 hours, as the pack directs, to keep your protection going."
+        "a": "Every 2 hours, as the pack directs, especially when you’re out in the sun."
       },
       "inci": {
         "q": "Where can I see the full ingredient list?",
@@ -793,23 +853,23 @@
       },
       "cr_followers": {
         "q": "Do I need a lot of followers?",
-        "a": "No. We look at how honest and well-made your content is, not just the numbers."
+        "a": "Not at all. We care more about your perspective, creativity and the quality of your content than the size of your following."
       },
       "cr_rights": {
         "q": "Can you use my content?",
-        "a": "Only with your permission. If we’d like to use a piece on our site, channels or ads, we ask first and agree how, where and for how long."
+        "a": "Only with your permission. If we’d like to feature your work on our website, social channels or in an ad, we’ll ask first and agree on how, where and for how long it can be used."
       },
       "cr_post": {
         "q": "Do I have to post?",
-        "a": "We ask for honest content after you’ve used the products for a while. What and when, we agree together. We never script your opinion."
+        "a": "Yes, posting is how the collaboration works. Once you’ve had time to try the products, you share honest content on your channels, or send it to us to use in our ads. What, where and when, we agree together before we start. Your opinion is always yours; we never script it."
       },
       "cr_disclose": {
-        "q": "Do I need to mark posts as an ad?",
-        "a": "Yes. Mark gifted or paid posts the way your platform asks, for example with the paid-partnership label or #ad."
+        "q": "Do I need to disclose our collaboration?",
+        "a": "Yes. Always clearly disclose gifted products, affiliate relationships and paid collaborations, using the labels your platform provides and the rules that apply."
       },
       "spf_last": {
         "q": "Where does sunscreen go in my routine?",
-        "a": "Last, every morning, after your moisturizer. Reapply every 2 hours, as the pack directs."
+        "a": "Last step of your morning routine, after your moisturizer."
       },
       "set_full_size": {
         "q": "Are the products in a set full-size?",
@@ -825,11 +885,11 @@
       },
       "all_four": {
         "q": "Do I need all four products?",
-        "a": "Not necessarily. You can start with one product or build your routine step by step. All four are designed to work together if you want the complete routine."
+        "a": "Not necessarily. Start with what your skin needs and build from there. All four are made to work together if you want the complete routine."
       },
       "delivery_free": {
         "q": "Is delivery free?",
-        "a": "Standard delivery is free on eligible orders of {{ amount }} or more. The delivery cost for your order is shown at checkout before you pay."
+        "a": "Delivery in Cairo and Giza is free on eligible orders of {{ amount }} or more. The delivery cost for your order is shown at checkout before you pay."
       },
       "returns": {
         "q": "Can I return a product?",
@@ -854,20 +914,20 @@
       },
       "delivery_time": {
         "q": "How long does delivery take?",
-        "a": "Cairo and Giza: {{ main }} business days. Other governorates: {{ other }} business days. Business days are Sunday to Thursday, excluding public holidays. These are estimates, not guarantees."
+        "a": "Cairo and Giza: {{ main }} business days. Other governorates: {{ other }} business days, counted from when you place your order. Business days are Sunday to Thursday, excluding public holidays. Delivery times are estimated and may vary."
       },
       "delivery_cost": {
         "q": "How much is delivery?",
-        "a": "Standard delivery is {{ fee }}, and free on orders of {{ amount }} or more (after discounts).",
-        "a_flat": "Standard delivery is {{ fee }}.",
-        "remote": "Remote areas pay {{ remote }}, or {{ remote_over }} on orders of {{ amount }} or more.",
-        "remote_free": "Remote areas pay {{ remote }}; on orders of {{ amount }} or more, delivery is free everywhere.",
-        "remote_flat": "Remote areas pay {{ remote }}.",
+        "a": "Delivery in Cairo and Giza is {{ fee }}, and free on orders of {{ amount }} or more (after discounts).",
+        "a_flat": "Delivery in Cairo and Giza is {{ fee }}.",
+        "remote": "Outside Cairo and Giza, it’s {{ remote }}, or {{ remote_over }} on orders of {{ amount }} or more.",
+        "remote_free": "Outside Cairo and Giza, it’s {{ remote }}; on orders of {{ amount }} or more, delivery is free everywhere.",
+        "remote_flat": "Outside Cairo and Giza, it’s {{ remote }}.",
         "checkout": "The exact cost for your address is shown at checkout before you pay."
       },
       "cod": {
         "q": "Can I pay cash on delivery?",
-        "a": "Yes. Cash on delivery is available at no extra charge. Please have the exact amount ready for the courier."
+        "a": "Yes. Where available, cash on delivery carries no additional charge. Please have the exact amount ready for the courier."
       },
       "sensitive": {
         "q": "Are the products suitable for sensitive skin?",
@@ -885,15 +945,39 @@
       },
       "cr_box": {
         "q": "What will you send me?",
-        "a": "Free products, chosen for your skin and your channel. Keep posting and we send the rest of the routine, then refills when you run out."
+        "a": "Free products, selected with your skin and content in mind. Keep creating with us to discover more of the routine and receive refills, as we agree together."
       },
       "cr_earn": {
         "q": "How do I earn?",
-        "a": "Your followers get 10% off with your code, and you earn 10% commission on every sale it brings, paid monthly. Our top creators get a higher rate and paid collaborations."
+        "a": "Your community gets 10% off with your personal code, and you earn 10% commission on qualifying sales through it, paid monthly. Selected creators can access higher commissions and paid collaborations."
       },
       "cr_reply": {
         "q": "When will I hear back?",
-        "a": "Within 7 days, by email. We read every application."
+        "a": "Within 7 days, by email. We review every application."
+      },
+      "ing_together": {
+        "q": "Can I use these products together?",
+        "a": "Our four products are designed to work together as a simple daily skincare routine. Each has a different role: cleanse, treat, moisturize and protect. You can also choose individual products based on what your skin needs."
+      },
+      "ing_skin": {
+        "q": "Which skin types are the products suitable for?",
+        "a": "The cleanser and the moisturizer are made for oily to combination skin. The sunscreen suits all skin types. The Clarity Serum is a daily serum for excess oil and uneven tone."
+      },
+      "ing_percent": {
+        "q": "Does a higher ingredient percentage mean better results?",
+        "a": "Not necessarily. A well-formulated product is about more than the percentage of a single ingredient. The combination of ingredients, their concentrations and how the overall formula works together all matter."
+      },
+      "ing_multi": {
+        "q": "Why do some ingredients appear in more than one product?",
+        "a": "Some ingredients have more than one function. We select ingredients based on what each formula needs, so the same ingredient can serve different purposes across your routine."
+      },
+      "ing_inci": {
+        "q": "What is INCI?",
+        "a": "INCI stands for International Nomenclature of Cosmetic Ingredients. It’s the standardized naming system used on cosmetic ingredient lists, so you can identify and compare ingredients across products."
+      },
+      "ing_water": {
+        "q": "Why is water (Aqua) often listed first?",
+        "a": "Water is the base of many skincare formulas, helping dissolve and distribute other ingredients. It’s often the ingredient used in the largest amount, which is why you’ll usually see it first."
       }
     },
     "eyebrow": "Good to know",
@@ -919,8 +1003,8 @@
     },
     "ingredients": {
       "eyebrow": "Ingredients",
-      "heading": "What’s inside, and what it does.",
-      "text": "Every ingredient has a reason to be here. Start with what each formula does for you; the full list is below, exactly as printed on the pack."
+      "heading": "What’s inside. What it does.",
+      "text": "Every ingredient has a purpose. Here’s what goes into our formulas, why it’s there and what it means for your skin."
     },
     "climate": {
       "eyebrow": "Made for life here",
@@ -962,7 +1046,7 @@
     "routine": {
       "eyebrow": "The routine",
       "heading": "A routine, not a cabinet",
-      "text": "Four products. Each has one job, one colour and one place in your day: cleanse, treat, moisturize, protect — always in that order."
+      "text": "Four products. Each has one job, one color and one place in your day: cleanse, treat, moisturize, protect — always in that order."
     },
     "made": {
       "eyebrow": "Made in Egypt",
@@ -1019,8 +1103,8 @@
     },
     "save_vs": "Save {{ amount }} vs buying separately",
     "save_short": "Save {{ amount }}",
-    "ships_free": "Ships free",
-    "upgrade": "Add {{ product }} for {{ amount }} more and get free delivery",
+    "ships_free": "Free in Cairo & Giza",
+    "upgrade": "Add {{ product }} for {{ amount }} more and get free delivery in Cairo and Giza",
     "upgrade_cta": "Switch to {{ bundle }}",
     "match": "Your picks make {{ bundle }}",
     "qty_limit": "Maximum {{ count }} per order",
@@ -1028,74 +1112,74 @@
     "stock_heading": "Stock up"
   },
   "welcome": {
-    "eyebrow": "Welcome to the list",
+    "eyebrow": "Your welcome offer",
     "heading": "{{ amount }} off your first order",
-    "text": "Launch news and skin notes for changing weather. Your code appears here the moment you sign up.",
+    "text": "Skincare notes and new launches. Your code appears as soon as you sign up.",
     "submit": "Get my code",
     "success_eyebrow": "You’re on the list",
-    "success_heading": "Here’s your {{ amount }} off",
-    "copy": "Copy",
+    "success_heading": "Your {{ amount }} off is ready",
+    "copy": "Copy code",
     "copied": "Copied",
     "apply": "Apply to my bag",
-    "applied": "Applied. You’ll see it at checkout",
-    "terms": "One use per customer. {{ minimum }} minimum. Not valid on Stock-Up packs. Can’t be combined with other product discounts."
+    "applied": "Saved for checkout",
+    "terms": "Min. order {{ minimum }} · Once per customer · Not valid on Stock-Up packs or with other discounts."
   },
   "creators": {
     "eyebrow": "Creators",
-    "heading": "Film the space between.",
-    "text": "Sun at noon, AC by two, dust on the commute. If you make honest, good-looking content about real skin in our region’s real weather, let’s make things together.",
+    "heading": "Create on your own terms.",
+    "text": "Your skin, your perspective, your way of creating. We’re looking for people who love skincare, have an eye for detail and something real to say.",
     "cta": "Apply to join",
     "how_link": "How it works",
     "reel_captions": {
-      "city": "the commute reset",
-      "humidity": "humid day, light layers",
-      "ac": "8 hours of office AC",
-      "sun": "38° and reapplying"
+      "city": "The everyday reset.",
+      "humidity": "Keeping it light.",
+      "ac": "From nine to five.",
+      "sun": "SPF on repeat."
     },
     "how_eyebrow": "How it works",
-    "how_heading": "From application to your first post",
+    "how_heading": "Let’s get started.",
     "steps": {
       "s1": {
-        "title": "Apply",
-        "text": "Two minutes. Tell us who you are and what you make. Any follower count."
+        "title": "Introduce yourself.",
+        "text": "Tell us a little about yourself and what you create. Any follower count is welcome."
       },
       "s2": {
-        "title": "Hear back in 7 days",
-        "text": "We read every application and reply by email within 7 days. If it’s a fit, we agree the details with you."
+        "title": "Let’s connect.",
+        "text": "We review every application and get back to you within 7 days. If it’s a fit, we’ll work out the details together."
       },
       "s3": {
-        "title": "Get your products",
-        "text": "Free, and chosen for your skin and your channel. Use them in your real weather before you film."
+        "title": "Make it part of your day.",
+        "text": "We’ll send you products to try, selected with your skin in mind. Get to know them before you create."
       },
       "s4": {
-        "title": "Post and earn",
-        "text": "Your followers get 10% off with your code, and you earn 10% of every sale it brings."
+        "title": "Create and earn.",
+        "text": "Share your experience your way. Give your community 10% off and earn 10% commission on qualifying sales through your personal code."
       }
     },
     "ideas_eyebrow": "What we love",
-    "ideas_heading": "Simple ideas, real skin",
-    "ideas_text": "No studio needed. Film your real routine, on a real day.",
+    "ideas_heading": "A little creative freedom.",
+    "ideas_text": "No studio. No perfect skin. No script. Just your perspective and your own way of telling the story.",
     "ideas": {
-      "review": "An honest review after two weeks",
-      "morning": "Your morning routine, step by step",
-      "night": "Your night routine in 60 seconds",
-      "texture": "Close-up textures and how they feel",
-      "grwm": "Get ready with me: a reel of your routine",
-      "unboxing": "Unboxing and first impressions"
+      "review": "Two weeks in. Your honest thoughts.",
+      "morning": "Your morning, your routine.",
+      "night": "Washing off the day.",
+      "texture": "Skincare, up close.",
+      "grwm": "Get ready with me.",
+      "unboxing": "First try. First thoughts."
     },
-    "rules_heading": "The few rules",
+    "rules_heading": "A few things we believe in.",
     "rules": {
-      "r1": "Be honest. Say what you really think, and mark posts as gifted or #ad as your platform requires.",
-      "r2": "Real skin. No filters or edits on skin results.",
-      "r3": "No medical claims. Talk about how it feels and how it fits your day.",
-      "r4": "Your content stays yours. We only reuse it with your permission, on terms we agree first."
+      "r1": "Keep it honest. Share what you really think. Always disclose gifted products, affiliate relationships and paid collaborations.",
+      "r2": "Keep skin real. No filters or retouching that misrepresent skin texture or product results.",
+      "r3": "Keep it grounded. Talk about your experience. No medical claims or unsupported promises.",
+      "r4": "Keep it growing. We put the best content behind our digital ads to get you more exposure. Always credited, always agreed with you first."
     },
     "apply_eyebrow": "Apply",
-    "apply_heading": "Create with us",
-    "apply_text": "Any follower count. We care more about honest, well-made content than numbers.",
+    "apply_heading": "Create with us.",
+    "apply_text": "You don’t need a huge following. You need a point of view. If skincare is your thing and creating is what you love, we’d love to hear from you.",
     "apply_note": "We reply by email within 7 days.",
-    "success_heading": "Application received",
-    "success_text": "Thank you. We read every application, and if it’s a fit we’ll reach out by email.",
+    "success_heading": "Application received.",
+    "success_text": "Thank you for applying. We’ll review your application and get back to you by email within 7 days.",
     "form": {
       "about": "About you",
       "name": "Full name",
@@ -1126,7 +1210,7 @@
         "photo": "Photos",
         "review": "Reviews",
         "tutorial": "Tutorials & routines",
-        "ugc": "UGC for brands"
+        "ugc": "Content for brands (UGC)"
       },
       "best": "Link to a piece you’re proud of",
       "skin": "Your skin type",
@@ -1141,21 +1225,23 @@
       "why": "Why Between Two Suns?",
       "why_hint": "A few lines are plenty.",
       "consent": "I agree that Between Two Suns can contact me about this application.",
-      "submit": "Send my application"
+      "submit": "Send my application",
+      "next": "Next",
+      "back": "Back"
     },
-    "grow_heading": "The more you create, the more you get",
+    "grow_heading": "Let’s make it more than a one-off.",
     "grow": {
       "keep": {
-        "title": "Keep posting",
-        "text": "We send the rest of the routine, and refills when you run out."
+        "title": "Keep creating.",
+        "text": "More products to discover, the rest of your routine and refills of your favorites."
       },
       "featured": {
-        "title": "Get featured",
-        "text": "Your best work on our site and channels, always credited and only with your permission."
+        "title": "Get featured.",
+        "text": "Your work across our website and social channels. Always credited, always with your permission."
       },
       "top": {
-        "title": "Grow with us",
-        "text": "Our top creators get a higher commission and paid collaborations."
+        "title": "Grow with us.",
+        "text": "Higher commissions, paid collaborations and more opportunities to create together for selected creators."
       }
     },
     "tags": {
@@ -1175,7 +1261,15 @@
     },
     "bar_note": "We reply within 7 days",
     "form_steps": "Step {{ n }} of {{ total }}",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "grow_display": "CREATORS",
+    "chips": {
+      "city": "City & dust",
+      "humidity": "Humidity",
+      "ac": "Air-con",
+      "sun": "Sun"
+    },
+    "grow_vertical": "CREATE · ON · YOUR · OWN · TERMS"
   },
   "bundle_inside": {
     "eyebrow": "Inside the set",
@@ -1217,9 +1311,9 @@
     "heat_tag": "Strong sun"
   },
   "bundle_offer": {
-    "complete": "Complete the routine",
-    "stock": "Stock up",
-    "this_one": "(this one)"
+    "complete": "Complete your routine",
+    "stock": "Get two",
+    "this_one": "(this product)"
   },
   "reviews": {
     "eyebrow": "Reviews",
@@ -1231,26 +1325,26 @@
     "title": "Your routine, in 30 seconds.",
     "intro": "Four quick questions. Then your routine, step by step: what each product does for your skin, and why we chose it.",
     "no_js": "The skin check needs JavaScript.",
-    "start": "Let’s find my routine",
+    "start": "Find my routine",
     "next": "Next",
     "back": "Back",
     "see": "Show my routine",
     "progress": "{{ n }} of {{ total }}",
-    "choose_any": "Choose any, or none.",
+    "choose_any": "Choose as many as you like, or skip this question.",
     "q": {
-      "type": "How does your skin feel by midday, with nothing on it?",
+      "type": "How does your skin usually feel by midday, without any products on?",
       "react": "How does your skin react to new products?",
       "acne": "Do you get breakouts?",
-      "concerns": "What would you like help with?"
+      "concerns": "What would you like to focus on?"
     },
     "a": {
       "type_oily": "Shiny all over",
       "type_oily_d": "Oily",
-      "type_combination": "Shiny on the forehead, nose and chin",
+      "type_combination": "Shiny around my forehead, nose and chin",
       "type_combination_d": "Combination",
-      "type_normal": "Comfortable, neither shiny nor tight",
+      "type_normal": "Comfortable, neither oily nor tight",
       "type_normal_d": "Normal",
-      "type_dry": "A little tight or dull",
+      "type_dry": "Slightly tight or dry",
       "type_dry_d": "Mildly dry",
       "type_very_dry": "Very tight, rough or flaky",
       "type_very_dry_d": "Very dry",
@@ -1263,11 +1357,11 @@
       "acne_yes": "Often",
       "acne_yes_d": "Acne-prone",
       "concerns_oil": "Excess oil and shine",
-      "concerns_tone": "Uneven-looking tone",
-      "concerns_marks": "Dark spots and post-blemish marks",
+      "concerns_tone": "Uneven skin tone",
+      "concerns_marks": "Dark spots and uneven skin tone",
       "concerns_dehydration": "Dehydration",
-      "concerns_dehydration_d": "Tight or dull, even if oily",
-      "concerns_barrier": "Barrier support",
+      "concerns_dehydration_d": "Even if your skin is oily",
+      "concerns_barrier": "Supporting my skin barrier",
       "concerns_spf": "Daily sun protection"
     },
     "result_title": "Here’s where we’d start.",
@@ -1277,30 +1371,30 @@
     "total": "Total",
     "add_items": "Add {{ count }} to bag",
     "add_one": "Add to bag",
-    "add_set": "Add {{ set }}",
-    "add_separately": "Add them separately",
+    "add_set": "Add {{ set }} to bag",
+    "add_separately": "Add products individually",
     "set_title": "Same products, as a set",
-    "set_text": "{{ set }} holds exactly these products: {{ price }} instead of {{ singles }}.",
+    "set_text": "Your routine, in one set: these exact products in {{ set }} for {{ price }} instead of {{ singles }}.",
     "nothing": "Choose at least one",
     "reasons": {
-      "cleanser_oil": "Zinc PCA with glycerin and panthenol: a daily cleanse for excess oil.",
-      "cleanser_daily": "Glycerin, panthenol and aloe vera alongside the cleansers, for everyday cleansing.",
-      "serum_oil": "Niacinamide is relevant to excess oil.",
-      "serum_tone": "Niacinamide and tranexamic acid are relevant to uneven tone and the look of dark spots.",
-      "serum_hydra": "Glycerin, sodium hyaluronate and panthenol for hydration.",
+      "cleanser_oil": "Helps remove excess oil, with glycerin and panthenol to help maintain hydration.",
+      "cleanser_daily": "Made for everyday cleansing, with glycerin, panthenol and aloe vera.",
+      "serum_oil": "Niacinamide helps control excess oil and the look of shine.",
+      "serum_tone": "Niacinamide and tranexamic acid help even skin tone and the look of dark spots.",
+      "serum_hydra": "Glycerin, sodium hyaluronate and panthenol help keep skin hydrated.",
       "cream_daily": "Ceramides, squalane and glycerin for everyday moisture.",
-      "cream_barrier": "Ceramides NP, AP and EOP with cholesterol and squalane for barrier support.",
-      "cream_hydra": "Glycerin, sodium hyaluronate and sodium PCA for hydration.",
-      "cream_oil": "Zinc PCA and niacinamide in a lightweight cream.",
-      "spf_daily": "SPF 50+ as the last step every morning."
+      "cream_barrier": "Ceramides, cholesterol and squalane help strengthen the skin barrier.",
+      "cream_hydra": "Glycerin, sodium hyaluronate and sodium PCA help keep skin hydrated.",
+      "cream_oil": "Lightweight moisture with niacinamide and zinc PCA to help control excess oil.",
+      "spf_daily": "SPF 50+ to finish your morning routine."
     },
     "notes": {
-      "tight": "Only if it doesn't leave your skin feeling tight.",
-      "with_moisturiser": "Best used with a moisturizer.",
-      "not_replace": "Adds hydration, but doesn't replace a moisturizer.",
+      "tight": "Use only if your skin feels comfortable after cleansing.",
+      "with_moisturiser": "Best paired with a moisturizer.",
+      "not_replace": "Adds hydration, but doesn’t replace your moisturizer.",
       "not_acne": "Not a treatment for active acne.",
-      "richer": "Very dry skin may need a richer moisturizer as well.",
-      "spf_tone": "Daily sun protection is an important part of any routine for uneven tone.",
+      "richer": "Very dry skin may need a richer moisturizer.",
+      "spf_tone": "Daily sun protection is especially important when you’re working on uneven tone.",
       "patch": "Introduce it slowly and patch test first."
     },
     "guidance_title": "Let's go gently",
@@ -1308,22 +1402,22 @@
     "browse": "Browse the products",
     "restart": "Start again",
     "change": "Change answers",
-    "disclaimer": "Suggestions are based on our ingredients, not a diagnosis, and can't guarantee how your skin will react. Patch test anything new. Not a medical treatment.",
+    "disclaimer": "These recommendations are based on your answers and our formulations. They’re skincare guidance, not a medical diagnosis or treatment. Every skin is different, so patch test new products first.",
     "cta_sets": "Not sure which set? Take the 30-second quiz",
     "cta_product": "Not sure it suits your skin? Find your routine in 30 seconds",
     "result_text": "In the order you use them. Each step shows what it does for your skin and why we chose it.",
-    "for_label": "Helps with",
+    "for_label": "Your skin goals",
     "chips": {
       "oil": "Excess oil",
       "tone": "Uneven tone",
-      "marks": "Dark spots & marks",
+      "marks": "Dark spots & uneven tone",
       "dehydration": "Dehydration",
       "barrier": "Barrier support",
       "spf": "Sun protection"
     },
     "complete_title": "Complete your routine",
-    "complete_text": "Add {{ product }} and all four come as {{ set }}: {{ extra }} more, instead of {{ single }} on its own.",
-    "complete_cta": "Add {{ product }} to my routine"
+    "complete_text": "Complete your routine. Add {{ product }} and get all four in {{ set }} for just {{ extra }} more, instead of {{ single }} on its own.",
+    "complete_cta": "Complete my routine"
   },
   "pdp2": {
     "helps_with": "Helps with",
@@ -1335,8 +1429,8 @@
     "stock_sub": "{{ count }} × {{ name }}",
     "save": "Save {{ amount }}",
     "add_price": "Add to bag · {{ price }}",
-    "free_left": "{{ amount }} away from free delivery",
-    "free_done": "This order ships free",
+    "free_left": "{{ amount }} away from free delivery in Cairo and Giza",
+    "free_done": "Free delivery in Cairo and Giza",
     "delivery": "Delivery in {{ main }} business days in Cairo & Giza, {{ other }} elsewhere",
     "returns": "Unopened products can be returned within 14 days.",
     "returns_link": "Returns policy",
@@ -1369,11 +1463,11 @@
     "ing": {
       "niacinamide": {
         "what": "Vitamin B3",
-        "why": "Vitamin B3 that helps control excess oil and shine, and supports a more even-looking skin tone."
+        "why": "Vitamin B3 that helps balance excess oil and shine, and improve the appearance of uneven skin tone."
       },
       "tranexamic-acid": {
         "what": "Amino-acid derivative",
-        "why": "Helps reduce the appearance of dark spots and post-acne marks. Paired with niacinamide to target uneven-looking skin tone."
+        "why": "Helps improve the appearance of dark spots and uneven skin tone. Works alongside niacinamide in the serum."
       },
       "sodium-hyaluronate": {
         "what": "Water-binding humectant",
@@ -1397,7 +1491,7 @@
       },
       "uv-filters": {
         "what": "Sunscreen filters",
-        "why": "UVB is the main cause of sunburn, while UVA reaches deeper into the skin and contributes to dark spots and visible ageing."
+        "why": "UVB is the main cause of sunburn, while UVA reaches deeper into the skin and contributes to dark spots and visible aging."
       },
       "bisabolol": {
         "what": "From chamomile",
@@ -1455,15 +1549,15 @@
       "serum-stock-up": "Stock-up"
     },
     "ing_ben": {
-      "zinc-pca": "Keeps shine in check",
-      "niacinamide": "Refines the look of pores",
-      "tranexamic-acid": "Fades the look of dark spots",
-      "sodium-hyaluronate": "Bouncy, hydrated skin",
-      "ceramides": "Locks moisture in",
-      "uv-filters": "Guards against sun spots & early ageing",
-      "panthenol": "Softer, smoother skin",
-      "centella-asiatica": "Calms stressed skin",
-      "bisabolol": "Keeps skin comfortable in the heat"
+      "zinc-pca": "Helps balance excess oil",
+      "niacinamide": "Helps improve uneven skin tone",
+      "tranexamic-acid": "Helps improve the look of dark spots",
+      "sodium-hyaluronate": "Attracts water to hydrate",
+      "ceramides": "Support the skin barrier",
+      "uv-filters": "Help protect against UVA and UVB",
+      "panthenol": "Helps skin hold on to water",
+      "centella-asiatica": "Traditionally used to soothe",
+      "bisabolol": "Used in soothing formulas"
     },
     "tex_eyebrow": "The textures",
     "tex_heading": "How each step feels."
@@ -1560,28 +1654,28 @@
   },
   "finder": {
     "eyebrow": "Find your routine",
-    "title": "Three questions. Your routine.",
-    "skip": "Just show me the full routine",
+    "title": "Good skincare starts with you.",
+    "skip": "Explore the full routine",
     "morning": "Morning",
     "night": "Night",
-    "intro": "Three quick questions. Then your routine, with what each step does for your skin.",
+    "intro": "Tell us a little about your skin. Three quick questions, and we’ll help you find a routine that makes sense for you.",
     "q_more": "Anything else we should know?",
     "more_breakouts": "I get breakouts",
     "more_sensitive": "My skin is sensitive",
-    "made_for": "Made for",
-    "skin": "{{ type }} skin",
+    "made_for": "Your skin",
+    "skin": "For {{ type }} skin",
     "breakouts": "Breakout-prone",
     "sensitive": "Sensitive",
-    "save": "You save {{ amount }}",
-    "gentle": "If your skin is sensitive, introduce new products one at a time and patch test each one first. If your skin is broken or irritated right now, let it settle before you begin.",
-    "more_rx": "Using prescription skincare or acne medication",
+    "save": "Save {{ amount }}",
+    "gentle": "If your skin is sensitive, take it slow: introduce one new product at a time and patch test each one first. If your skin is irritated or broken right now, give it time to recover before you start anything new.",
+    "more_rx": "I’m using prescription skincare or acne medication",
     "more_none": "None of these",
-    "choose_any": "Choose any that apply.",
+    "choose_any": "Select all that apply.",
     "before": "Before you start",
-    "rx_note": "Using prescription skincare or acne medication: check with your dermatologist before adding these, and introduce them one at a time.",
+    "rx_note": "Already using prescription skincare or acne medication? Check with your dermatologist before adding new products, and introduce them one at a time.",
     "remove": "Remove",
     "add": "Add",
-    "complete_short": "Add {{ product }}: {{ set }} for {{ extra }} more",
+    "complete_short": "Complete my routine: {{ set }} for {{ extra }} more",
     "why_1_oil": "cleanse away excess oil",
     "why_1": "cleanse gently",
     "why_2_tone": "even out tone with the serum",
@@ -1595,7 +1689,19 @@
     "step_of": "{{ n }} of {{ total }}",
     "adj_sensitive": "sensitive",
     "adj_breakouts": "breakout-prone",
-    "why_this": "Why this?"
+    "why_this": "Why this?",
+    "s": {
+      "open": "A simple routine to help",
+      "open_one": "One step to help",
+      "open_full": "The complete routine to help",
+      "gentle": "keep skin clean and fresh",
+      "oil": "keep excess oil in check",
+      "tone": "even out your skin tone",
+      "hydra": "keep skin hydrated",
+      "moist": "keep skin moisturized",
+      "barrier": "strengthen your skin barrier",
+      "spf": "protect your skin from the sun every day"
+    }
   },
   "creator_kit": {
     "title": "Creator kit",
@@ -1651,7 +1757,7 @@
     "creators_text": "Creator applications have their own short form on the Creators page, so they reach the right person.",
     "creators_cta": "Apply on the Creators page",
     "done_title": "Thanks, we’ve got it.",
-    "done_text": "We'll reply by email within one working day (Sunday to Thursday, 9:00–18:00 Egypt time).",
+    "done_text": "We’ll reply by email within one working day (Sunday–Thursday, 9 AM–6 PM (Egypt time)).",
     "done_shop": "Shop the sets",
     "done_finder": "Find your routine in 30 seconds"
   },
@@ -1669,44 +1775,44 @@
     "eyebrow": "Help",
     "nav": "Help pages",
     "toc": "On this page",
-    "how": "How it works",
+    "how": "How returns work",
     "shipping": {
-      "lead": "What delivery costs, how long it takes and how to track it.",
+      "lead": "Everything you need to know about delivery, from placing your order to receiving it.",
       "f1": "Free delivery",
-      "f1_sub": "On orders of {{ amount }} or more, in standard areas",
+      "f1_sub": "On orders of {{ amount }} or more in Cairo and Giza.",
       "f2": "{{ days }} business days",
-      "f2_sub": "Cairo & Giza. Other governorates: {{ days }} business days",
+      "f2_sub": "Cairo & Giza. Other governorates: {{ days }} business days.",
       "f3_cod": "Cash on delivery",
-      "f3_cod_sub": "No extra charge",
-      "f3_dmg": "Damaged or wrong?",
-      "f3_dmg_sub": "We replace or refund it, with no shipping cost to you"
+      "f3_cod_sub": "No additional fees.",
+      "f3_dmg": "Something not right?",
+      "f3_dmg_sub": "Received a damaged or incorrect product? We’ll arrange a replacement or refund at no additional shipping cost."
     },
     "returns": {
-      "lead": "How to return something, and how your refund reaches you.",
+      "lead": "Everything you need to know about returns, replacements and refunds.",
       "f1": "14 days",
-      "f1_sub": "To return unopened products in their original sealed packaging",
-      "f2": "No cost to you",
-      "f2_sub": "For damaged, defective or wrong products",
+      "f1_sub": "To return eligible, unopened products in their original sealed packaging.",
+      "f2": "No extra cost",
+      "f2_sub": "For damaged, defective or incorrect products.",
       "f3": "Your refund",
-      "f3_sub": "Back to your card. Cash orders: by InstaPay or another way we agree",
-      "s1_t": "Email us",
-      "s1_d": "With your order number and the items you'd like to return.",
-      "s2_t": "We send instructions",
-      "s2_d": "We reply with how to send it back.",
-      "s3_t": "You're refunded",
-      "s3_d": "Once it reaches us and is checked. Your bank may take a few extra days."
+      "f3_sub": "Back to your original payment method. For cash orders, via InstaPay or another agreed method.",
+      "s1_t": "Get in touch",
+      "s1_d": "Email us with your order number and the products you’d like to return.",
+      "s2_t": "We’ll guide you",
+      "s2_d": "We’ll send you the next steps to arrange your return.",
+      "s3_t": "Receive your refund",
+      "s3_d": "Once we’ve received and checked your return, we process your refund within 1–3 business days. Your payment provider may take a few additional days."
     }
   },
   "shop_menu": {
     "shop_all": "Shop all products",
     "pick": "Our pick",
-    "all_four": "All four steps, morning + night",
-    "empty_lead": "Start with the whole routine, or one step.",
-    "finder": "Not sure? Find your routine in 30 seconds",
+    "all_four": "Four essentials for your daily routine",
+    "empty_lead": "Start with one essential or explore the full routine.",
+    "finder": "Find your routine in three questions",
     "short": {
       "daily-reset-cleanser": "Cleanser",
       "clarity-serum": "Serum",
-      "daily-barrier-moisturizing-cream": "Cream",
+      "daily-barrier-moisturizing-cream": "Moisturizer",
       "daily-defense-sunscreen-spf-50": "Sunscreen"
     },
     "cod_short": "Cash on delivery available",
@@ -1717,41 +1823,41 @@
   "account_page": {
     "eyebrow": "Account",
     "title": "Sign in or create your account.",
-    "lead": "No password to remember. We email you a 6-digit code to sign in.",
+    "lead": "No password to remember. We email you a 6‑digit code to sign in.",
     "continue": "Continue",
     "how_1": "Your email",
     "how_2": "Your code",
     "how_3": "You’re in",
     "new_here": "New here? The same step creates your account, free.",
     "legal_html": "By continuing you agree to our <a href=\"{{ privacy }}\">privacy policy</a>.",
-    "perk_reorder": "Reorder your routine in one tap",
-    "perk_track": "Track every order",
+    "perk_reorder": "Your past orders, all in one place",
+    "perk_track": "Track every delivery",
     "perk_address": "Your address saved for next time",
     "hello": "Hello.",
     "hello_name": "Hello, {{ name }}.",
     "sign_out": "Sign out",
     "routine": "Your routine",
     "routine_count": "{{ have }} of 4 steps",
-    "in_routine": "In your routine",
+    "in_routine": "Previously purchased",
     "add": "Add",
-    "routine_full": "All four steps. Running low on one? Reorder below or from its page.",
+    "routine_full": "All four steps, together. Running low on a product? Reorder whenever you need to.",
     "reorder": "Reorder",
-    "reorder_from": "Everything from order {{ name }}",
-    "add_all": "Add it all to your bag",
+    "reorder_from": "From order {{ name }}",
+    "add_all": "Add all to your bag",
     "orders": "Orders",
     "all_orders": "All orders",
-    "no_orders": "No orders yet.",
+    "no_orders": "No orders yet. Your first one will show up here.",
     "details": "Your details",
     "name": "Name",
     "address": "Delivery address",
-    "no_address": "Saved at your first checkout",
+    "no_address": "No saved address yet.",
     "edit": "Edit profile & addresses",
     "help": "Need a hand?",
     "help_contact": "Contact us",
     "help_returns": "Returns",
     "help_delivery": "Delivery",
-    "status_preparing": "Being prepared",
-    "status_partial": "Partly shipped",
+    "status_preparing": "Order received",
+    "status_partial": "Partially shipped",
     "status_shipped": "Shipped",
     "status_cancelled": "Cancelled"
   },
@@ -1783,7 +1889,7 @@
       },
       "daily-defense-sunscreen-spf-50": {
         "headline": "Lightweight, fast-absorbing SPF with an invisible finish.",
-        "lead": "You know SPF matters, but you don’t want to feel it all day. This SPF 50+ helps protect against sunburn, sun spots and early signs of ageing. Use it every morning as the last step in your routine.",
+        "lead": "You know SPF matters, but you don’t want to feel it all day. This SPF 50+ helps protect against sunburn, sun spots and early signs of aging. Use it every morning as the last step in your routine.",
         "ingredients": "UVA + UVB Filters",
         "how": "Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going.",
         "when": "AM — reapply every 2 hours",
@@ -1832,5 +1938,14 @@
     "mind_1": "We wanted thoughtful formulas, beautiful design and products that felt as good on our skin as they looked on our shelves.",
     "mind_2": "Everything we loved about skincare, without the unnecessary complexity.",
     "made_lead": "The full ingredient list, exactly as printed on the pack, on every product page."
+  },
+  "about8": {
+    "art_kicker": "Made for",
+    "art_word": "US"
+  },
+  "about9": {
+    "lead": "Made with our lives in mind.",
+    "born": "Born in Egypt. With a point of view all our own.",
+    "here_title": "Nothing hidden. Every ingredient, listed."
   }
 }

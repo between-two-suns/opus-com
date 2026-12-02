@@ -8,8 +8,14 @@
   Arabic mirrors. Without JS or with reduced motion: the opening frame, still.
 {%- endcomment -%}
 {%- liquid
-  assign img = section.settings.image | default: images['bts-climate-humidity-wide.jpg']
-  assign img_m = section.settings.image_mobile | default: images['bts-climate-humidity-tall.jpg']
+  assign img = images['bts-climate-humidity-wide.jpg']
+  if section.settings.image
+    assign img = section.settings.image
+  endif
+  assign img_m = images['bts-climate-humidity-tall.jpg']
+  if section.settings.image_mobile
+    assign img_m = section.settings.image_mobile
+  endif
   if section.settings.t_title != blank
     assign title = section.settings.t_title
   else

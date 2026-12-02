@@ -25,6 +25,11 @@
 {%- unless skip -%}
   {%- capture amt -%}{% render 'egp', cents: amount_cents %}{%- endcapture -%}
   {%- capture min -%}{% render 'egp', cents: min_cents %}{%- endcapture -%}
+  {%- comment -%} Terms: each condition stays whole on its line; intro: one sentence per line (DECISIONS 402). {%- endcomment -%}
+  {%- assign w_terms_parts = 'welcome.terms' | t: minimum: min | split: ' · ' -%}
+  {%- capture w_terms -%}{%- for part in w_terms_parts -%}<span class="welcome__nb">{{ part }}</span>{%- unless forloop.last %} · {% endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- assign w_text_parts = 'welcome.text' | t: minimum: min | split: '. ' -%}
+  {%- capture w_text -%}{%- for part in w_text_parts -%}<span class="welcome__line">{{ part }}{%- unless forloop.last -%}.{%- endunless -%}</span>{%- unless forloop.last %} {% endunless -%}{%- endfor -%}{%- endcapture -%}
   <welcome-offer class="welcome" hidden data-code="{{ settings.welcome_code | escape }}">
     <div class="welcome__card grain" role="dialog" aria-modal="false" aria-labelledby="WelcomeTitle">
       <span class="welcome__mark" aria-hidden="true"></span>
@@ -48,13 +53,13 @@
               <span class="btn__label" data-label-default>{{ 'welcome.apply' | t }}</span>
               <span class="btn__label" data-label-done hidden>{{ 'welcome.applied' | t }}</span>
             </button>
-            <p class="t-xs t-muted welcome__terms">{{ 'welcome.terms' | t: minimum: min }}</p>
+            <p class="t-xs t-muted welcome__terms">{{ w_terms }}</p>
             <p class="visually-hidden" role="status" data-welcome-status></p>
           </div>
         {%- else -%}
           <p class="t-eyebrow">{{ 'welcome.eyebrow' | t }}</p>
           <h2 class="welcome__title" id="WelcomeTitle">{{ 'welcome.heading' | t: amount: amt }}</h2>
-          <p class="t-small welcome__text">{{ 'welcome.text' | t: minimum: min }}</p>
+          <p class="t-small welcome__text">{{ w_text }}</p>
           <div class="inline-form">
             <div class="field">
               <label class="visually-hidden" for="WelcomeEmail">{{ 'newsletter.email_label' | t }}</label>
@@ -74,7 +79,7 @@
           {%- if form.errors -%}
             <p class="field__error" id="WelcomeError">{% render 'icon', name: 'alert', class: 'icon--sm' %}{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
           {%- endif -%}
-          <p class="t-xs t-muted welcome__terms">{{ 'welcome.terms' | t: minimum: min }} {{ 'newsletter.consent' | t }}</p>
+          <p class="t-xs t-muted welcome__terms">{{ w_terms }} <span class="welcome__line">{{ 'newsletter.consent' | t }}</span></p>
         {%- endif -%}
       {%- endform -%}
     </div>

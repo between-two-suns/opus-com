@@ -482,3 +482,8 @@
 /* Owner (2026-11-22): less air between "Best for" and "Choose how to buy". The buy panel's top padding was 18px on top
    of the 20px column gap; 4px keeps the panel's edge and brings the choices up to the head (≈24px). DECISIONS 339. */
 .pdp--v2 .pdp__buy.v2-buy { padding-block-start: 4px; }
+
+/* Pack claims under "Best for" (DECISIONS 427): one quiet line of ticks, the pack's own words */
+.v2-claims[role='list'] { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 10px 0 0; padding: 0; }
+.v2-claims li { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--c-ink-2, #4a4a4a); }
+.v2-claims .icon { inline-size: 14px; block-size: 14px; color: var(--c-ink); stroke-width: 2.4; flex: none; }

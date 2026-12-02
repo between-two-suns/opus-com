@@ -53,7 +53,9 @@ const init = async (root) => {
   });
   // nothing moves on an assumption: until the skin type is answered all four stand together
   const live = () => {
-    if (i < 0 || !one('type')) return stage({ 1: 'core', 2: 'core', 3: 'core', 4: 'core' });
+    if (i < 0) return stage({ 1: 'core', 2: 'core', 3: 'core', 4: 'core' });
+    // in the questions, before her skin type: all four faint, filling in as her answers suggest them
+    if (!one('type')) return stage({ 1: 'ghost', 2: 'ghost', 3: 'ghost', 4: 'ghost' });
     const r = match(answers()), st = {};
     Object.entries(r.picks).forEach(([k, v]) => { st[k] = v.level === 'core' ? 'core' : 'opt'; });
     stage(st);
@@ -114,7 +116,7 @@ const init = async (root) => {
   const row = (step, checked, opt) => {
     const d = P[step];
     const p = picks[step] || {}, type = one('type');
-    const fits = (p.fits || []).map((f) => (f === 'type' ? type && S.skin.replace('__T__', S.types[type]) : f === 'acne' ? S.breakouts : ''));
+    const fits = (p.fits || []).map((f) => (f === 'type' ? type && S.types[type] : f === 'acne' ? S.breakouts : ''));
     const helps = [...fits, ...(p.concerns || []).map((c) => S.chips[c])].filter(Boolean);
     const li = document.createElement('li');
     li.className = 'rf-step' + (opt ? ' rf-step--opt' : '');
@@ -132,17 +134,25 @@ const init = async (root) => {
   const list = root.querySelector('[data-rf-steps]'), also = root.querySelector('[data-rf-also]');
   const hero = root.querySelector('[data-rf-hero]'), why = root.querySelector('[data-rf-why]');
   let answered = null;
-  // one sentence from the chosen steps and the visitor's answers, in routine order (wording from the pack benefits)
+  // One personal sentence (DECISIONS 392): an opening that fits (one step, the complete routine, or a simple
+  // routine; no "gentle" wording, which would read as a sensitivity claim) and what the chosen products do for HER answers, each benefit once, in routine order. Built only from
+  // the products she keeps ticked, so it never names a benefit of a product she removed. Wording follows the packs.
   const sentence = () => {
-    const a = answered || {}, C = new Set(a.concerns || []);
-    const oily = a.type === 'oily' || a.type === 'combination' || a.acne === 'yes';
-    const dry = a.type === 'dry' || a.type === 'very_dry';
-    const pick = { 1: oily ? '1_oil' : '1', 2: C.has('tone') || C.has('marks') ? '2_tone' : oily || C.has('oil') ? '2_oil' : '2_hydra', 3: C.has('barrier') ? '3_barrier' : C.has('dehydration') || dry ? '3_hydra' : '3', 4: '4' };
-    const parts = chosen.map((s) => S.why[pick[s]]).filter(Boolean);
+    const a = answered || {}, C = new Set(a.concerns || []), X = S.sx || {};
+    const oily = a.type === 'oily' || a.type === 'combination' || a.acne === 'yes' || C.has('oil');
+    const dry = a.type === 'dry' || a.type === 'very_dry' || C.has('dehydration');
+    const want = { 1: oily ? 'oil' : 'gentle', 2: C.has('tone') || C.has('marks') ? 'tone' : oily ? 'oil' : 'hydra', 3: C.has('barrier') ? 'barrier' : dry ? 'hydra' : 'moist', 4: 'spf' };
+    const out = [];
+    chosen.forEach((s) => { const k = want[s]; if (k && !out.includes(k)) out.push(k); });
+    if (out.includes('hydra') && out.includes('moist')) out.splice(out.indexOf('moist'), 1);
+    // phones: at most three benefits; the general ones (clean and fresh, moisturized) give way first
+    if (matchMedia('(max-width: 749px)').matches) ['gentle', 'moist', 'spf'].forEach((k) => { if (out.length > 3 && out.includes(k)) out.splice(out.indexOf(k), 1); });
+    const parts = out.map((k) => X[k]).filter(Boolean);
     if (!parts.length) return '';
-    if (ar) return parts.map((x, k) => (k ? S.and + x : x)).join('، ') + '.';
-    const t = parts.length > 1 ? parts.slice(0, -1).join(', ') + ` ${S.and} ` + parts.at(-1) : parts[0];
-    return t[0].toUpperCase() + t.slice(1) + '.';
+    const open = chosen.length === 1 ? X.open_one : !answered && chosen.length === 4 ? X.open_full : X.open;
+    if (ar) return `${open} ${parts.map((x, k) => (k ? S.and + x : x)).join('، ')}.`;
+    const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ` ${S.and} ` + parts.at(-1) : parts[0];
+    return `${open} ${list}.`;
   };
   const result = (full) => {
     const a = answers();
@@ -161,10 +171,11 @@ const init = async (root) => {
     const forEl = root.querySelector('[data-rf-for]');
     // "Made for": the skin in one phrase ("Mildly dry, sensitive skin"); "Helps with": their goals
     const adj = [S.types[a.type], a.sensitive || a.rx ? S.adj_sensitive : '', a.acne === 'yes' ? S.adj_breakouts : ''].filter(Boolean);
-    const skin = full || !a.type ? '' : S.skin.replace('__T__', ar ? adj.join(' و') : adj.join(', '));
+    const words = ar ? adj.join(' و') : adj.map((x, k) => (k ? x : x.charAt(0).toLowerCase() + x.slice(1))).join(', ');
+    const skin = full || !a.type ? '' : S.skin.replace('__T__', words);
     const goals = full ? [] : a.concerns.map((c) => S.chips[c]);
     forEl.hidden = !skin && !goals.length;
-    forEl.innerHTML = (skin ? `<span><b>${forEl.dataset.label}</b>${skin}</span>` : '') + (goals.length ? `<span><b>${forEl.dataset.helps}</b>${goals.join(' · ')}</span>` : '');
+    forEl.innerHTML = (skin ? `<span class="rf-for__skin">${skin}</span>` : '') + goals.map((g) => `<span class="rf-for__goal">${g}</span>`).join('');
     // "Before you start": the cautions that apply, in one line that opens
     const notes = { sensitive: !full && (a.sensitive || a.rx), rx: !full && a.rx };
     Object.entries(notes).forEach(([k, on]) => { root.querySelector(`[data-rf-note="${k}"]`).hidden = !on; });
@@ -207,7 +218,9 @@ const init = async (root) => {
     cBtn.hidden = !(ready && extra > 0 && extra < single);
     if (!cBtn.hidden) cBtn.textContent = S.complete_short.replace('__P__', P[complete].title).replace('__S__', fullSet.name).replace('__X__', fmt(extra));
     root.querySelectorAll('[data-rf-add]').forEach((b) => { b.disabled = !chosen.length; });
-    txt('[data-rf-add] .btn__label', !chosen.length ? S.nothing : set ? S.add_set.replace('__S__', set.name) : chosen.length === 1 ? S.add_one : S.add_items.replace('__N__', chosen.length));
+    // phones: the set's name is the headline right above, so the button just says "Add to bag" and stays on one line
+    const narrow = matchMedia('(max-width: 749px)').matches;
+    txt('[data-rf-add] .btn__label', !chosen.length ? S.nothing : set ? (narrow ? S.add_one : S.add_set.replace('__S__', set.name)) : chosen.length === 1 ? S.add_one : S.add_items.replace('__N__', chosen.length));
     root.querySelector('[data-rf-singles]').hidden = !set;
   };
 

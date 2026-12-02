@@ -1,0 +1,178 @@
+{%- comment -%}
+  Search intent (DECISIONS 426). With four products and seven sets, the right answer to most searches is known: this
+  reads what she typed (English, Arabic, mixed, common spellings) and returns the product handles in the right order,
+  comma-separated. Empty output = no match, and the page falls back to Shopify's own search.
+  Order rule: the product itself, then its Stock-Up, then the sets that contain it (smallest first). Sets that only
+  mention a product in their directions never appear for it.
+  Usage: {%- capture handles -%}{% render 'search-intent', q: search.terms %}{%- endcapture -%}
+  Adding a word: put it in the right list below (lowercase; Arabic without shadda, hamza on alef, or taa marbuta).
+{%- endcomment -%}
+{%- liquid
+  assign q = q | downcase | replace: 'between two suns', ' ' | replace: 'ّ', '' | replace: 'ـ', '' | replace: 'أ', 'ا' | replace: 'إ', 'ا' | replace: 'آ', 'ا' | replace: 'ة', 'ه' | replace: 'ى', 'ي' | replace: '-', ' ' | replace: '+', ' ' | replace: '&', ' ' | replace: '،', ' ' | replace: ',', ' '
+  assign q = ' ' | append: q | append: ' '
+
+  assign kw_c = ' cleans| face wash| wash | reset|غسول|منظف|غسيل|ريست'
+  assign kw_s = ' serum| clarity|سيروم|سيرم|كلاريتي'
+  assign kw_m = ' moistur| cream| barrier|مرطب|كريم|باريير'
+  assign kw_d = ' defense| defence|ديفنس|ديفينس| sunscreen| sun screen| sunblock| sun block| sun | spf| uv|واقي|بلوك|سكرين| صن | سان |حمايه من الشمس'
+  assign kw_stock = ' stock| two pack| 2 pack| 2x| x2|عبوتين|عبوتان| عبوه احتياطي'
+  assign kw_set = ' set| bundle| kit| routine| ritual| gift|مجموع|روتين|طقم|بكج|باكدج'
+
+  assign letters = ''
+  assign parts = kw_c | split: '|'
+  for k in parts
+    if q contains k
+      assign letters = letters | append: 'C'
+      break
+    endif
+  endfor
+  assign parts = kw_s | split: '|'
+  for k in parts
+    if q contains k
+      assign letters = letters | append: 'S'
+      break
+    endif
+  endfor
+  assign parts = kw_m | split: '|'
+  for k in parts
+    if q contains k
+      assign letters = letters | append: 'M'
+      break
+    endif
+  endfor
+  assign parts = kw_d | split: '|'
+  for k in parts
+    if q contains k
+      assign letters = letters | append: 'D'
+      break
+    endif
+  endfor
+  assign stock = false
+  assign parts = kw_stock | split: '|'
+  for k in parts
+    if q contains k
+      assign stock = true
+      break
+    endif
+  endfor
+  assign wants_set = false
+  assign parts = kw_set | split: '|'
+  for k in parts
+    if q contains k
+      assign wants_set = true
+      break
+    endif
+  endfor
+
+  comment
+    Sets and what they contain, smallest first (C cleanser, S serum, M moisturizer, D sunscreen).
+  endcomment
+  assign sets_by_size = 'clear-protect-duo:SD,the-core-duo:CS,the-clear-protect-trio:CSD,the-night-ritual:CSM,the-full-ritual:CSMD' | split: ','
+  assign out = ''
+
+  if letters != ''
+    assign wl = letters | split: ''
+    assign containing = ''
+    for row in sets_by_size
+      assign pair = row | split: ':'
+      assign ok = true
+      for l in wl
+        unless pair[1] contains l
+          assign ok = false
+        endunless
+      endfor
+      if ok
+        assign containing = containing | append: ',' | append: pair[0]
+      endif
+    endfor
+    assign single = ''
+    for l in wl
+      case l
+        when 'C'
+          assign single = single | append: ',daily-reset-cleanser'
+        when 'S'
+          assign single = single | append: ',clarity-serum'
+        when 'M'
+          assign single = single | append: ',daily-barrier-moisturizing-cream'
+        when 'D'
+          assign single = single | append: ',daily-defense-sunscreen-spf-50'
+      endcase
+    endfor
+    assign stockup = ''
+    if letters == 'D'
+      assign stockup = ',spf-stock-up'
+    elsif letters == 'S'
+      assign stockup = ',serum-stock-up'
+    endif
+    if wl.size > 1
+      assign out = containing | append: single
+    elsif stock and stockup != ''
+      assign out = stockup | append: single | append: containing
+    elsif wants_set
+      assign out = stockup | append: containing | append: single
+    else
+      assign out = single | append: stockup | append: containing
+    endif
+  else
+    comment
+      Ingredients, then skin concerns, then kinds of routine. Each list is in the order she should see it.
+    endcomment
+    assign groups = ''
+    assign groups = groups | append: ' trio| clear protect trio|ثلاثي=the-clear-protect-trio,clear-protect-duo,the-full-ritual;'
+    assign groups = groups | append: ' core| core duo|الثنائي الاساسي=the-core-duo,clear-protect-duo,the-full-ritual;'
+    assign groups = groups | append: ' duo|ثنائي=clear-protect-duo,the-core-duo,the-clear-protect-trio;'
+    assign groups = groups | append: ' clear| protect|الصفاء|صفاء=clear-protect-duo,the-clear-protect-trio,the-full-ritual;'
+    assign groups = groups | append: ' txa| tranex| tranx|ترانيكساميك|ترانكساميك|ترانيكسميك=clarity-serum,serum-stock-up,the-core-duo,clear-protect-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' niacin| vitamin b3| b3 |نياسيناميد|نياسينامايد|نياسين|فيتامين b3=clarity-serum,serum-stock-up,daily-barrier-moisturizing-cream,daily-defense-sunscreen-spf-50,the-core-duo,clear-protect-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' zinc|زنك=daily-reset-cleanser,daily-barrier-moisturizing-cream,the-core-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' ceramid| barrier|سيراميد|حاجز=daily-barrier-moisturizing-cream,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' hyaluron| hyaloron|هيالورون|هيالرون=clarity-serum,daily-barrier-moisturizing-cream,serum-stock-up,the-core-duo,clear-protect-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' centella| cica|سنتيلا|سيكا=daily-reset-cleanser,the-core-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' dark spot| spot| pigment| hyperpig| uneven| tone| melasma| marks|تصبغ|بقع|كلف|لون البشره|غير موحد|توحيد=clarity-serum,serum-stock-up,clear-protect-duo,the-core-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' oil| shine| sebum| greasy|دهني|دهون|دهنيه|لمعه|زيوت=daily-reset-cleanser,clarity-serum,daily-barrier-moisturizing-cream,the-core-duo,the-clear-protect-trio,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' dry| hydrat| dehydrat|جفاف|ناشف|جافه|ترطيب=daily-barrier-moisturizing-cream,clarity-serum,the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' night| evening| bed| pm |ليل|نوم|مسائي=the-night-ritual,the-full-ritual;'
+    assign groups = groups | append: ' morning| day | am |صبح|نهار=the-clear-protect-trio,clear-protect-duo,the-full-ritual;'
+    assign groups = groups | append: ' full| complete| 4 step| four step| all four|كامل|متكامل|4 خطوات|اربع خطوات=the-full-ritual,the-clear-protect-trio,the-night-ritual;'
+    assign groups = groups | append: ' simple| starter| start| basic| essential| beginner|بسيط|اساسي|ابدا|مبتدئ|بدايه=the-core-duo,clear-protect-duo,the-clear-protect-trio,the-full-ritual;'
+    assign glist = groups | split: ';'
+    for g in glist
+      if g == blank
+        continue
+      endif
+      assign gp = g | split: '='
+      assign ks = gp[0] | split: '|'
+      for k in ks
+        if q contains k
+          assign out = ',' | append: gp[1]
+          break
+        endif
+      endfor
+      if out != ''
+        break
+      endif
+    endfor
+    if out == '' and wants_set
+      assign out = ',the-full-ritual,the-clear-protect-trio,the-night-ritual,clear-protect-duo,the-core-duo,spf-stock-up,serum-stock-up'
+    elsif out != '' and wants_set
+      comment
+        She asked for a set, for example oily skin routine or مجموعة للتصبغات, so show sets only.
+      endcomment
+      assign kept = ''
+      assign spare = ''
+      assign hs = out | split: ','
+      for h in hs
+        if h contains 'ritual' or h contains 'duo' or h contains 'trio'
+          assign kept = kept | append: ',' | append: h
+        elsif h contains 'stock'
+          assign spare = spare | append: ',' | append: h
+        endif
+      endfor
+      assign kept = kept | append: spare
+      if kept != ''
+        assign out = kept
+      endif
+    endif
+  endif
+-%}
+{{- out | remove_first: ',' -}}

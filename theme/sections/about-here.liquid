@@ -32,7 +32,7 @@
   <div class="container ab-here__inner">
     <div class="ab-here__card">
       <p class="t-eyebrow">{% if section.settings.t_about2_made_eyebrow != blank %}{{ section.settings.t_about2_made_eyebrow }}{% else %}{{ 'about2.made_eyebrow' | t }}{% endif %}</p>
-      <h2 class="t-display-m" id="AbHere-{{ section.id }}">{% if section.settings.t_about2_made_heading != blank %}{{ section.settings.t_about2_made_heading }}{% else %}{{ 'about2.made_heading' | t }}{% endif %}</h2>
+      <h2 class="t-display-m" id="AbHere-{{ section.id }}">{% if section.settings.copy_v3 %}{{ 'about9.here_title' | t }}{% elsif section.settings.t_about2_made_heading != blank %}{{ section.settings.t_about2_made_heading }}{% else %}{{ 'about2.made_heading' | t }}{% endif %}</h2>
       {%- comment -%} Owner (DECISIONS 368): the ingredient promise leads; maker and brand owner sit underneath as a quiet credit line. No "two languages" fact. {%- endcomment -%}
       <p class="ab-here__lead">{{ 'about6.made_lead' | t }}</p>
       <p class="ab-here__credit"><span>{{ 'about2.made_by_k' | t }}</span> {{ 'about2.made_by_v' | t }}<br><span>{{ 'about2.made_for_k' | t }}</span> {{ 'about2.made_for_v' | t }}</p>
@@ -49,6 +49,7 @@
     { "type": "paragraph", "content": "Every text box starts empty and shows the site's built-in English and Arabic text. Type to replace it, then add the Arabic in Translate & Adapt (free Shopify app), or Arabic visitors will see your English." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Wide photo, at least 2000 px. Empty = warm light in a city apartment. Real factory or Cairo photos can go here later." },
     { "type": "text", "id": "t_about2_made_eyebrow", "label": "Small line above the heading", "info": "Now: “Made in Egypt”. Leave empty to keep it (English and Arabic)." },
+    { "type": "checkbox", "id": "copy_v3", "label": "New heading (demo)", "default": false },
     { "type": "text", "id": "t_about2_made_heading", "label": "Heading", "info": "Now: “From here, for skin that lives here.” Leave empty to keep it (English and Arabic)." },
     { "type": "text", "id": "t_about2_made_link", "label": "Button text", "info": "Now: “Read every ingredient”. Leave empty to keep it (English and Arabic)." }
   ]

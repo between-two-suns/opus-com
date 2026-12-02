@@ -6,7 +6,7 @@
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .005em; line-height: 1;
   font-size: clamp(38px, 4.6vw, 68px);
 }
-:lang(ar) .template-product:has(.pdp--v2[data-step='0']) main :is(.t-display-m, .t-display-l) { text-transform: none; letter-spacing: 0; line-height: 1.25; font-size: clamp(30px, 3.6vw, 52px); }
+:lang(ar) .template-product:has(.pdp--v2[data-step='0']) main :is(.t-display-m, .t-display-l) { text-transform: none; letter-spacing: 0; line-height: 1.4; font-family: var(--font-display-text); font-size: clamp(30px, 3.6vw, 52px); }
 
 /* 2 · the textures of the products inside, side by side, edge to edge */
 .pdp-break { position: relative; margin-block: clamp(40px, 6vw, 88px) 0; overflow: hidden; }

@@ -26,6 +26,7 @@
         <span class="field__label">{{ 'gift_card.code' | t }}</span>
         <input type="text" value="{{ gift_card.code | format_code }}" readonly onclick="this.select()">
       </label>
+      {%- if gift_card.enabled and gift_card.expired == false -%}<p class="t-small t-muted" style="max-inline-size:420px;margin:0">{{ 'gift_card.redeem' | t }}</p>{%- endif -%}
       {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Apple Wallet"></a>{%- endif -%}
       <a class="btn" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
     </main>

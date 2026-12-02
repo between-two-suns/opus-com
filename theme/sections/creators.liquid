@@ -1,4 +1,5 @@
 {{ 'creators.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.v2 and section.settings.grow_look == 'campaign' -%}{{ 'creative-lab-creators.css' | asset_url | stylesheet_tag }}{%- endif -%}
 <script src="{{ 'creators.js' | asset_url }}" defer></script>
 {%- comment -%}
   Creators landing ("Film the space between"; DECISIONS 224). Hero, one "how it works" timeline (apply, hear back in
@@ -26,7 +27,7 @@
   assign grows = 'keep:refresh,featured:globe,top:arrow-up' | split: ','
   assign ideas = 'review:chat:bts-portrait-window-tall.jpg,morning:sun:bts-climate-heat-tall.jpg,night:moon:bts-demo-night.jpg,texture:layers:bts-clarity-serum-application-2.jpg,grwm:scan:bts-daily-defense-sunscreen-spf-50-application-2.jpg,unboxing:truck:bts-the-full-ritual.jpg' | split: ','
 -%}
-<div class="creators">
+<div class="creators{% if section.settings.v2 %} creators--v2{% endif %}">
   <section class="cr-hero grain" aria-labelledby="CrTitle-{{ section.id }}">
     <span class="cr-hero__mark" aria-hidden="true"></span>
     <div class="container cr-hero__inner">
@@ -44,7 +45,7 @@
           {%- assign parts = f | split: ':' -%}
           {%- assign p = all_products[parts[0]] -%}
           {%- assign cut = p.metafields.bts.cutout.value -%}
-          {%- assign ck = 'sections.forecast.conditions.' | append: parts[1] -%}
+          {%- assign ck = 'creators.chips.' | append: parts[1] -%}
           {%- assign cap = 'creators.reel_captions.' | append: parts[1] -%}
           {%- assign shot = p.media[1] -%}
           <li class="cr-reel{% if shot %} cr-reel--photo{% endif %}" style="--sku: var(--c-step-{{ parts[3] }}); --sku-tint: var(--c-step-{{ parts[3] }}-tint); --i: {{ forloop.index0 }}">
@@ -87,7 +88,18 @@
           </li>
         {%- endfor -%}
       </ol>
-      <div class="cr-grow">
+      {%- if section.settings.v2 and section.settings.grow_look == 'campaign' -%}
+        {% render 'creative-lab-grow', section: section, grows: grows %}
+      {%- else -%}
+      <div class="cr-grow{% if section.settings.v2 %} cr-grow--{{ section.settings.grow_look | default: 'mint' }}{% endif %}">
+        <span class="cr-grow__mark" aria-hidden="true"></span>
+        {%- if section.settings.v2 and section.settings.grow_look == 'lab' -%}
+          {%- assign lp = section.settings.creative_lab_portrait -%}
+          {%- if lp == blank -%}{%- assign lp = images['bts-creative-lab-creator-cutout.png'] -%}{%- endif -%}
+          {%- if lp != blank -%}
+            <figure class="cr-grow__photo" aria-hidden="true"><span class="cr-grow__sun"></span>{{ lp | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', sizes: '(min-width: 990px) 30vw, 70vw', alt: '' }}</figure>
+          {%- endif -%}
+        {%- endif -%}
         <h3 class="cr-grow__title">{% if section.settings.t_creators_grow_heading != blank %}{{ section.settings.t_creators_grow_heading }}{% else %}{{ 'creators.grow_heading' | t }}{% endif %}</h3>
         <ul class="cr-grow__list" role="list">
           {%- for g in grows -%}
@@ -98,6 +110,7 @@
           {%- endfor -%}
         </ul>
       </div>
+      {%- endif -%}
     </div>
   </section>
 
@@ -126,6 +139,19 @@
       {%- endfor -%}
     </ul>
     <div class="container">
+      {%- if section.settings.v2 -%}
+        <div class="cr-rules-v2">
+          <h3 class="cr-rules-v2__title">{% if section.settings.t_creators_rules_heading != blank %}{{ section.settings.t_creators_rules_heading }}{% else %}{{ 'creators.rules_heading' | t }}{% endif %}</h3>
+          <ol class="cr-rules-v2__list" role="list">
+            {%- for n in (1..4) -%}
+              {%- assign rk = 'creators.rules.r' | append: n -%}
+              {%- assign rparts = rk | t | split: '. ' -%}
+              {%- assign rrest = rparts | slice: 1, 9 | join: '. ' -%}
+              <li><strong>{{ rparts[0] }}.</strong> {{ rrest }}</li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- else -%}
       <div class="cr-rules">
         <h3 class="cr-rules__title">{% if section.settings.t_creators_rules_heading != blank %}{{ section.settings.t_creators_rules_heading }}{% else %}{{ 'creators.rules_heading' | t }}{% endif %}</h3>
         <ul class="cr-rules__list" role="list">
@@ -135,6 +161,7 @@
           {%- endfor -%}
         </ul>
       </div>
+      {%- endif -%}
     </div>
   </section>
 
@@ -149,6 +176,9 @@
 {
   "name": "t:sections.creators.name",
   "settings": [
+    { "type": "checkbox", "id": "v2", "label": "New look (demo)", "default": false },
+    { "type": "select", "id": "grow_look", "label": "Perks block look (demo)", "options": [ { "value": "mint", "label": "Mint card" }, { "value": "words", "label": "Big words" }, { "value": "glow", "label": "Brand glow" }, { "value": "reels", "label": "Reel cards" }, { "value": "lab", "label": "Lilac with photo" }, { "value": "campaign", "label": "Campaign (creative lab)" } ], "default": "mint" },
+    { "type": "image_picker", "id": "creative_lab_portrait", "label": "Perks photo (lilac look)", "info": "A cut-out photo with a transparent background." },
     {
       "type": "paragraph",
       "content": "Every text box starts empty and shows the site's built-in English and Arabic text. Type to replace it, then add the Arabic in Translate & Adapt (free Shopify app), or Arabic visitors will see your English."

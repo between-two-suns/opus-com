@@ -362,7 +362,7 @@
   [dir='rtl'] .dayline__sun { left: calc(50% - 50% * cos(var(--ang))); }
   .js .dayline .dayline__head { position: relative; z-index: 3; padding-block-start: calc(var(--header-h) + clamp(16px, 3svh, 36px)); gap: var(--stack); }
   .js .dayline .dayline__title { font-size: clamp(34px, min(5.4vw, 7svh), 84px); max-inline-size: 11ch; }
-  .js .dayline:lang(ar) .dayline__title { font-size: clamp(26px, min(4.6vw, 4.6svh), 64px); line-height: 1.2; max-inline-size: none; }
+  .js .dayline:lang(ar) .dayline__title { font-size: clamp(26px, min(4.6vw, 4.6svh), 64px); line-height: 1.4; max-inline-size: none; }
   .js .dayline .dayline__steps { position: absolute; inset: 0; padding: 0; max-inline-size: none; display: block; }
   .js .dayline .dayline__step {
     --o: calc(var(--i) - var(--pos));

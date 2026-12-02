@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-01",
+ "en_body_all_four": "<p>Development product record for the BETWEEN TWO SUNS storefront. Final approved ecommerce copy will replace this before launch.</p><p>{size}</p> (sizes: cleanser 200 ml, serum 30 ml, cream 50 g, sunscreen 50 g)",
+ "ar_body": "none",
+ "seo_en": {
+  "daily-reset-cleanser": [
+   "Daily Reset Cleanser for Oily Skin | Between Two Suns",
+   "A fresh-feeling gel cleanser that removes excess oil while helping maintain hydration. Discover Daily Reset Cleanser for oily to combination skin."
+  ],
+  "daily-barrier-moisturizing-cream": [
+   "Daily Barrier Moisturizing Cream | Between Two Suns",
+   "Lightweight daily hydration that helps strengthen the skin barrier and control excess oil, without a heavy feel."
+  ]
+ },
+ "meta_description_ar": {
+  "daily-reset-cleanser": "غسول جل يزيل الدهون الزيادة ويساعد يحافظ على ترطيب البشرة. اكتشفي Daily Reset Cleanser للبشرة الدهنية والمختلطة.",
+  "daily-barrier-moisturizing-cream": "كريم Daily Barrier بترطيب خفيف يساعد يقوّي حاجز البشرة ويتحكّم في الدهون الزيادة من غير إحساس تقيل."
+ }
+}

@@ -7,7 +7,11 @@
   assign rsi_n = swap[2] | plus: 0
   assign rsi_p = all_products[rsi_handles[rsi_n]]
   assign rsi_full = 'bundles.names.the-full-ritual' | t | replace: '&amp;', '&'
-  assign rsi_step = rsi_p.metafields.bts.step_label.value | default: rsi_p.title
+  assign rsi_short_key = 'shop_menu.short.' | append: rsi_p.handle
+  assign rsi_step = rsi_short_key | t | downcase
+  if rsi_step contains 'ranslation missing'
+    assign rsi_step = rsi_p.metafields.bts.step_label.value | default: rsi_p.title
+  endif
   assign rsi_extra = swap[3] | plus: 0
   assign rsi_single = swap[4] | plus: 0
   assign rsi_key = 'bts-' | append: rsi_p.handle | append: '-studio.jpg'
@@ -22,11 +26,12 @@
   <span class="cart-upsell__img cart-upsell__img--photo" aria-hidden="true">
     {%- if rsi_img -%}{{ rsi_img | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '64px', alt: '' }}{%- endif -%}
   </span>
-  <span>
-    <span class="step-tag">{{ 'cart.swap_title' | t: bundle: rsi_full }}</span><br>
-    <span class="cart-upsell__name">{{ 'cart.swap_text' | t: product: rsi_step, amount: rsi_extra_money, single: rsi_single_money }}</span>
+  <span class="swap__body">
+    <span class="swap__title">{{ 'cart.swap_title' | t: bundle: rsi_full }}</span>
+    <span class="swap__offer">{{ 'cart.swap_offer_html' | t: product: rsi_step, amount: rsi_extra_money }}</span>
+    <span class="swap__single">{{ 'cart.swap_single' | t: single: rsi_single_money }}</span>
   </span>
-  <button type="button" class="btn btn--sku btn--small" data-upgrade-line="{{ swap[0] }}" data-upgrade-to="{{ swap[1] }}">
+  <button type="button" class="btn btn--sku btn--small swap__btn" data-upgrade-line="{{ swap[0] }}" data-upgrade-to="{{ swap[1] }}">
     <span class="btn__label">{{ 'cart.swap_cta' | t: amount: rsi_extra_money }}</span>
   </button>
 </li>

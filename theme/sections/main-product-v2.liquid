@@ -26,7 +26,7 @@
     assign skip_media = 1
     assign media_count = media_count | at_least: 1
   endif
-  assign description = mf.description.value | default: product.description
+  assign description = product.description | default: mf.description.value
   assign form_id = 'ProductForm-' | append: section.id
   capture bdef
     render 'bundle-def', handle: product.handle
@@ -266,6 +266,18 @@
                 <p class="v2-who__label">{{ 'pdp2.who_short' | t }}</p>
                 {{ who }}
               </div>
+            {%- endif -%}
+            {%- comment -%}
+              The claims printed on the pack (bts.badges, e.g. Soap-free, Non-comedogenic), as one quiet line of ticks.
+              Owner: "If it's printed then add it" (DECISIONS 427). Only what the approved pack says, in its own words.
+            {%- endcomment -%}
+            {%- assign pack_claims = mf.badges.value -%}
+            {%- if pack_claims != blank -%}
+              <ul class="v2-claims" role="list" aria-label="{{ 'product.claims' | t | escape }}">
+                {%- for b in pack_claims -%}
+                  <li>{% render 'icon', name: 'check', class: 'icon--sm' %}<span>{{ b | escape }}</span></li>
+                {%- endfor -%}
+              </ul>
             {%- endif -%}
           {%- endif -%}
         </div>

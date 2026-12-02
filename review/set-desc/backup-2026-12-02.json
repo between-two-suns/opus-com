@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-02",
+ "sets": {
+  "all_seven": {
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   }
+  },
+  "ar_titles": {
+   "the-full-ritual": "الروتين الكامل",
+   "the-clear-protect-trio": "ثلاثي الصفاء والحماية",
+   "the-night-ritual": "روتين الليل",
+   "clear-protect-duo": "ثنائي الصفاء والحماية",
+   "the-core-duo": "الثنائي الأساسي",
+   "spf-stock-up": "عبوتان من واقي الشمس",
+   "serum-stock-up": "عبوتان من السيروم"
+  },
+  "ar_body": "none",
+  "ar_seo": "none"
+ },
+ "pages": {
+  "shipping": {
+   "seo": null,
+   "ar_title": "الشحن"
+  },
+  "returns": {
+   "seo": null,
+   "ar_title": "الاسترجاع"
+  },
+  "creators": {
+   "seo": null,
+   "ar_title": "صنّاع المحتوى"
+  }
+ },
+ "theme": {
+  "snippets/meta-tags.liquid": "b8205e52b113f2f28d1f1a7bdd3657b1 (commit d6ebc75)"
+ }
+}

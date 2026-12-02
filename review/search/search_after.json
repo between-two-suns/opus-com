@@ -1,0 +1,390 @@
+{
+"en|sunscreen": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"en|sunblock": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"en|SPF 50+": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"en|cleanser": {
+"count": 5,
+"order": [
+"daily-reset-cleanser",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|face wash": {
+"count": 5,
+"order": [
+"daily-reset-cleanser",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|serum": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|moisturizer": {
+"count": 3,
+"order": [
+"daily-barrier-moisturizing-cream",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|niacinamide": {
+"count": 9,
+"order": [
+"clarity-serum",
+"daily-barrier-moisturizing-cream",
+"daily-defense-sunscreen-spf-50",
+"serum-stock-up",
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|TXA": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|tranexamic acid": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|dark spots": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|oily skin": {
+"count": 7,
+"order": [
+"daily-reset-cleanser",
+"clarity-serum",
+"daily-barrier-moisturizing-cream",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|skincare set": {
+"count": 7,
+"order": [
+"the-full-ritual",
+"the-clear-protect-trio",
+"the-night-ritual",
+"clear-protect-duo",
+"the-core-duo",
+"spf-stock-up",
+"serum-stock-up"
+]
+},
+"en|night routine": {
+"count": 2,
+"order": [
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"en|simple skincare routine": {
+"count": 4,
+"order": [
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"en|serum and sunscreen": {
+"count": 5,
+"order": [
+"clarity-serum",
+"daily-defense-sunscreen-spf-50",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|واقي شمس": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|واقي الشمس": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|صن بلوك": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|سان سكرين": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|غسول": {
+"count": 5,
+"order": [
+"daily-reset-cleanser",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|غسول للوش": {
+"count": 5,
+"order": [
+"daily-reset-cleanser",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|سيروم": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|مرطب": {
+"count": 3,
+"order": [
+"daily-barrier-moisturizing-cream",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|مرطّب للوجه": {
+"count": 3,
+"order": [
+"daily-barrier-moisturizing-cream",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|نياسيناميد": {
+"count": 9,
+"order": [
+"clarity-serum",
+"daily-barrier-moisturizing-cream",
+"daily-defense-sunscreen-spf-50",
+"serum-stock-up",
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|ترانيكساميك أسيد": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|تصبغات": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|بقع داكنة": {
+"count": 7,
+"order": [
+"clarity-serum",
+"serum-stock-up",
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|بشرة دهنية": {
+"count": 7,
+"order": [
+"daily-reset-cleanser",
+"clarity-serum",
+"daily-barrier-moisturizing-cream",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|الدهون الزايدة": {
+"count": 7,
+"order": [
+"daily-reset-cleanser",
+"clarity-serum",
+"daily-barrier-moisturizing-cream",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|مجموعة للتصبغات": {
+"count": 6,
+"order": [
+"clear-protect-duo",
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual",
+"serum-stock-up"
+]
+},
+"ar|مجموعة للبشرة الدهنية": {
+"count": 4,
+"order": [
+"the-core-duo",
+"the-clear-protect-trio",
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|روتين بسيط": {
+"count": 4,
+"order": [
+"the-core-duo",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|روتين الليل": {
+"count": 0,
+"order": [
+"the-night-ritual",
+"the-full-ritual"
+]
+},
+"ar|عبوتين واقي شمس": {
+"count": 5,
+"order": [
+"daily-defense-sunscreen-spf-50",
+"spf-stock-up",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+},
+"ar|سيروم وواقي شمس": {
+"count": 5,
+"order": [
+"clarity-serum",
+"daily-defense-sunscreen-spf-50",
+"clear-protect-duo",
+"the-clear-protect-trio",
+"the-full-ritual"
+]
+}
+}

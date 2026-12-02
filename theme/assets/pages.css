@@ -680,3 +680,13 @@ main h1.search-page__title { margin: 0; font-family: var(--font-display); font-w
 .cart-empty .btn { margin-block-start: var(--sp-4); }
 /* Shop all's Arabic heading wraps to two lines on phones; the default 1.32 left the dots of the two lines touching (DECISIONS 345) */
 :lang(ar) .collection .page-hero h1 { line-height: 1.5; }
+
+/* DECISIONS 419: search fields always show their whole hint. 404: the form takes a real width (the grid had shrunk it to
+   its content). Phones: field and button stack as two full-width pills, like the sign-in and footer forms. */
+.notfound .search-page__form, .password__inner .password__form { inline-size: min(100%, 560px); }
+@media (max-width: 559px) {
+  .search-page__form { flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none !important; inline-size: 100%; }
+  .search-page__form .search-modal__input { min-block-size: 54px; padding: 0 22px; border: 1.5px solid var(--c-line-strong); border-radius: 999px; background: #fff; }
+  .search-page__form .search-modal__input:focus { border-color: var(--c-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 18%, transparent); outline: none; }
+  .search-page__form .btn { inline-size: 100%; min-block-size: 54px; justify-content: center; }
+}
