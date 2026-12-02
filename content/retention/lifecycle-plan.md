@@ -334,8 +334,8 @@ Ongoing: weekly 15-minute check of the numbers in 10.2 (owner or Claude), monthl
 | 18 | Experimentation | Designed | §10.4 | — |
 | 19 | Roadmap | Designed | §13 | — |
 | 20 | Test matrix | Designed | §14 | All pass |
-| 21 | Expanded speed tests | In progress | `review/launch/speed-full-2026-12-02.md` | — |
-| 22 | Third-party scripts | In progress | same | — |
+| 21 | Expanded speed tests | Tested (preview, 35 pages × 3 runs) | `review/launch/speed-full-2026-12-02.md` | Re-test on live after launch |
+| 22 | Third-party scripts | Tested | same | Judge.me off until reviews |
 | 23 | Owner action list | Designed | §16 | — |
 | 24 | Launch checklist | Updated | `review/launch/launch-checklist.md` | — |
 

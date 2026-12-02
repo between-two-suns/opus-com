@@ -15,7 +15,8 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 6 | Titles, descriptions, share tags, canonical and language links on every page type, EN + AR | 🤖 | ✅ |
 | 7 | Google product data valid on all 4 products and 7 sets | 🤖 | ✅ (re-check with Google's tool after launch) |
 | 8 | Arabic right-to-left, phone layouts, both languages | 🤖 | ✅ (audit 1 Dec) |
-| 8b | Phone speed test (Lighthouse, slow 4G), 7 pages EN/AR; product page image fix | 🤖 | ✅ 2 Dec, 8/10 (review/launch/speed-2026-12-02.md) |
+| 8b | Phone speed test: full run 35 pages × 3 (median 81, LCP 1.9 s, CLS 0; product-page script time is the gap); two accessibility fixes uploaded | 🤖 | ✅ 2 Dec, 7.5/10 (review/launch/speed-full-2026-12-02.md) |
+| 8c | About page "What we won't do" lines start at 22% before lighting up (contrast): keep or start at ~60% | 👤 decision | ⬜ |
 | 9 | Arabic Stock-Up names in the bag | 🤖 | ✅ |
 | 9b | Printed pack badges on product pages; refund 1–3 business days; Google product data from the approved descriptions | 🤖 | ✅ 2 Dec |
 | 10 | Test order (cash on delivery) to check Arabic checkout and order emails, then cancel it | 👤 | ⬜ can be done now, while the store is password-protected |

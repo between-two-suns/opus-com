@@ -1,0 +1,2450 @@
+[
+ {
+  "lang": "en",
+  "p": "/",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/",
+  "perf": 84,
+  "perfMin": 73,
+  "perfMax": 86,
+  "lcp": 1576.0335121154785,
+  "tbt": 628.5,
+  "cls": 0.00003952341088212718,
+  "kb": 106,
+  "req": 325,
+  "js": 1232,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1171,
+    "kb": 7
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/",
+    "ms": 2448
+   },
+   {
+    "u": "Unattributable",
+    "ms": 1603
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 752
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 575
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 232
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 219
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 179
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/web-pixels@35cd4f5bw0d2661aepb51891f7m2aaa4eaf/custom/web-pixel-shopify-custom-pixel@0540/sandbox/modern/",
+    "ms": 81
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 72
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 58
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/collections/all",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/collections/all",
+  "perf": 79,
+  "perfMin": 79,
+  "perfMax": 81,
+  "lcp": 1840.4139999999998,
+  "tbt": 894.5,
+  "cls": 0.00003952341088212718,
+  "kb": 93,
+  "req": 315,
+  "js": 1482,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1449,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1369
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/collections/all",
+    "ms": 758
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 732
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 469
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 395
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/assets/vendor.css",
+    "ms": 108
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 104
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 97
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 67
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 50
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/about",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/about",
+  "perf": 78,
+  "perfMin": 68,
+  "perfMax": 85,
+  "lcp": 2434.191044021606,
+  "tbt": 747.4999999999995,
+  "cls": 0.00003952341088212718,
+  "kb": 96,
+  "req": 268,
+  "js": 1550,
+  "a11y": 93,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1158,
+    "kb": 5
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/about",
+    "ms": 1951
+   },
+   {
+    "u": "Unattributable",
+    "ms": 1528
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 651
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 605
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 187
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 162
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 128
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/assets/vendor.css",
+    "ms": 78
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 58
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/ingredients",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/ingredients",
+  "perf": 83,
+  "perfMin": 82,
+  "perfMax": 86,
+  "lcp": 1751.4899999999998,
+  "tbt": 644,
+  "cls": 0.00003952341088212718,
+  "kb": 95,
+  "req": 311,
+  "js": 1126,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1000,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1126
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/ingredients",
+    "ms": 590
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 474
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 347
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 236
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 101
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 94
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/assets/vendor.css",
+    "ms": 81
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/climate",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/climate",
+  "perf": 86,
+  "perfMin": 82,
+  "perfMax": 88,
+  "lcp": 1596,
+  "tbt": 543.5,
+  "cls": 0.00003952341088212718,
+  "kb": 90,
+  "req": 312,
+  "js": 1018,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 793,
+    "kb": 2
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1069
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/climate",
+    "ms": 568
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 469
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 440
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 140
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 115
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 75
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 53
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/blogs/journal",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/blogs/journal",
+  "perf": 86,
+  "perfMin": 83,
+  "perfMax": 86,
+  "lcp": 1937.7710000000002,
+  "tbt": 518,
+  "cls": 0.00003952341088212718,
+  "kb": 78,
+  "req": 304,
+  "js": 1017,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 92,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 997,
+    "kb": 2
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1179
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 479
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/blogs/journal",
+    "ms": 403
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 374
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 302
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 108
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 81
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 58
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/faq",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/faq",
+  "perf": 83,
+  "perfMin": 83,
+  "perfMax": 86,
+  "lcp": 1595.4719999999998,
+  "tbt": 640.5,
+  "cls": 0.00003952341088212718,
+  "kb": 88,
+  "req": 301,
+  "js": 1159,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1031,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1190
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 533
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 376
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/faq",
+    "ms": 334
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 299
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 166
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 111
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 92
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 52
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/contact",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/contact",
+  "perf": 87,
+  "perfMin": 86,
+  "perfMax": 89,
+  "lcp": 1590,
+  "tbt": 517.5,
+  "cls": 0.00003952341088212718,
+  "kb": 92,
+  "req": 305,
+  "js": 1002,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 998,
+    "kb": 5
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1157
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 475
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/contact",
+    "ms": 374
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 352
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 323
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 125
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 100
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 98
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 52
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/shipping",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/shipping",
+  "perf": 83,
+  "perfMin": 82,
+  "perfMax": 87,
+  "lcp": 1588,
+  "tbt": 624.6935806274414,
+  "cls": 0.00003952341088212718,
+  "kb": 79,
+  "req": 302,
+  "js": 1081,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1028,
+    "kb": 2
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1040
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 532
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 452
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/shipping",
+    "ms": 357
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 324
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 98
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 96
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 95
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/returns",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/returns",
+  "perf": 81,
+  "perfMin": 81,
+  "perfMax": 83,
+  "lcp": 1611,
+  "tbt": 758.6691493988037,
+  "cls": 0.00003952341088212718,
+  "kb": 80,
+  "req": 304,
+  "js": 1119,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 965,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1117
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 571
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 552
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/returns",
+    "ms": 454
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 171
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 152
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 79
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/routines",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/routines",
+  "perf": 87,
+  "perfMin": 84,
+  "perfMax": 87,
+  "lcp": 1785.972,
+  "tbt": 519,
+  "cls": 0.00003952341088212718,
+  "kb": 96,
+  "req": 309,
+  "js": 1026,
+  "a11y": 97,
+  "bp": 96,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 847,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1210
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/routines",
+    "ms": 598
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 458
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 369
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 194
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 176
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 128
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 92
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/pages/sets",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/pages/sets",
+  "perf": 79,
+  "perfMin": 78,
+  "perfMax": 86,
+  "lcp": 1892,
+  "tbt": 866,
+  "cls": 0.00003952341088212718,
+  "kb": 93,
+  "req": 316,
+  "js": 1570,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 990,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1129
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/pages/sets",
+    "ms": 550
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 460
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 444
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 307
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 144
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 119
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/search?q=serum",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/search?q=serum",
+  "perf": 79,
+  "perfMin": 78,
+  "perfMax": 80,
+  "lcp": 1896.1699999999998,
+  "tbt": 824.4999999999995,
+  "cls": 0.00003952341088212718,
+  "kb": 76,
+  "req": 313,
+  "js": 1346,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 69,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1075,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1709
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 660
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/search?q=serum",
+    "ms": 641
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 624
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 190
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 130
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 115
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 53
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/daily-reset-cleanser",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/daily-reset-cleanser",
+  "perf": 73,
+  "perfMin": 72,
+  "perfMax": 76,
+  "lcp": 2045,
+  "tbt": 1224.7195999999994,
+  "cls": 0.00003952341088212718,
+  "kb": 360,
+  "req": 418,
+  "js": 2931,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 3193,
+    "kb": 379
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 2
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 2385
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/daily-reset-cleanser",
+    "ms": 2300
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 1191
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 936
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 764
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 268
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 234
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 207
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 175
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/useViewport-CAqVje4m.js",
+    "ms": 172
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/clampDetection-D4Lzqj12.js",
+    "ms": 129
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 125
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/clarity-serum",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/clarity-serum",
+  "perf": 73,
+  "perfMin": 70,
+  "perfMax": 76,
+  "lcp": 2095.5436,
+  "tbt": 1106,
+  "cls": 0.00003952341088212718,
+  "kb": 366,
+  "req": 416,
+  "js": 2540,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2642,
+    "kb": 12
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1884
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/clarity-serum",
+    "ms": 1789
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 657
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 603
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 479
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 407
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "ms": 276
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 214
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 165
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 134
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 132
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/useViewport-CAqVje4m.js",
+    "ms": 130
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/daily-barrier-moisturizing-cream",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/daily-barrier-moisturizing-cream",
+  "perf": 73,
+  "perfMin": 72,
+  "perfMax": 80,
+  "lcp": 1991.4742,
+  "tbt": 1395.4999999999998,
+  "cls": 0.00003952341088212718,
+  "kb": 362,
+  "req": 417,
+  "js": 2533,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2676,
+    "kb": 11
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1944
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/daily-barrier-moisturizing-cream",
+    "ms": 1810
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 749
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 741
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 658
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "ms": 346
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 216
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 196
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 183
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 154
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 148
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 136
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/daily-defense-sunscreen-spf-50",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/daily-defense-sunscreen-spf-50",
+  "perf": 72,
+  "perfMin": 71,
+  "perfMax": 75,
+  "lcp": 1997.6840000000002,
+  "tbt": 1703.5000000000007,
+  "cls": 0.00003952341088212718,
+  "kb": 359,
+  "req": 416,
+  "js": 3353,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2906,
+    "kb": 13
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 2174
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/daily-defense-sunscreen-spf-50",
+    "ms": 2139
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 1083
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 866
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 753
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 296
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 193
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 144
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 135
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/useViewport-CAqVje4m.js",
+    "ms": 128
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 121
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/clampDetection-D4Lzqj12.js",
+    "ms": 100
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/the-full-ritual",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/the-full-ritual",
+  "perf": 80,
+  "perfMin": 72,
+  "perfMax": 85,
+  "lcp": 1985.3688000000002,
+  "tbt": 829.5,
+  "cls": 0.003775306714021427,
+  "kb": 183,
+  "req": 344,
+  "js": 1642,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2293,
+    "kb": 7
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/the-full-ritual",
+    "ms": 2353
+   },
+   {
+    "u": "Unattributable",
+    "ms": 2244
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 1112
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 907
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 635
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 286
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 153
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 130
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 117
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 75
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 54
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/the-clear-protect-trio",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/the-clear-protect-trio",
+  "perf": 80,
+  "perfMin": 78,
+  "perfMax": 82,
+  "lcp": 1980.359,
+  "tbt": 829.4999999999998,
+  "cls": 0.003922049587696547,
+  "kb": 183,
+  "req": 343,
+  "js": 1650,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1260,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1660
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/the-clear-protect-trio",
+    "ms": 1359
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 728
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 480
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 352
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 181
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 138
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 124
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 116
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 84
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/the-night-ritual",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/the-night-ritual",
+  "perf": 81,
+  "perfMin": 80,
+  "perfMax": 83,
+  "lcp": 2050.0069999999996,
+  "tbt": 755.5,
+  "cls": 0.00003952341088212718,
+  "kb": 183,
+  "req": 340,
+  "js": 1831,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1583,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1499
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/the-night-ritual",
+    "ms": 1495
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 679
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 492
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 387
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 221
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 181
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 132
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 116
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 85
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/clear-protect-duo",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/clear-protect-duo",
+  "perf": 75,
+  "perfMin": 74,
+  "perfMax": 76,
+  "lcp": 2088.12,
+  "tbt": 1110.6691493988037,
+  "cls": 0.003770404534505247,
+  "kb": 178,
+  "req": 337,
+  "js": 2236,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1938,
+    "kb": 6
+   },
+   {
+    "e": "shop.app",
+    "ms": 1,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 2498
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/clear-protect-duo",
+    "ms": 2036
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 1095
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 823
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 419
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 266
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 210
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 120
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 102
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 77
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 51
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/the-core-duo",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/the-core-duo",
+  "perf": 80,
+  "perfMin": 77,
+  "perfMax": 83,
+  "lcp": 2317.6615440216065,
+  "tbt": 754.4999999999998,
+  "cls": 0.004069953503888657,
+  "kb": 181,
+  "req": 338,
+  "js": 1745,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1644,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1882
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/the-core-duo",
+    "ms": 1427
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 676
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 544
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 386
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 318
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 293
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 146
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/product.js?v=86799844906373935961794934150",
+    "ms": 122
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 117
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/spf-stock-up",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/spf-stock-up",
+  "perf": 86,
+  "perfMin": 83,
+  "perfMax": 86,
+  "lcp": 2057.5186769561765,
+  "tbt": 540.845760345459,
+  "cls": 0.00003952341088212718,
+  "kb": 179,
+  "req": 337,
+  "js": 1484,
+  "a11y": 93,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1247,
+    "kb": 5
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1458
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/spf-stock-up",
+    "ms": 997
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 603
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 587
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 244
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 155
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 152
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 123
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 101
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 83
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/products/serum-stock-up",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/products/serum-stock-up",
+  "perf": 84,
+  "perfMin": 83,
+  "perfMax": 88,
+  "lcp": 1947.5,
+  "tbt": 598,
+  "cls": 0.00003952341088212718,
+  "kb": 175,
+  "req": 333,
+  "js": 1541,
+  "a11y": 93,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1482,
+    "kb": 2
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1197
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/products/serum-stock-up",
+    "ms": 1067
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 567
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 476
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 342
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 280
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 161
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 131
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 99
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 91
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "p": "/cart",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/cart",
+  "perf": 86,
+  "perfMin": 78,
+  "perfMax": 87,
+  "lcp": 1589,
+  "tbt": 556.5,
+  "cls": 0.00003952341088212718,
+  "kb": 81,
+  "req": 305,
+  "js": 1200,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 92,
+  "a11yFails": [
+   "frame-title",
+   "label-content-name-mismatch"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1107,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1098
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 514
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 440
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 353
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cart",
+    "ms": 337
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 143
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 112
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 97
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar",
+  "perf": 84,
+  "perfMin": 82,
+  "perfMax": 92,
+  "lcp": 1726.0341987609863,
+  "tbt": 610.5,
+  "cls": 0.00003952341088212718,
+  "kb": 194,
+  "req": 330,
+  "js": 1373,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1068,
+    "kb": 13
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar",
+    "ms": 2157
+   },
+   {
+    "u": "Unattributable",
+    "ms": 1367
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 748
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 584
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 225
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 120
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 111
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+    "ms": 51
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/collections/all",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/collections/all",
+  "perf": 84,
+  "perfMin": 81,
+  "perfMax": 84,
+  "lcp": 1747,
+  "tbt": 631.5,
+  "cls": 0.00003952341088212718,
+  "kb": 95,
+  "req": 314,
+  "js": 1182,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1095,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1277
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/collections/all",
+    "ms": 809
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 512
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 485
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 349
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 169
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 118
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 101
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/pages/about",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/pages/about",
+  "perf": 84,
+  "perfMin": 80,
+  "perfMax": 84,
+  "lcp": 1983.478,
+  "tbt": 592.0000000000005,
+  "cls": 0.00003952341088212718,
+  "kb": 96,
+  "req": 269,
+  "js": 1232,
+  "a11y": 93,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "color-contrast",
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 931,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/pages/about",
+    "ms": 1778
+   },
+   {
+    "u": "Unattributable",
+    "ms": 1352
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 610
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 490
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 177
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 165
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 103
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 51
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/pages/routines",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/pages/routines",
+  "perf": 83,
+  "perfMin": 80,
+  "perfMax": 85,
+  "lcp": 1740,
+  "tbt": 640.5,
+  "cls": 0.00003952341088212718,
+  "kb": 98,
+  "req": 310,
+  "js": 1167,
+  "a11y": 97,
+  "bp": 96,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 976,
+    "kb": 4
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1252
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/pages/routines",
+    "ms": 634
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 577
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 563
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 191
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 121
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 103
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 68
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/products/daily-reset-cleanser",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/products/daily-reset-cleanser",
+  "perf": 75,
+  "perfMin": 74,
+  "perfMax": 78,
+  "lcp": 1726.0377941131592,
+  "tbt": 1213,
+  "cls": 0.00004460405526063562,
+  "kb": 369,
+  "req": 423,
+  "js": 2543,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2672,
+    "kb": 12
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 2134
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/products/daily-reset-cleanser",
+    "ms": 1867
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 700
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 685
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 611
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 391
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "ms": 341
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 167
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 150
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 144
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 140
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/useViewport-CAqVje4m.js",
+    "ms": 126
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/products/clarity-serum",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/products/clarity-serum",
+  "perf": 77,
+  "perfMin": 73,
+  "perfMax": 77,
+  "lcp": 1726.0371551513672,
+  "tbt": 1049.9999999999995,
+  "cls": 0.00003952341088212718,
+  "kb": 369,
+  "req": 420,
+  "js": 2639,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2205,
+    "kb": 14
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1787
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/products/clarity-serum",
+    "ms": 1630
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 1074
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 629
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 390
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 275
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 192
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/product.js?v=86799844906373935961794934150",
+    "ms": 157
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 144
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 124
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 120
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 113
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/products/daily-barrier-moisturizing-cream",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/products/daily-barrier-moisturizing-cream",
+  "perf": 75,
+  "perfMin": 74,
+  "perfMax": 79,
+  "lcp": 2074,
+  "tbt": 1153,
+  "cls": 0.00003952341088212718,
+  "kb": 367,
+  "req": 421,
+  "js": 2339,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2287,
+    "kb": 13
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/products/daily-barrier-moisturizing-cream",
+    "ms": 1920
+   },
+   {
+    "u": "Unattributable",
+    "ms": 1890
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 680
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 605
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 604
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "ms": 242
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 167
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 163
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 159
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+    "ms": 136
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 136
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/useViewport-CAqVje4m.js",
+    "ms": 121
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/products/daily-defense-sunscreen-spf-50",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/products/daily-defense-sunscreen-spf-50",
+  "perf": 77,
+  "perfMin": 75,
+  "perfMax": 79,
+  "lcp": 1733.3907941131592,
+  "tbt": 1051,
+  "cls": 0.00003952341088212718,
+  "kb": 370,
+  "req": 420,
+  "js": 2608,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 2402,
+    "kb": 12
+   },
+   {
+    "e": "Judge.me",
+    "ms": 0,
+    "kb": 0
+   }
+  ],
+  "boot": [
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/products/daily-defense-sunscreen-spf-50",
+    "ms": 2097
+   },
+   {
+    "u": "Unattributable",
+    "ms": 2036
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 765
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 584
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 503
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "ms": 280
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 196
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/common-DeNDOaTs.js",
+    "ms": 186
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 147
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 143
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 140
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/clampDetection-D4Lzqj12.js",
+    "ms": 139
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/products/the-full-ritual",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/products/the-full-ritual",
+  "perf": 84,
+  "perfMin": 79,
+  "perfMax": 84,
+  "lcp": 2381.7825440216066,
+  "tbt": 625.5,
+  "cls": 0.00003952341088212718,
+  "kb": 187,
+  "req": 345,
+  "js": 1617,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "a11yFails": [
+   "frame-title"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1244,
+    "kb": 3
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1510
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/products/the-full-ritual",
+    "ms": 1375
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 550
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 506
+   },
+   {
+    "u": "https://cdn.shopify.com/extensions/01a23508-1a2f-70c5-a3be-96808181b93d/judgeme-887/assets/loader.js",
+    "ms": 349
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 145
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 142
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/pdp-v2.js?v=140449576775239518001795013938",
+    "ms": 140
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 128
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 121
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "p": "/cart",
+  "n": 3,
+  "final": "https://qfj1gi-c9.myshopify.com/ar/cart",
+  "perf": 84,
+  "perfMin": 82,
+  "perfMax": 86,
+  "lcp": 1595.4,
+  "tbt": 603.1691493988037,
+  "cls": 0.00003952341088212718,
+  "kb": 83,
+  "req": 308,
+  "js": 1092,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 92,
+  "a11yFails": [
+   "frame-title",
+   "label-content-name-mismatch"
+  ],
+  "tp": [
+   {
+    "e": "Shopify",
+    "ms": 1019,
+    "kb": 7
+   }
+  ],
+  "boot": [
+   {
+    "u": "Unattributable",
+    "ms": 1212
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/wpm/b35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js",
+    "ms": 555
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/vendor-BGhraOjPxJ4c.js",
+    "ms": 554
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/ar/cart",
+    "ms": 324
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shop/t/15/assets/theme.js?v=145948092157551809091796213386",
+    "ms": 201
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/index.html",
+    "ms": 138
+   },
+   {
+    "u": "https://qfj1gi-c9.myshopify.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.16.2.min.js",
+    "ms": 101
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_DEf9HyFr.esm.js",
+    "ms": 92
+   },
+   {
+    "u": "https://cdn.shopify.com/shopifycloud/preview-bar/assets/vendor.css",
+    "ms": 90
+   }
+  ]
+ }
+]
