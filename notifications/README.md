@@ -31,4 +31,4 @@ Six files: three emails × English (the template) and Arabic (its translation). 
 - Shipping confirmation: "Track your order" (the carrier's link, or the order page), what's in the parcel, "How to start".
 - Delivered: "How to start" first, then the items, and a button to the account page (routine and reorders).
 - No delivery-date promises, no new claims: the routine order is the FAQ's, the step names are the site's.
-- Arabic: right-to-left, order numbers and amounts kept left-to-right, gender-neutral Egyptian Arabic.
+- Arabic: right-to-left, order numbers and amounts kept left-to-right, feminine Egyptian Arabic (owner rule, copy-master).
