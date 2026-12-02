@@ -2,7 +2,7 @@
 
 > New session? Read **CLAUDE.md** first (handover: rules, copy system, next steps).
 
-_Updated: 2026-12-02 (DECISIONS 427: owner questionnaire applied; ICI sunscreen questions resolved; shipping fees wait for the courier; see review/launch/)_
+_Updated: 2026-12-02 (DECISIONS 428: final labels checked, EDA numbers added; 427: owner questionnaire applied; ICI sunscreen questions resolved; shipping fees wait for the courier; see review/launch/)_
 
 ## Current build state
 Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, with store content (metafields, metaobjects, pages, Arabic translations) wired up. QA on the local preview is green. Real-storefront visual verification is still outstanding: the build sandbox cannot reach `*.myshopify.com`.
@@ -202,9 +202,7 @@ Applied from the owner's Pricing & Offers PDF (sizes: SPF and moisturizer in gm;
 - **Storefront unreachable from sandbox** (network policy). Fix: add `qfj1gi-c9.myshopify.com` and `cdn.shopify.com` to the environment's allowed domains (cloud environment → Edit → Network access).
 - **Figma MCP plan limit** (Starter). Upgrade or provide a Figma token for further exports (fonts/specs/packshots).
 - **Business inputs:** payment methods, shipping partners/rates, return policy, final packshots, social links, WhatsApp number, creator compensation once decided.
-- **Label art on PDPs** (new "Product label" section) shows the current label designs as supplied, including the serum pill typo "Niacinimide" and blank EDA lines. Replace the artwork or turn the section off before launch if the print files change.
-- **Cleanser EDA number:** current label design leaves it blank; the site still shows COSMTOL26130966 from the v5 file. Confirm which is right.
-- **Packaging/label conflicts to confirm before print:** serum pack front reads "Niacinimide" (typo); older render says "Niacinimide + Zinc PCA" / "Prevents breakouts" vs v5 "Niacinamide + Tranexamic Acid"; SPF named "Daily Face" (render) vs "Daily Defense … SPF 50+" (v5) vs "SPF 50" (Shopify); serum/SPF labels lack EDA numbers; serum skin type not stated; moisturizer AR text "للحماية البشرة" grammar.
+- **Final labels received 2026-12-02 (DECISIONS 428):** text, INCI and EDA numbers now match the site (serum COSMTOL26131936, sunscreen COSMTOL26131933, cleanser COSMTOL26130966, cream COSMTOL26129668; serum typo fixed on the label). The "Product label" image section is not used on any template. **Before print:** all four labels carry the same barcode (640509 040147): each product needs its own; cream AR "للحماية البشرة" → "لحماية البشرة"; optional "50 gm" → "50 g"; ask ICI whether an Arabic caution is required (review/launch/pack-vs-website.md).
 
 ## Deploy procedure (repeatable)
 1. `cd theme && zip -qr ../bts-opus.zip assets config layout locales sections snippets templates`
