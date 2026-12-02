@@ -2,10 +2,18 @@
 <section class="section section--tight search-page" aria-labelledby="SearchTitle">
   <div class="container">
     {%- comment -%} A utility page: the word searched is the title, the count sits under it (DECISIONS 286) {%- endcomment -%}
+    {%- comment -%} Known searches (sunscreen, صن بلوك, TXA, oily skin…) get the right products in the right order (search-intent, DECISIONS 426); anything else uses Shopify's search. {%- endcomment -%}
+    {%- capture intent_handles -%}{%- if search.performed -%}{% render 'search-intent', q: search.terms %}{%- endif -%}{%- endcapture -%}
+    {%- assign intent_handles = intent_handles | strip -%}
+    {%- assign intent_list = intent_handles | split: ',' -%}
+    {%- assign shown_count = search.results_count -%}
+    {%- if intent_handles != blank -%}{%- assign shown_count = intent_list.size -%}{%- endif -%}
+    {%- assign has_results = false -%}
+    {%- if search.performed -%}{%- if search.results_count > 0 or intent_handles != blank -%}{%- assign has_results = true -%}{%- endif -%}{%- endif -%}
     {%- if search.performed -%}
       <p class="t-eyebrow">{% if section.settings.t_search_title != blank %}{{ section.settings.t_search_title }}{% else %}{{ 'search.title' | t }}{% endif %}</p>
-      <h1 class="search-page__title" id="SearchTitle"><span class="visually-hidden">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</span><span aria-hidden="true">{{ search.terms | escape }}</span></h1>
-      <p class="search-page__count t-muted" aria-hidden="true">{{ 'search.found' | t: count: search.results_count }}</p>
+      <h1 class="search-page__title" id="SearchTitle"><span class="visually-hidden">{{ 'search.results_count' | t: count: shown_count, terms: search.terms }}</span><span aria-hidden="true">{{ search.terms | escape }}</span></h1>
+      <p class="search-page__count t-muted" aria-hidden="true">{{ 'search.found' | t: count: shown_count }}</p>
     {%- else -%}
       <h1 class="search-page__title" id="SearchTitle">{% if section.settings.t_search_title != blank %}{{ section.settings.t_search_title }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
     {%- endif -%}
@@ -15,9 +23,19 @@
       <button type="submit" class="btn">{% render 'icon', name: 'search', class: 'icon--sm' %} {% if section.settings.t_search_submit != blank %}{{ section.settings.t_search_submit }}{% else %}{{ 'search.submit' | t }}{% endif %}</button>
     </form>
 
-    {%- if search.performed and search.results_count > 0 -%}
+    {%- if has_results -%}
       {%- comment -%} Same order as the shop: the steps in the grid, sets in their own rail, never mixed. {%- endcomment -%}
       {%- capture steps_html -%}
+        {%- if intent_handles != blank -%}
+          {%- for h in intent_list -%}
+            {%- assign item = all_products[h] -%}
+            {%- if item.id -%}
+              {%- capture step -%}{% render 'product-step', product: item %}{%- endcapture -%}
+              {%- assign step = step | strip | plus: 0 -%}
+              {%- if step > 0 -%}<li>{% render 'product-card', product: item, section_id: section.id, heading_tag: 'h2' %}</li>{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
         {%- for item in search.results -%}
           {%- if item.object_type == 'product' or item.variants -%}
             {%- capture step -%}{% render 'product-step', product: item %}{%- endcapture -%}
@@ -25,8 +43,19 @@
             {%- if step > 0 -%}<li>{% render 'product-card', product: item, section_id: section.id, heading_tag: 'h2' %}</li>{%- endif -%}
           {%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
       {%- endcapture -%}
       {%- capture sets_html -%}
+        {%- if intent_handles != blank -%}
+          {%- for h in intent_list -%}
+            {%- assign item = all_products[h] -%}
+            {%- if item.id -%}
+              {%- capture step -%}{% render 'product-step', product: item %}{%- endcapture -%}
+              {%- assign step = step | strip | plus: 0 -%}
+              {%- if step == 0 -%}{%- render 'bundle-card', product: item, heading_tag: 'h3' -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
         {%- for item in search.results -%}
           {%- if item.object_type == 'product' or item.variants -%}
             {%- capture step -%}{% render 'product-step', product: item %}{%- endcapture -%}
@@ -34,6 +63,7 @@
             {%- if step == 0 -%}{%- render 'bundle-card', product: item, heading_tag: 'h3' -%}{%- endif -%}
           {%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
       {%- endcapture -%}
       {%- if steps_html contains '<li' -%}
         <ul class="product-grid search-page__grid" role="list">{{ steps_html }}</ul>

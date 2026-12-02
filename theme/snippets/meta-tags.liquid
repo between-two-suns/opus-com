@@ -23,6 +23,12 @@
   if auto_src != blank
     assign page_description = auto_src | replace: '</p>', '</p> ' | replace: '<br>', ' ' | replace: '</li>', '</li> ' | replace: '</h2>', '</h2> ' | replace: '</h3>', '</h3> ' | replace: '</th>', '</th> ' | replace: '</td>', '</td> ' | strip_html | strip_newlines | strip | truncatewords: 28
   endif
+  if request.page_type == 'search' and search.performed
+    comment
+      Shopify's search title carries its own result count, which can differ from the products the page shows.
+    endcomment
+    assign page_title = 'search.title' | t | append: ': ' | append: search.terms
+  endif
   assign og_title = page_title | default: bts_brand
   if request.page_type == 'index'
     assign og_title = bts_home_title
