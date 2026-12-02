@@ -17,9 +17,10 @@
                 <li class="pdp-tabs__item{% if set_v2 %}{% if set_steps contains s_str %} is-in{% else %} is-out{% endif %}{% endif %}" data-step="{{ s }}">
                   {%- comment -%} On a set the bar stays on the page: a step inside scrolls to its card in "Inside the set", a step not inside is plain text (DECISIONS 313). {%- endcomment -%}
                   {%- if set_v2 -%}{%- if set_steps contains s_str -%}{%- assign tab_href = '#set-item-' | append: s -%}{%- else -%}{%- assign tab_href = '' -%}{%- endif -%}{%- else -%}{%- assign tab_href = p.url -%}{%- endif -%}
-                  {%- if tab_href != blank -%}<a class="pdp-tabs__link" href="{{ tab_href }}"{% if p.id == product.id %} aria-current="page"{% endif %}>{%- else -%}<span class="pdp-tabs__link">{%- endif -%}
+                  {%- if tab_href != blank -%}<a class="pdp-tabs__link" href="{{ tab_href }}"{% if p.id == product.id %} aria-current="page"{% endif %}>{%- else -%}<span class="pdp-tabs__link" aria-disabled="true">{%- endif -%}
                     <span class="pdp-tabs__num">0{{ s }}</span>
                     <span class="pdp-tabs__name">{{ p.metafields.bts.step_label.value | default: p.title | escape }}</span>
+                    {%- if tab_href == blank -%}<span class="visually-hidden"> · {{ 'set2.not_in_set' | t }}</span>{%- endif -%}
                   {%- if tab_href != blank -%}</a>{%- else -%}</span>{%- endif -%}
                 </li>
                 {%- break -%}

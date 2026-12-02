@@ -68,7 +68,7 @@
           {%- comment -%} Switching the three-step set to The Full Ritual costs less than this step on its own {%- endcomment -%}
           {%- capture rb_extra -%}{% render 'egp', cents: rb_swap[3] %}{%- endcapture -%}
           <div class="routine-board__add">
-            <button type="button" class="btn btn--sku btn--small" data-upgrade-line="{{ rb_swap[0] }}" data-upgrade-to="{{ rb_swap[1] }}" aria-label="{{ 'cart.swap_title' | t: bundle: rb_full_name }}">{% render 'icon', name: 'plus', class: 'icon--sm' %}<span class="btn__label">{{ rb_extra }}</span></button>
+            <button type="button" class="btn btn--sku btn--small" data-upgrade-line="{{ rb_swap[0] }}" data-upgrade-to="{{ rb_swap[1] }}" aria-label="{{ 'cart.swap_title' | t: bundle: rb_full_name }}, {{ rb_extra | strip_html | strip }}">{% render 'icon', name: 'plus', class: 'icon--sm' %}<span class="btn__label">{{ rb_extra }}</span></button>
           </div>
           <p class="routine-board__state">{{ 'cart.swap_title' | t: bundle: rb_full_name }}</p>
         {%- elsif v.available -%}
@@ -77,7 +77,7 @@
               <form method="post" action="{{ routes.cart_add_url }}">
                 <input type="hidden" name="id" value="{{ v.id }}">
                 <input type="hidden" name="quantity" value="1">
-                <button type="submit" class="btn btn--sku btn--small" aria-label="{{ 'cart.add_item' | t: product: p.title }}">{% render 'icon', name: 'plus', class: 'icon--sm' %}<span class="btn__label">{% render 'egp', cents: v.price %}</span></button>
+                <button type="submit" class="btn btn--sku btn--small" {%- capture rb_price -%}{% render 'egp', cents: v.price %}{%- endcapture -%}aria-label="{{ 'cart.add_item' | t: product: p.title }}, {{ rb_price | strip_html | strip }}">{% render 'icon', name: 'plus', class: 'icon--sm' %}<span class="btn__label">{{ rb_price }}</span></button>
               </form>
             </product-form>
           {%- endunless -%}
