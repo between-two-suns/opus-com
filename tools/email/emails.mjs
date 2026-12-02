@@ -248,7 +248,7 @@ export const EMAILS = [
         text: tx(lang, 'If your Daily Defense SPF 50+ is getting low, restock before your mornings skip their last step.', 'لو واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ قرّب يخلص، جدّديه قبل ما الصبح يفوّت آخر خطوة.') },
       { type: 'products', items: [
         prod(c, 'd', { tag: tx(lang, 'Your usual', 'منتجك المعتاد'), line: tx(lang, '50 g', '50 جم'), cta: tx(lang, 'Reorder', 'اطلبيه تاني') }),
-        { img: STUDIO.d, tag: tx(lang, 'Keep a spare', 'واحد احتياطي'), name: c.sets.spf2, line: tx(lang, 'Two packs, for less than buying each one separately.', 'وفّري مع عبوتين واقي شمس بدل ما تشتري كل عبوة لوحدها.'), price: c.price.spf2, cta: tx(lang, 'See the Stock-Up', 'شوفي العبوتين') },
+        { img: 'bts-spf-stock-up.jpg', tag: tx(lang, 'Keep a spare', 'واحد احتياطي'), name: c.sets.spf2, line: tx(lang, 'Two packs, for less than buying each one separately.', 'وفّري مع عبوتين واقي شمس بدل ما تشتري كل عبوة لوحدها.'), price: c.price.spf2, cta: tx(lang, 'See the Stock-Up', 'شوفي العبوتين') },
       ] },
       ...foot(c),
     ],
