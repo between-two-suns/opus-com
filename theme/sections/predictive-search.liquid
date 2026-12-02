@@ -56,6 +56,11 @@
             {%- unless product.id -%}{%- continue -%}{%- endunless -%}
             {%- capture step -%}{% render 'product-step', product: product %}{%- endcapture -%}
             {%- assign cutout = product.metafields.bts.cutout.value -%}
+            {%- if cutout == blank and product.featured_media == blank -%}
+              {%- comment -%} A set without its own photo shows the first pack inside it {%- endcomment -%}
+              {%- assign inside = product.metafields.bts.bundle_items.value -%}
+              {%- if inside != blank -%}{%- assign cutout = inside.first.metafields.bts.cutout.value -%}{%- endif -%}
+            {%- endif -%}
             <li data-step="{{ step | strip }}">
               <a class="predictive__product" href="{{ product.url }}">
                 <span class="predictive__img" aria-hidden="true">
