@@ -15,6 +15,7 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 6 | Titles, descriptions, share tags, canonical and language links on every page type, EN + AR | 🤖 | ✅ |
 | 7 | Google product data valid on all 4 products and 7 sets | 🤖 | ✅ (re-check with Google's tool after launch) |
 | 8 | Arabic right-to-left, phone layouts, both languages | 🤖 | ✅ (audit 1 Dec) |
+| 8b | Phone speed test (Lighthouse, slow 4G), 7 pages EN/AR; product page image fix | 🤖 | ✅ 2 Dec, 8/10 (review/launch/speed-2026-12-02.md) |
 | 9 | Arabic Stock-Up names in the bag | 🤖 | ✅ |
 | 9b | Printed pack badges on product pages; refund 1–3 business days; Google product data from the approved descriptions | 🤖 | ✅ 2 Dec |
 | 10 | Test order (cash on delivery) to check Arabic checkout and order emails, then cancel it | 👤 | ⬜ can be done now, while the store is password-protected |
@@ -25,6 +26,10 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 15 | Delete the Judge.me test reviews | 👤 | ⬜ |
 | 16 | Turn off test payments (theme setting `preview_payments`) | 🤖 | ⬜ on launch day |
 | 17 | Rollback reference noted: Version 1.1 theme stays unpublished; restore files in review/ (backups) | 🤖 | ✅ |
+| 15b | Turn the Judge.me app embed off until real reviews exist (speed; review/launch/speed-2026-12-02.md) | 👤 | ⬜ |
+| 15c | Retention emails: brand settings + Welcome and Checkout recovery automations on (content/retention/retention-plan.md §5) | 👤 (🤖 helps) | ⬜ before launch |
+| 15d | Brand the Order cancelled and Refund emails (EN + AR, InstaPay refunds) | 🤖 then 👤 installs | ⬜ |
+| 15e | Analytics: Google & YouTube + Facebook & Instagram apps (free, by Shopify); 🤖 checks purchase events with the test order | 👤 + 🤖 | ⬜ |
 | 18 | Owner approves publishing | 👤 | ⬜ |
 
 ## B. Launch day
