@@ -27,6 +27,15 @@ const T = {
       text: "Thanks{% if customer.first_name %}, {{ customer.first_name }}{% endif %}. We're getting your order ready and we'll email you as soon as it ships." },
     shipping: { pre: 'Your order is on its way.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
     delivered: { pre: "Your order has arrived. Here's how to start.", title: "It's arrived", text: "Your order {{ order_name }} has been delivered. Here's how to start." },
+    cancelled: { pre: 'Your order has been cancelled.', title: 'Your order has been cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
+    refund: { pre: 'Your refund has been issued.', title: 'Your refund has been issued', text: 'We’ve refunded {{ amount | money }} for order {{ order_name }}.' },
+    shop: 'Shop again', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Refunded',
+    payNone: 'You haven’t been charged for this order, so there’s nothing to pay.',
+    payVoid: 'The payment was cancelled before you were charged.',
+    payRefunded: 'Your payment has been refunded to your original payment method. Your bank or card provider may take a few business days to show it.',
+    payPaid: 'We’ll refund your payment to your original payment method and email you as soon as the refund has been issued.',
+    refundCash: 'We sent it by InstaPay, or the method we agreed with you. It may take a little time to appear in your account.',
+    refundCard: 'It’s been returned to your original payment method. Your bank or card provider may take a few business days to show it.',
   },
   ar: {
     dir: 'rtl', align: 'right', font: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", display: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", caps: 'none',
@@ -41,6 +50,15 @@ const T = {
       text: 'شكرًا{% if customer.first_name %} يا {{ customer.first_name }}{% endif %}. بنجهّز طلبك دلوقتي، وهنبعتلك إيميل أول ما يتشحن.' },
     shipping: { pre: 'طلبك في الطريق.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
     delivered: { pre: 'طلبك وصلك. وده ترتيب روتينك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك. وده ترتيب روتينك:' },
+    cancelled: { pre: 'طلبك اتلغى.', title: 'طلبك اتلغى', text: "طلبك {{ order_name }} اتلغى{% if cancel_reason == 'customer' %} زي ما طلبتي{% endif %}." },
+    refund: { pre: 'فلوسك اترجّعت.', title: 'رجّعنالك فلوسك', text: 'رجّعنالك {{ amount | money }} عن طلب {{ order_name }}.' },
+    shop: 'تسوّقي تاني', items: 'منتجات الطلب', refunded: 'المنتجات اللي اترجّعت فلوسها', refundedQty: 'اترجّع',
+    payNone: 'مفيش أي مبلغ اتدفع على الطلب ده، فمش مطلوب منك تدفعي حاجة.',
+    payVoid: 'الدفع اتلغى قبل ما يتخصم منك أي مبلغ.',
+    payRefunded: 'المبلغ اترجّع لنفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
+    payPaid: 'هنرجّعلك المبلغ على نفس طريقة الدفع، وهنبعتلك إيميل أول ما الفلوس تترجّع فعلًا.',
+    refundCash: 'بعتناه على InstaPay، أو بالطريقة اللي اتفقنا عليها معاكي. ممكن ياخد شوية وقت لحد ما يظهر في حسابك.',
+    refundCard: 'رجع على نفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
   },
 };
 
@@ -77,6 +95,19 @@ const items = (t, kind) => {
 </td></tr>`;
 };
 
+const refundItems = (t) => `
+<tr><td style="padding:28px 24px 0">
+  <p style="margin:0 0 4px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.caps === 'none' ? '0' : '.14em'};text-transform:${t.caps};color:${C.muted}">${t.refunded}</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+    {% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
+    <tr style="border-bottom:1px solid ${C.line}">
+      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
+      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
+    </tr>
+    {% endif %}{% endfor %}
+  </table>
+</td></tr>`;
+
 const row = (t, label, value, bold) => `<tr><td style="padding:4px 0;font-family:${t.font};font-size:${bold ? 17 : 15}px;${bold ? 'font-weight:800;' : ''}color:${bold ? C.ink : C.muted}">${label}</td><td style="padding:4px 0;font-family:${t.font};font-size:${bold ? 17 : 15}px;font-weight:${bold ? 800 : 600};color:${C.ink};text-align:${t.dir === 'rtl' ? 'left' : 'right'};white-space:nowrap">${value}</td></tr>`;
 const totals = (t) => `
 <tr><td style="padding:16px 24px 0">
@@ -101,8 +132,14 @@ function email(kind, lang) {
   const t = T[lang]; const k = t[kind];
   const cta = kind === 'confirmation' ? button(t, '{{ order_status_url }}', t.view)
     : kind === 'shipping' ? `{% if fulfillment.tracking_urls.size > 0 %}${button(t, '{{ fulfillment.tracking_urls.first }}', t.track)}{% else %}${button(t, '{{ order_status_url }}', t.track)}{% endif %}`
+    : kind === 'cancelled' || kind === 'refund' ? button(t, '{{ shop.url }}', t.shop)
     : button(t, '{{ shop.url }}/pages/account', t.account);
-  const body = kind === 'delivered'
+  const note = (s) => `<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:${C.paper};font-family:${t.font};font-size:15px;line-height:1.6;color:${C.ink}">${s}</p></td></tr>`;
+  const body = kind === 'cancelled'
+    ? `{% if financial_status == 'refunded' or financial_status == 'partially_refunded' %}${note(t.payRefunded)}{% elsif financial_status == 'voided' %}${note(t.payVoid)}{% elsif financial_status == 'paid' %}${note(t.payPaid)}{% else %}${note(t.payNone)}{% endif %}` + items(t, 'confirmation')
+    : kind === 'refund'
+    ? `{% assign bts_cash = false %}{% for tr in transactions %}{% assign g = tr.gateway | downcase %}{% if g contains 'cash' or g contains 'manual' or tr.manually_recorded_refund? %}{% assign bts_cash = true %}{% endif %}{% endfor %}{% if bts_cash %}${note(t.refundCash)}{% else %}${note(t.refundCard)}{% endif %}` + refundItems(t)
+    : kind === 'delivered'
     ? routine(t, true) + items(t, kind)
     : items(t, kind) + (kind === 'confirmation' ? totals(t) : '') + cod(t, kind) + (kind === 'confirmation' ? address(t) : '') + routine(t, false);
   return `{%- comment -%} Between Two Suns · ${kind} · ${lang === 'en' ? 'English (the template)' : 'Arabic (paste as the Arabic translation)'} · generated by tools/notifications/build.mjs (DECISIONS 292): edit there, not here. {%- endcomment -%}
@@ -144,7 +181,7 @@ const prices = (html, lang) => html.replace(/(−?)\{\{ ([a-z_.]+) \| money \}\}
   ? `<span dir="rtl" style="unicode-bidi:isolate">${minus ? '<span dir="ltr">−</span>' : ''}${amount(v)} ج.م</span>`
   : `${minus}EGP ${amount(v)}`);
 fs.mkdirSync(OUT, { recursive: true });
-const NAMES = { confirmation: 'order-confirmation', shipping: 'shipping-confirmation', delivered: 'delivered' };
+const NAMES = { confirmation: 'order-confirmation', shipping: 'shipping-confirmation', delivered: 'delivered', cancelled: 'order-cancelled', refund: 'refund' };
 for (const kind of Object.keys(NAMES)) for (const lang of ['en', 'ar']) fs.writeFileSync(path.join(OUT, `${NAMES[kind]}.${lang}.liquid`), prices(lang === 'ar' ? isolate(email(kind, lang)) : email(kind, lang), lang));
 console.log('wrote', fs.readdirSync(OUT).filter((f) => f.endsWith('.liquid')).length, 'templates to', OUT);
 
@@ -169,6 +206,7 @@ if (process.argv.includes('--preview')) {
     transactions: [{ gateway: 'Cash on Delivery (COD)' }], financial_status: 'pending',
     shipping_address: { name: 'Nour Hassan', address1: '12 Street 90', address2: 'Apartment 4', city: 'New Cairo', province: 'Cairo' },
     fulfillment: { fulfillment_line_items: lines.map((l) => ({ line_item: l, quantity: l.quantity })), tracking_urls: ['#'] },
+    cancel_reason: 'customer', amount: 49900, line_items_including_zero_quantity: [{ ...lines[0], refunded_quantity: 0 }, { ...lines[1], refunded_quantity: 1 }],
   };
   for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.liquid'))) {
     const html = await engine.parseAndRender(fs.readFileSync(path.join(OUT, f), 'utf8'), data);

@@ -1,3 +1,5 @@
+> **Superseded on 2 Dec 2026 by `lifecycle-plan.md` (v2) and `email-copy.md`.** Kept for history.
+
 # Between Two Suns — retention & conversion plan (EN + AR emails)
 
 Written 2 December 2026 for launch in about a month. Source of truth for every marketing email: edit the copy here
