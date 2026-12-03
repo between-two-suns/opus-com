@@ -17,6 +17,9 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Repo / branch | `between-two-suns/opus-com` · `opus-build` |
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
+## Owner action points
+- **Photo rework (3 Dec):** owner isn't fully convinced by all site photos and may rework them. Emails are being built with their own named photo files (bts-email-*.jpg, fixed shapes) so photos can be replaced later in Files without redesigning (DECISIONS 435). Keep open until the owner confirms the final photo set.
+
 ## Later (owner parked, 2026-11-18)
 - Arabic read-aloud test with 3–5 target customers (home + one product page); then rewrite what makes them pause.
 - ICI confirmations: claims sheet, "lasts about" figures, shipping/returns text, founder quote, cash-order refund method.
