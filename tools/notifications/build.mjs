@@ -28,7 +28,7 @@ const T = {
     shipping: { pre: 'Your order is on its way.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
     delivered: { pre: "Your order has arrived. Here's how to start.", title: "It's arrived", text: "Your order {{ order_name }} has been delivered. Here's how to start." },
     cancelled: { pre: 'Your order has been cancelled.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
-    refund: { pre: 'Your refund has been issued.', title: 'Refund issued', text: '{% if amount < total_price %}A partial refund of {{ amount | money }} for order {{ order_name }} has been issued.{% else %}Your refund of {{ amount | money }} for order {{ order_name }} has been issued.{% endif %}' },
+    refund: { pre: 'An update on your refund.', title: '{% if bts_pending %}Refund in progress{% else %}Refund issued{% endif %}', text: '{% if bts_pending %}Your refund of {{ amount | money }} for order {{ order_name }} is being processed by your payment provider.{% else %}A refund of {{ amount | money }} for order {{ order_name }} has been issued.{% endif %}' },
     shop: 'View your order', helpFirst: 'If you have any questions about your order, reply to this email and we’ll help.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Qty',
     payPartial: 'Part of your payment has been refunded. We’ll email you as soon as any remaining refund is issued.',
     payHold: 'You haven’t been charged; the payment hold on your card will be released.',
@@ -53,7 +53,7 @@ const T = {
     shipping: { pre: 'طلبك في الطريق.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
     delivered: { pre: 'طلبك وصلك. وده ترتيب روتينك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك. وده ترتيب روتينك:' },
     cancelled: { pre: 'تم إلغاء طلبك.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك رقم {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
-    refund: { pre: 'تم رد المبلغ.', title: 'تم استرداد المبلغ', text: '{% if amount < total_price %}تم رد جزء من المبلغ ({{ amount | money }}) عن طلبك رقم {{ order_name }}.{% else %}تم رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% endif %}' },
+    refund: { pre: 'تحديث بخصوص استرداد المبلغ.', title: '{% if bts_pending %}جاري رد المبلغ{% else %}تم استرداد المبلغ{% endif %}', text: '{% if bts_pending %}جهة الدفع بتنفّذ دلوقتي رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% else %}تم رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% endif %}' },
     shop: 'شوفي تفاصيل الطلب', helpFirst: 'لو عندك أي استفسار بخصوص طلبك، ردّي على الإيميل ده وهنساعدك.', items: 'منتجات الطلب', refunded: 'المنتجات اللي تم رد قيمتها', refundedQty: 'الكمية',
     payNone: 'مفيش أي مبلغ اتدفع على الطلب ده، فمش مطلوب منك تدفعي حاجة.',
     payVoid: 'الدفع اتلغى قبل ما يتخصم منك أي مبلغ.',
@@ -99,18 +99,24 @@ const items = (t, kind) => {
 </td></tr>`;
 };
 
-const refundItems = (t) => `
+const refundItems = (t) => `{% assign bts_any = false %}{% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}{% assign bts_any = true %}{% endif %}{% endfor %}
+{% if refund_line_items.size > 0 or bts_any %}
 <tr><td style="padding:28px 24px 0">
   <p style="margin:0 0 4px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.caps === 'none' ? '0' : '.14em'};text-transform:${t.caps};color:${C.muted}">${t.refunded}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-    {% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
+    {% if refund_line_items.size > 0 %}{% for line in refund_line_items %}
+    <tr style="border-bottom:1px solid ${C.line}">
+      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.line_item.image %}<img src="{{ line.line_item | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
+      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.line_item.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.quantity }}</span></td>
+    </tr>
+    {% endfor %}{% else %}{% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
     <tr style="border-bottom:1px solid ${C.line}">
       <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
     </tr>
-    {% endif %}{% endfor %}
+    {% endif %}{% endfor %}{% endif %}
   </table>
-</td></tr>`;
+</td></tr>{% endif %}`;
 
 const row = (t, label, value, bold) => `<tr><td style="padding:4px 0;font-family:${t.font};font-size:${bold ? 17 : 15}px;${bold ? 'font-weight:800;' : ''}color:${bold ? C.ink : C.muted}">${label}</td><td style="padding:4px 0;font-family:${t.font};font-size:${bold ? 17 : 15}px;font-weight:${bold ? 800 : 600};color:${C.ink};text-align:${t.dir === 'rtl' ? 'left' : 'right'};white-space:nowrap">${value}</td></tr>`;
 const totals = (t) => `
@@ -142,11 +148,12 @@ function email(kind, lang) {
   const body = kind === 'cancelled'
     ? `{% if financial_status == 'refunded' %}${note(t.payRefunded)}{% elsif financial_status == 'partially_refunded' %}${note(t.payPartial)}{% elsif financial_status == 'voided' %}${note(t.payVoid)}{% elsif financial_status == 'authorized' %}${note(t.payHold)}{% elsif financial_status == 'paid' or financial_status == 'partially_paid' %}${note(t.payPaid)}{% else %}${note(t.payNone)}{% endif %}` + items(t, 'confirmation')
     : kind === 'refund'
-    ? `{% assign bts_cash = false %}{% for tr in transactions %}{% assign g = tr.gateway | downcase %}{% if g contains 'cash' or g contains 'manual' or tr.manually_recorded_refund? %}{% assign bts_cash = true %}{% endif %}{% endfor %}{% if bts_cash %}${note(t.refundCash)}{% else %}${note(t.refundCard)}{% endif %}` + refundItems(t)
+    ? `{% assign bts_cash = false %}{% for tr in transactions %}{% assign g = tr.gateway | downcase %}{% if g contains 'cash' or g contains 'manual' or tr.manually_recorded_refund? %}{% assign bts_cash = true %}{% endif %}{% endfor %}{% if bts_pending %}{% elsif bts_cash %}${note(t.refundCash)}{% else %}${note(t.refundCard)}{% endif %}` + refundItems(t)
     : kind === 'delivered'
     ? routine(t, true) + items(t, kind)
     : items(t, kind) + (kind === 'confirmation' ? totals(t) : '') + cod(t, kind) + (kind === 'confirmation' ? address(t) : '') + routine(t, false);
-  return `{%- comment -%} Between Two Suns · ${kind} · ${lang === 'en' ? 'English (the template)' : 'Arabic (paste as the Arabic translation)'} · generated by tools/notifications/build.mjs (DECISIONS 292): edit there, not here. {%- endcomment -%}
+  const pre = kind === 'refund' ? `{% assign bts_pending = false %}{% for tr in transactions %}{% if tr.kind == 'refund' and tr.status == 'pending' %}{% assign bts_pending = true %}{% endif %}{% endfor %}` : '';
+  return `{%- comment -%} Between Two Suns · ${kind} · ${lang === 'en' ? 'English (the template)' : 'Arabic (paste as the Arabic translation)'} · generated by tools/notifications/build.mjs (DECISIONS 292): edit there, not here. {%- endcomment -%}${pre}
 <!doctype html>
 <html lang="${lang}" dir="${t.dir}">
 <head>
@@ -159,8 +166,8 @@ function email(kind, lang) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#ffffff"><tr><td align="center" style="padding:0">
 <table role="presentation" class="bts-wrap" width="600" cellpadding="0" cellspacing="0" dir="${t.dir}" style="border-collapse:collapse;width:600px;max-width:600px;text-align:${t.align}">
 <tr><td>${bar}</td></tr>
-<tr><td align="center" style="padding:36px 24px 8px">{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url }}" width="{{ shop.email_logo_width | default: 120 }}" alt="{{ shop.name }}" style="display:block;height:auto;border:0">{% else %}<span style="font-family:${T.en.display};font-size:28px;font-weight:800;letter-spacing:.02em;line-height:.9;color:${C.ink};text-transform:uppercase">Between<br>Two Suns</span>{% endif %}</td></tr>
-<tr><td class="bts-pad" style="padding:28px 24px 0">
+<tr><td align="center" style="padding:20px 24px 4px">{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url }}" width="{{ shop.email_logo_width | default: 120 }}" alt="{{ shop.name }}" style="display:block;height:auto;border:0">{% else %}<span style="font-family:${T.en.display};font-size:28px;font-weight:800;letter-spacing:.02em;line-height:.9;color:${C.ink};text-transform:uppercase">Between<br>Two Suns</span>{% endif %}</td></tr>
+<tr><td class="bts-pad" style="padding:18px 24px 0">
   <h1 ${kind === 'cancelled' || kind === 'refund' ? '' : 'class="bts-title" '}style="margin:0;font-family:${t.display};font-size:${kind === 'cancelled' || kind === 'refund' ? (t.dir === 'rtl' ? 30 : 38) : t.dir === 'rtl' ? 40 : 54}px;line-height:${t.dir === 'rtl' ? '1.3' : '.95'};font-weight:${t.dir === 'rtl' ? 800 : 700};letter-spacing:0;text-transform:${t.caps};color:${C.ink}">${k.title}</h1>
   <p style="margin:16px 0 0;font-family:${t.font};font-size:17px;line-height:1.55;color:${C.ink}">${k.text}</p>
   ${kind !== 'confirmation' ? '' : `<p style="margin:12px 0 0;font-family:${t.font};font-size:14px;color:${C.muted}">${t.order} {{ order_name }}</p>`}
@@ -168,7 +175,7 @@ function email(kind, lang) {
 </td></tr>
 ${body}
 ${kind === 'cancelled' || kind === 'refund' ? '' : `<tr><td style="padding:32px 24px 0;font-family:${t.font};font-size:14px;line-height:1.6;color:${C.muted}">${t.help}</td></tr>`}
-<tr><td style="padding:32px 24px 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${t.font};font-size:13px;line-height:1.6;color:${C.muted}"><strong style="color:${C.ink}">${t.tagline}</strong><br>Between Two Suns · ${t.made}</td></tr></table></td></tr>
+<tr><td style="padding:32px 24px 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${t.font};font-size:13px;line-height:1.6;color:${C.muted}"><strong style="color:${C.ink}">${t.tagline}</strong><br><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Between Two Suns</span> · <span style="white-space:nowrap">${t.made}</span></td></tr></table></td></tr>
 <tr><td>${bar}</td></tr>
 </table>
 </td></tr></table>

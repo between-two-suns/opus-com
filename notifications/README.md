@@ -15,7 +15,9 @@ Ten files: five emails × English (the template) and Arabic (its translation). G
 Cancelled and refund (added 2 Dec 2026, DECISIONS 430) are built but **not installed**. The refund email says the money
 "has been refunded / sent", so **record a cash-on-delivery refund in Shopify only after the InstaPay transfer is
 sent** (Shopify sends this email when the refund is recorded). Subjects: `Your order {{ order_name }} has been cancelled`
-/ `طلبك {{ order_name }} اتلغى` · `Your refund for order {{ order_name }}` / `فلوس طلبك {{ order_name }} اترجّعت`.
+/ `طلبك {{ order_name }} اتلغى` · `Refund update for order {{ order_name }}` / `تحديث بخصوص استرداد مبلغ طلبك {{ order_name }}`
+(neutral on purpose: the email itself says "Refund issued" or, when the payment provider still shows the refund as
+pending, "Refund in progress"; 3 Dec, DECISIONS 439). Scenario tests: `node tools/notifications/test.mjs` (26 cases).
 The cancel email tells cash-on-delivery customers they weren't charged, card customers that the refund follows (or has
 been issued), using the order's payment status.
 

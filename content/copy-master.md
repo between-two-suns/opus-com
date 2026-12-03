@@ -5,6 +5,7 @@ Edit copy here first, then in the theme locales.
 
 ## Owner decisions applied (2026-11-17)
 
+- **2026-12-03 (owner):** home climate block Arabic: humidity «الرطوبة تقيلة كفاية. روتينك مش لازم يكون تقيل زيها.» and heat «كل ما الجو يسخن، كل ما بشرتك تحتاج روتين أخف.» (site and emails).
 - **2026-12-03 (owner):** Arabic "Climate-adapted skincare" = «عناية ببشرتك تناسب جوّنا» everywhere (hero eyebrow, announcement, password page, Climate page title); About heading «روتين بسيط، مش رف مليان منتجات.» (was «روتين، مش دولاب مليان.»). Serum line "Controls oil, hydrates and evens out your skin tone." stays (pack wording).
 - **Feminine Egyptian Arabic everywhere** (replaces the earlier gender-neutral rule). Includes the Arabic emails.
 - **Latin digits and ج.م** in Arabic, matching the bag and checkout (the master's Arabic-Indic digits and "جنيه" were converted below).
@@ -611,7 +612,7 @@ When the air feels heavy, your skincare shouldn’t.
 
 Headline — AR
 
-الرطوبة تقيلة كفاية. روتينك مش لازم يكون كده.
+الرطوبة تقيلة كفاية. روتينك مش لازم يكون تقيل زيها.
 
 Body — EN
 
@@ -655,7 +656,7 @@ The hotter the day, the less you want to feel on your face.
 
 Headline — AR
 
-كل ما الحر يزيد، كل ما تحبّي تحسّي بمنتجات أقل على وشك.
+كل ما الجو يسخن، كل ما بشرتك تحتاج روتين أخف.
 
 Body — EN
 
