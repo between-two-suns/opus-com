@@ -18,6 +18,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Emails, final round (3 Dec, DECISIONS 439):** report `review/emails/final-qa-2026-12-03.md`. Owner to decide 4 small points (serum line, W2 Arabic headline, W1 vs About line, cleanser badge on site), then paste W1 and send tests. Shipping rates (flat EGP 118) still don't match the free-delivery promise.
 - **Photo rework (3 Dec):** owner isn't fully convinced by all site photos and may rework them. Emails are being built with their own named photo files (bts-email-*.jpg, fixed shapes) so photos can be replaced later in Files without redesigning (DECISIONS 435). Keep open until the owner confirms the final photo set.
 
 ## Later (owner parked, 2026-11-18)

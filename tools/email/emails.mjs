@@ -32,7 +32,7 @@ export const COPY = {
     badges: (k) => PACK[H[k]].badges.map((b) => b.en), hero: (k) => PACK[H[k]].hero_ingredients.en,
     setLine: (h) => L.en.bundles.desc[h],
     tagline: 'fresh skin. always.', made: 'Made in Egypt',
-    help: 'Questions? Just reply — a real person reads every message.',
+    help: ['Questions? Just reply to this email.', 'A real person reads every message.'],
     finder: 'Find your routine', shop: 'Shop now', sets_: 'See all sets', checkout: 'Complete your order',
     reassure: [['Free delivery in Cairo & Giza', 'on orders of EGP 1,200 or more'], ['Cash on delivery', 'pay when your order arrives']],
     morning: 'Morning', evening: 'Evening', yours: 'yours', own: 'your own',
@@ -47,9 +47,9 @@ export const COPY = {
     badges: (k) => PACK[H[k]].badges.map((b) => b.ar), hero: (k) => PACK[H[k]].hero_ingredients.ar,
     setLine: (h) => L.ar.bundles.desc[h],
     tagline: 'بشرة منتعشة. دايمًا.', made: 'صناعة مصرية',
-    help: 'عندك سؤال؟ ردّي على الإيميل ده، وفي حد مننا بيقرا كل رسالة.',
+    help: ['عندك سؤال؟ ردّي على الإيميل ده.', 'في حد مننا بيقرا كل رسالة.'],
     finder: 'اكتشفي روتينك', shop: 'تسوّقي دلوقتي', sets_: 'شوفي كل المجموعات', checkout: 'كمّلي طلبك',
-    reassure: [['توصيل مجاني للقاهرة والجيزة', 'للطلبات من 1,200 ج.م'], ['الدفع عند الاستلام', 'ادفعي لما طلبك يوصلك']],
+    reassure: [['توصيل مجاني للقاهرة والجيزة', 'للطلبات من ⁦1,200⁩ ج.م'], ['الدفع عند الاستلام', 'ادفعي لما طلبك يوصلك']],
     morning: 'الصبح', evening: 'بالليل', yours: 'بتاعك', own: 'اللي بتستخدميه',
     qty: 'الكمية: 1',
   },
@@ -57,13 +57,27 @@ export const COPY = {
 
 const foot = (c) => [{ type: 'footer', help: c.help, tagline: c.tagline, made: c.made }];
 const tx = (lang, en, ar) => (lang === 'en' ? en : ar);
+const BTS = (lang) => (lang === 'ar' ? '⁦Between Two Suns⁩' : 'Between Two Suns'); // isolated so it never flips or splits in Arabic
+const short = (n) => n.replace(' SPF 50+', '').replace(' ⁦SPF 50+⁩', ''); // names inside lists and buttons
+const list = (lang, xs) => (xs.length < 2 ? xs.join('') : tx(lang, `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`, `${xs.slice(0, -1).join('، ')} و${xs.at(-1)}`));
 const stepRows = (c, keys, line = 'how', thumbs) => keys.map((k) => ({ step: STEPN[k], label: c.step['s' + STEPN[k]], name: c.name[k], line: c[line](k), thumb: thumbs ? E(`${SLOT[k]}-studio`) : undefined }));
 
-// product spotlight (B family): one per product, each with its own content (owner: B1 is the benchmark)
+// product spotlight (B family): one per product, each with its own content (owner: B1 is the benchmark).
+// Round 4 (owner's brief, 3 Dec): benefit headline instead of "Still deciding on …", product name as the eyebrow,
+// a product link near the end beside the finder link. Serum lead stays the site line (owner decided twice: keep it).
+const BENEFIT = {
+  c: ['Fresh skin. Without the tight feeling.', 'بشرة نضيفة ومنتعشة، من غير إحساس الشد.'],
+  s: ['A little more clarity.', 'خطوة لبشرة بلون أكثر تجانسًا.'],
+  m: ['Hydration without the heavy feel.', 'ترطيب من غير إحساس تقيل.'],
+  d: ['High protection. Light on skin.', 'حماية عالية، خفيفة على بشرتك.'],
+};
+// lead under the headline: the site's product line, except the cleanser, whose line repeats the new headline
+const LEAD = { c: ['A gel cleanser that washes off oil and the day, and keeps your skin hydrated.', 'جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك.'] };
 const SPOT = {
   s: (lang, c) => ({ stats: [['5%', tx(lang, 'Niacinamide', 'نياسيناميد')], ['3%', tx(lang, 'Tranexamic Acid', 'ترانيكساميك أسيد')]],
     feel: tx(lang, 'A lightweight serum, with Hyaluronic Acid for hydration without the heavy feel.', 'سيروم خفيف، فيه هيالورونيك أسيد للترطيب من غير إحساس تقيل.') }),
-  c: (lang, c) => ({ chips: c.badges('c'), feel: tx(lang, 'A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling.', 'غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس الشدّ.') }),
+  // cleanser chip in Arabic: the owner's wording for "Non-stripping" (email only; the site shows the pack wording)
+  c: (lang, c) => ({ chips: c.badges('c').map((b) => (b === 'لا يجرّد البشرة' ? 'من غير إحساس بالجفاف أو الشد' : b)), feel: tx(lang, 'A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling.', 'غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس بالجفاف أو الشد.') }),
   m: (lang, c) => ({ chips: c.badges('m'), feel: tx(lang, 'A lightweight cream with Ceramides, Niacinamide and Zinc PCA: hydration without the extra weight.', 'كريم خفيف فيه سيراميدات ونياسيناميد وزنك PCA: ترطيب من غير إحساس تقيل.') }),
   d: (lang, c) => ({ stats: [['SPF 50+', tx(lang, 'Broad-spectrum', 'حماية واسعة الطيف')], ['UVA + UVB', tx(lang, 'Filters', 'فلاتر')]], chips: c.badges('d'),
     feel: tx(lang, 'Lightweight and fast-absorbing, with an invisible finish. The last step every morning.', 'خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. آخر خطوة كل صبح.') }),
@@ -72,42 +86,58 @@ const spotlight = (k, id) => ({
   id, name: `Browse recovery · product spotlight (${({ c: 'cleanser', s: 'serum', m: 'moisturizer', d: 'sunscreen' })[k]})`, family: 'B product',
   when: '4 hours after viewing this product (subscribers). Stops if she adds it, starts checkout or orders; never while bag or checkout recovery runs.',
   copy: {
-    en: { subject: `Still deciding on ${COPY.en.name[k]}?`, preview: { s: '5% Niacinamide + 3% Tranexamic Acid, in a lightweight serum.', c: 'Clean skin. Not that tight, stripped feeling.', m: 'Your skin needs moisture. Not the extra weight.', d: 'Sun protection without the sunscreen feeling.' }[k] },
-    ar: { subject: `عايزة تعرفي أكتر عن ${COPY.ar.name[k]}؟`, preview: { s: iso('5% نياسيناميد + 3% ترانيكساميك أسيد، في سيروم خفيف.'), c: 'بشرة نضيفة ومنتعشة، من غير إحساس الشد.', m: 'بشرتك محتاجة ترطيب، مش إحساس تقيل.', d: 'حماية من الشمس من غير الإحساس التقيل.' }[k] },
+    en: { subject: BENEFIT[k][0], preview: `${COPY.en.name[k]}: how it feels, and how to use it.` },
+    ar: { subject: BENEFIT[k][1], preview: `${COPY.ar.name[k]}: إحساسه على البشرة، وطريقة استخدامه.` },
   },
   modules: (lang, c) => {
     const x = SPOT[k](lang, c);
     return [
-      { type: 'spotlight', step: STEPN[k], src: E(`${SLOT[k]}-studio`), alt: c.name[k], eyebrow: `0${STEPN[k]} · ${c.step['s' + STEPN[k]]}`,
-        title: tx(lang, `Still deciding on ${c.name[k]}?`, `عايزة تعرفي أكتر عن ${c.name[k]}؟`), lead: c.line(k), stats: x.stats, chips: x.chips,
-        button: tx(lang, `See ${c.name[k].replace(' SPF 50+', '')}`, 'شوفي التفاصيل'), href: U(lang, `/products/${H[k]}`) },
+      { type: 'spotlight', step: STEPN[k], src: E(`${SLOT[k]}-studio`), alt: c.name[k], eyebrow: c.name[k],
+        title: tx(lang, ...BENEFIT[k]), lead: LEAD[k] ? tx(lang, ...LEAD[k]) : c.line(k), stats: x.stats, chips: x.chips,
+        button: tx(lang, 'See the details', 'شوفي التفاصيل'), href: U(lang, `/products/${H[k]}`) },
       { type: 'photo', src: E(`${SLOT[k]}-applied`), inset: true, pad: 28, alt: tx(lang, `${c.name[k]} being applied`, `${c.name[k]} وهو بيتحط`) },
       { type: 'faq', items: [[tx(lang, 'How it feels', 'إحساسه على البشرة'), x.feel], [tx(lang, 'How to use it', 'طريقة الاستخدام'), c.how(k)]] },
-      { type: 'text', p: tx(lang, 'Not sure where it fits in your routine? Answer three quick questions to find your starting point.', 'مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي.'), muted: true, size: 15, link: c.finder, linkHref: U(lang, '/pages/routines') },
+      { type: 'text', p: tx(lang, 'Not sure where it fits in your routine? Answer three quick questions to find your starting point.', 'مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي.'), muted: true, size: 15,
+        link: c.finder, linkHref: U(lang, '/pages/routines'), link2: tx(lang, `Shop ${short(c.name[k])} · ${c.price[k]}`, `تسوّقي ${short(c.name[k])} · ${c.price[k]}`), link2Href: U(lang, `/products/${H[k]}`) },
       ...foot(c),
     ];
   },
 });
 
-// getting started (C family): personalised by what she bought; 'mine' = steps she bought
+// getting started (C family): personalised by the steps she bought ('mine'). One version per step combination that a
+// product, set or Stock-Up produces, plus a neutral fallback for other mixed orders (Flow chooses; see P1 variants).
+const SETOF = { 'c,s,m,d': 'full', 'c,s,d': 'trio', 'c,s,m': 'night', 's,d': 'cpduo', 'c,s': 'core' };
+const SETPHOTO = { full: 'set-full-ritual', trio: 'set-clear-protect-trio', night: 'set-night-ritual', cpduo: 'set-clear-protect-duo', core: 'set-core-duo' };
 const getStarted = (id, mine, label) => ({
   id, name: `Getting started · ${label}`, family: 'C routine',
-  when: 'Day of verified delivery, or the next morning. Never on fulfilment alone. One version per product or set.',
+  when: 'Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.',
   copy: {
-    en: { subject: mine.length === 4 ? 'How to start with your Full Ritual' : `How to start with your ${COPY.en.name[mine[0]]}`, preview: 'Morning and evening, in the right order.' },
-    ar: { subject: mine.length === 4 ? 'إزاي تبدئي الروتين الكامل' : `إزاي تبدئي ${COPY.ar.name[mine[0]]}`, preview: 'الصبح وبالليل، بالترتيب الصح.' },
+    en: { subject: mine.length === 4 ? 'Getting started with your full routine' : mine.length === 1 ? `Getting started with your ${short(COPY.en.name[mine[0]])}` : 'Getting started with your routine', preview: 'Morning and evening, in the right order.' },
+    ar: { subject: mine.length === 4 ? 'إزاي تبدئي روتينك الكامل' : mine.length === 1 ? `إزاي تستخدمي ${short(COPY.ar.name[mine[0]])}` : 'إزاي تبدئي روتينك', preview: 'الصبح وبالليل، بالترتيب الصح.' },
   },
   modules: (lang, c) => {
-    const st = (k) => [STEPN[k], mine.includes(k) ? c.name[k].replace(' SPF 50+', '').replace(' ⁦SPF 50+⁩', '') : c.step['s' + STEPN[k]], mine.includes(k) ? '' : 'other'];
-    const legend = mine.length < 4 ? tx(lang, ` Your ${mine.map((k) => c.name[k]).join(' and ')} is in bold; the grey steps are the ones you already use.`, ` ${mine.map((k) => c.name[k]).join(' و')} مكتوب بالأسود، والخطوات الرمادي هي اللي بتستخدميها من روتينك.`) : '';
+    const all = mine.length === 0; // fallback: no highlighting, no "yours"
+    const st = (k) => [STEPN[k], all || mine.includes(k) ? short(c.name[k]) : c.step['s' + STEPN[k]], all || mine.includes(k) ? '' : 'other'];
+    const set = SETOF[mine.join(',')];
+    const names = mine.map((k) => short(c.name[k]));
+    const others = 4 - mine.length;
+    const legend = all ? tx(lang, ' Use the steps you have, in this order.', ' استخدمي الخطوات اللي عندك، بالترتيب ده.')
+      : mine.length === 4 ? ''
+      : mine.length === 1 ? tx(lang, ` Your ${names[0]} is highlighted. The other steps show where it fits into a complete skincare routine.`, ` ${names[0]} هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك.`)
+      : tx(lang, ` Your ${list(lang, names)} are highlighted. The other ${others === 1 ? 'step shows' : 'steps show'} where they fit into a complete skincare routine.`, ` ${list(lang, names)} ${mine.length === 2 ? 'هما' : 'هم'} الخطوات المميزة هنا، و${others === 1 ? 'الخطوة الباقية بتوضح' : 'باقي الخطوات بتوضح'} مكانهم في روتين العناية ببشرتك.`);
+    // photos: the full routine keeps the morning/evening photos; a partial routine shows only what she bought
+    const hero = mine.length === 4 || all ? null : set ? SETPHOTO[set] : `${SLOT[mine[0]]}-applied`;
+    const cols = [
+      { src: hero ? null : E('routine-morning'), alt: tx(lang, 'The morning routine', 'روتين الصبح'), label: c.morning, steps: ['c', 's', 'm', 'd'].map(st) },
+      { src: hero ? null : E('routine-evening'), alt: tx(lang, 'The evening routine', 'روتين الليل'), label: c.evening, steps: ['c', 's', 'm'].map(st) },
+    ];
+    const rows = all ? ['c', 's', 'm', 'd'] : mine;
     return [
-      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your order has arrived', 'طلبك وصل'), rule: '#7DB993', size: 40, title: tx(lang, 'Let’s start your routine.', 'خلّينا نبدأ روتينك.'),
+      ...(hero ? [{ type: 'photo', src: E(hero), inset: true, pad: 8, alt: set ? c.sets[set] : c.name[mine[0]] }] : []),
+      { type: 'head', pad: hero ? 24 : 28, eyebrow: tx(lang, 'Your order has arrived', 'طلبك وصل'), rule: '#7DB993', size: 40, title: tx(lang, 'Let’s start your routine.', 'خلّينا نبدأ روتينك.'),
         lead: tx(lang, 'Keep this email to come back to how to use your products, morning and evening.', 'احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل.') },
-      { type: 'ampm2', cols: [
-        { src: E('routine-morning'), alt: tx(lang, 'The morning routine', 'روتين الصبح'), label: c.morning, steps: ['c', 's', 'm', 'd'].map(st) },
-        { src: E('routine-evening'), alt: tx(lang, 'The evening routine', 'روتين الليل'), label: c.evening, steps: ['c', 's', 'm'].map(st) },
-      ], note: tx(lang, 'Sunscreen goes on last every morning. Reapply every 2 hours.', 'واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين.') + legend },
-      { type: 'steps', pad: 24, h: mine.length === 1 ? tx(lang, 'How to use it', 'طريقة الاستخدام') : tx(lang, 'How to use each one', 'طريقة استخدام كل منتج'), rows: stepRows(c, mine, 'how', true) },
+      { type: 'ampm2', cols, note: tx(lang, 'Sunscreen goes on last every morning. Reapply every 2 hours.', 'واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين.') + legend },
+      { type: 'steps', pad: 24, h: rows.length === 1 ? tx(lang, 'How to use it', 'طريقة الاستخدام') : tx(lang, 'How to use each one', 'طريقة استخدام كل منتج'), rows: stepRows(c, rows, 'how', true) },
       { type: 'text', p: tx(lang, 'New to a product? Introduce one at a time, and patch test first if your skin is sensitive.', 'أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة.'), muted: true, size: 14 },
       ...foot(c),
     ];
@@ -121,10 +151,10 @@ export const EMAILS = [
     copy: { en: { subject: 'Welcome to Between Two Suns', preview: 'Your EGP 75 welcome offer is inside, plus where to start.' }, ar: { subject: 'أهلًا بيكي في Between Two Suns', preview: 'جوّه هدية ترحيب بخصم 75 ج.م، ومنين تبدئي.' } },
     modules: (lang, c) => [
       { type: 'photo', src: E('welcome-ritual'), alt: tx(lang, 'The Full Ritual: all four steps on a sunlit terrace', 'الروتين الكامل: الخطوات الأربعة على تراس فيه شمس') },
-      { type: 'head', pad: 28, eyebrow: L[lang].sections.hero.eyebrow, rule: '#89C3C8', title: tx(lang, 'Welcome to Between Two Suns.', 'أهلًا بيكي في Between Two Suns.'),
+      { type: 'head', pad: 28, eyebrow: L[lang].sections.hero.eyebrow, rule: '#89C3C8', title: tx(lang, 'Welcome to Between Two Suns.', `أهلًا بيكي في ${BTS(lang)}`),
         lead: tx(lang, 'Made in Egypt for the days that don’t slow down. Four skincare essentials to cleanse, treat, moisturize and protect — from the first sun to the second.', 'معمولة في مصر لأيامك المليانة حركة. أربع خطوات أساسية لتنظيف بشرتك، والعناية بيها، وترطيبها وحمايتها — من أول شمس لحد تاني شمس.') },
-      { type: 'offer', label: tx(lang, 'Your welcome offer', 'هدية الترحيب'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more. The button below applies it for you.', 'خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر. الزرار اللي تحت بيضيف الخصم تلقائيًا.'), button: c.shop, href: U(lang, `/discount/WELCOME75?redirect=${lang === 'ar' ? '/ar' : ''}/collections/all`) },
-      { type: 'quote', color: '#7DB993', eyebrow: tx(lang, 'What we believe', 'اللي مؤمنين بيه'), title: tx(lang, 'A routine, not a cabinet.', 'روتين بسيط، مش رف مليان منتجات.'), text: L[lang].about2.v2_routine_text },
+      { type: 'offer', label: tx(lang, 'Your welcome offer', 'هديتنا ليكي'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more. The button below applies it for you.', 'خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر. الزرار اللي تحت بيضيف الخصم تلقائيًا.'), button: c.shop, href: U(lang, `/discount/WELCOME75?redirect=${lang === 'ar' ? '/ar' : ''}/collections/all`) },
+      { type: 'quote', color: '#7DB993', eyebrow: tx(lang, 'What we believe', 'اللي مؤمنين بيه'), title: tx(lang, 'A routine, not a cabinet.', 'روتين واضح، مش منتجات مالهاش آخر.'), text: tx(lang, L.en.about2.v2_routine_text, L.ar.about2.v2_routine_text.replace('مش كل ما المنتجات تزيد، العناية تبقى أحسن.', 'العناية الأفضل مش معناها منتجات أكتر.')) },
       { type: 'text', pad: 28, h: tx(lang, 'Not sure where to start?', 'مش عارفة تبدئي منين؟'), p: tx(lang, 'Three quick questions, and we’ll show you a good starting point.', 'تلات أسئلة سريعة، وهنوريكي أنسب نقطة بداية ليكي.'), button: c.finder, href: U(lang, '/pages/routines'), ghost: true },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
@@ -135,7 +165,7 @@ export const EMAILS = [
     copy: { en: { subject: 'Your skin goes through a lot in one day', preview: 'Why we made a routine that keeps up with yours.' }, ar: { subject: 'بشرتك بتعدّي على كتير في يوم واحد', preview: 'ليه عملنا روتين يواكب يومك.' } },
     modules: (lang, c) => [
       { type: 'photo', src: E('story-hero'), alt: tx(lang, 'Woman on a balcony on a humid evening', 'ست في البلكونة في ليلة رطبة') },
-      { type: 'head', pad: 28, eyebrow: tx(lang, 'Why Between Two Suns', 'ليه Between Two Suns؟'), rule: '#FFA37B', title: tx(lang, 'From the first sun to the second.', 'من أول شمس لحد تاني شمس.'),
+      { type: 'head', pad: 28, eyebrow: tx(lang, 'Why Between Two Suns', `ليه ${BTS(lang)}؟`), rule: '#FFA37B', title: tx(lang, 'From the first sun to the second.', 'من أول شمس لحد تاني شمس.'),
         lead: tx(lang, 'Your day doesn’t happen in one place, one temperature or one kind of weather. Taking care of your skin shouldn’t mean planning your whole day around it.', 'يومك مش كله في مكان واحد، ولا في نفس الجو. والعناية ببشرتك مش المفروض تخلّيكي تغيّري يومك عشانها.') },
       { type: 'quote', color: '#89C3C8', title: tx(lang, L.en.sections.climate_switch.lines.humidity, 'الرطوبة تقيلة كفاية. روتينك مش لازم يكون تقيل زيها.'), text: L[lang].sections.climate_switch.lines.heat },
       { type: 'grid', pad: 24, items: [
@@ -153,7 +183,7 @@ export const EMAILS = [
     modules: (lang, c) => [
       { type: 'head', pad: 28, eyebrow: tx(lang, 'Before you choose', 'قبل ما تختاري'), rule: '#D7A6DA', title: tx(lang, 'Good questions. Straight answers.', 'أسئلة مهمة. وإجابات واضحة.'), size: 40 },
       { type: 'faq', items: ['skin_type', 'all_four', 'delivery_time', 'cod', 'made'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a)]) },
-      { type: 'offer', label: tx(lang, 'Your welcome offer', 'هدية الترحيب'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more.', 'خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر.'), button: c.shop, href: U(lang, `/discount/WELCOME75?redirect=${lang === 'ar' ? '/ar' : ''}/collections/all`) },
+      { type: 'offer', label: tx(lang, 'Your welcome offer', 'هديتنا ليكي'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more.', 'خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر.'), button: c.shop, href: U(lang, `/discount/WELCOME75?redirect=${lang === 'ar' ? '/ar' : ''}/collections/all`) },
       ...foot(c),
     ],
   },
@@ -169,12 +199,12 @@ export const EMAILS = [
   },
   {
     id: 'RV', name: 'Review request · style guide for Judge.me', family: 'A editorial', when: 'Sent by Judge.me (owner, 3 Dec), after verified delivery; one email per order. Copy, colours and layout to enter in Judge.me’s review-request settings.',
-    copy: { en: { subject: 'How is Clarity Serum working for you?', preview: 'Your honest feedback helps others choose.' }, ar: { subject: 'كانت تجربتك إيه مع سيروم كلاريتي؟', preview: 'رأيك الصريح بيساعد غيرك تختار.' } },
+    copy: { en: { subject: 'How’s your skin getting on with Clarity Serum?', preview: 'Your honest feedback helps others find what’s right for their skin.' }, ar: { subject: 'تجربتك مع سيروم كلاريتي عاملة إيه؟', preview: 'تجربتك بتساعد غيرك يختار اللي يناسب بشرته.' } },
     modules: (lang, c) => [
       { type: 'product', pad: 24, step: 2, src: E('serum-studio'), tag: c.step.s2, name: c.name.s },
-      { type: 'head', pad: 24, title: tx(lang, 'We’d love your honest feedback.', 'يهمنا نعرف رأيك.'), size: 38,
-        lead: tx(lang, 'How has Clarity Serum been working for you? Your experience can help others decide whether it’s right for their routine. Whatever your experience, we’d love to hear it.', 'كانت تجربتك إيه مع سيروم كلاريتي؟ رأيك ممكن يساعد غيرك يختار المنتج المناسب لروتينه. سواء تجربتك كانت إيجابية أو لأ، يهمنا نسمع منك.') },
-      { type: 'rating', href: '#', note: tx(lang, 'Tap a star to start. Every rating opens the same review form.', 'اضغطي على نجمة عشان تبدئي. كل التقييمات بتفتح نفس صفحة الرأي.') },
+      { type: 'head', pad: 24, title: tx(lang, `How’s your skin getting on with ${c.name.s}?`, `تجربتك مع ${c.name.s} عاملة إيه؟`), size: 38,
+        lead: tx(lang, 'We’d love to hear about your experience. Your honest feedback helps others find what’s right for their skin.', 'يهمنا نسمع رأيك. تجربتك بتساعد غيرك يختار اللي يناسب بشرته.') },
+      { type: 'rating', href: '#', note: tx(lang, 'Tap a star to share your experience.', 'اختاري تقييمك وشاركينا تجربتك.') },
       { type: 'text', center: true, p: '', button: tx(lang, 'Write a review', 'اكتبي رأيك') },
       ...foot(c),
     ],
@@ -206,11 +236,11 @@ export const EMAILS = [
     modules: (lang, c) => [
       { type: 'head', pad: 28, eyebrow: tx(lang, 'Find your starting point', 'نقطة البداية'), rule: '#7DB993', title: tx(lang, 'Start with what your skin needs.', 'ابدئي باللي بشرتك محتاجاه.'), size: 40,
         lead: tx(lang, 'Each set gives you ready steps for your routine, for less than buying the same products separately.', 'كل مجموعة فيها خطوات جاهزة لروتينك، بسعر أقل من شراء نفس المنتجات بشكل منفصل.') },
-      { type: 'feature', src: E('set-clear-protect-trio'), tag: tx(lang, 'Most of what your mornings need', 'أساسيات الصبح'), name: c.sets.trio, line: c.setLine('the-clear-protect-trio'), price: c.price.trio, save: c.save(48), button: tx(lang, 'Shop the Trio', 'تسوّقي الثلاثي'), href: U(lang, '/products/the-clear-protect-trio') },
+      { type: 'feature', src: E('set-clear-protect-trio'), tag: tx(lang, 'Your morning essentials', 'أساسيات روتين الصبح'), name: c.sets.trio, line: c.setLine('the-clear-protect-trio'), price: c.price.trio, save: c.save(48), button: tx(lang, 'Shop the Trio', 'تسوّقي الثلاثي'), href: U(lang, '/products/the-clear-protect-trio') },
       { type: 'rows', pad: 24, items: [
-        { src: E('set-core-duo'), tag: tx(lang, 'Excess oil & shine', 'للدهون واللمعان'), name: c.sets.core, price: c.price.core, save: c.save(49), cta: c.shop, href: U(lang, '/products/the-core-duo') },
-        { src: E('set-clear-protect-duo'), tag: tx(lang, 'Dark spots & sun protection', 'للتصبغات والحماية من الشمس'), name: c.sets.cpduo, price: c.price.cpduo, save: c.save(49), cta: c.shop, href: U(lang, '/products/clear-protect-duo') },
-        { src: E('set-full-ritual'), tag: tx(lang, 'The whole routine', 'للروتين كله'), name: c.sets.full, price: c.price.full, save: c.save(147), cta: c.shop, href: U(lang, '/products/the-full-ritual') },
+        { src: E('set-core-duo'), tag: tx(lang, 'Excess oil & shine', 'للدهون واللمعان'), name: c.sets.core, line: c.setLine('the-core-duo'), price: c.price.core, save: c.save(49), cta: c.shop, href: U(lang, '/products/the-core-duo') },
+        { src: E('set-clear-protect-duo'), tag: tx(lang, 'Dark spots & sun', 'للتصبغات والشمس'), name: c.sets.cpduo, line: c.setLine('clear-protect-duo'), price: c.price.cpduo, save: c.save(49), cta: c.shop, href: U(lang, '/products/clear-protect-duo') },
+        { src: E('set-full-ritual'), tag: tx(lang, 'The whole routine', 'الروتين كله'), name: c.sets.full, line: c.setLine('the-full-ritual'), price: c.price.full, save: c.save(147), cta: c.shop, href: U(lang, '/products/the-full-ritual') },
       ] },
       { type: 'text', pad: 20, p: tx(lang, 'Free delivery in Cairo & Giza on orders of EGP 1,200 or more, after discounts.', 'التوصيل مجاني للقاهرة والجيزة للطلبات من 1,200 ج.م أو أكتر بعد الخصم.'), muted: true, size: 14, link: c.sets_, linkHref: U(lang, '/pages/sets') },
       ...foot(c),
@@ -238,9 +268,10 @@ export const EMAILS = [
     copy: { en: { subject: 'Your order is ready when you are', preview: 'Pick up where you left off, whenever you like.' }, ar: { subject: 'كمّلي طلبك وقت ما تحبي', preview: 'ترجعي تكمّلي طلبك وقت ما تكوني جاهزة.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, eyebrow: tx(lang, 'Your checkout', 'إتمام الطلب'), title: tx(lang, 'Pick up where you left off.', 'كمّلي طلبك وقت ما تحبي.'), size: 38,
-        lead: tx(lang, 'Still thinking it over? You can return to your checkout whenever you’re ready. If you need a hand, just reply to this email.', 'لسه بتفكّري؟ تقدري ترجعي تكمّلي طلبك وقت ما تكوني جاهزة. ولو محتاجة مساعدة، ردّي على الإيميل ده.'), button: c.checkout },
+        lead: tx(lang, 'Still thinking it over? You can return to your checkout whenever you’re ready. If you need a hand, just reply to this email.', 'لسه بتفكّري؟ تقدري ترجعي تكمّلي طلبك وقت ما تكوني جاهزة. ولو محتاجة مساعدة، ردّي على الإيميل ده.'), button: c.checkout, href: '{{CHECKOUT}}' },
       { type: 'lines', items: [{ src: E('set-full-ritual'), name: c.sets.full, qty: c.qty, price: c.price.full }] },
       { type: 'reassure', rows: c.reassure },
+      { type: 'text', p: '', link: tx(lang, 'Return to your checkout', 'ارجعي لطلبك'), linkHref: '{{CHECKOUT}}' },
       ...foot(c),
     ],
   },
@@ -266,20 +297,20 @@ export const EMAILS = [
   },
   {
     id: 'R1', name: 'Restock reminder · by product', family: 'D commerce', when: 'From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Stops if she reorders that product.',
-    copy: { en: { subject: 'Running low on sunscreen?', preview: 'Reorder your Daily Defense SPF 50+, or keep a spare.' }, ar: { subject: 'واقي الشمس قرّب يخلص؟', preview: 'اطلبي ديلي ديفنس ⁦SPF 50+⁩ تاني، أو خلّي عندك واحد احتياطي.' } },
+    copy: { en: { subject: 'Running low on sunscreen?', preview: 'Reorder your Daily Defense SPF 50+, or keep a spare.' }, ar: { subject: 'واقي الشمس قرّب يخلص؟', preview: 'اطلبي واقي الشمس ديلي ديفنس تاني، أو خلّي عندك عبوة احتياطي.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, eyebrow: tx(lang, 'Your routine', 'روتينك'), rule: '#FFA37B', title: tx(lang, 'Running low on sunscreen?', 'واقي الشمس قرّب يخلص؟'), size: 40,
-        lead: tx(lang, 'If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock.', 'لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني.'), button: tx(lang, 'Reorder sunscreen', 'اطلبي واقي الشمس تاني'), href: U(lang, '/products/daily-defense-sunscreen-spf-50') },
+        lead: tx(lang, 'If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock.', 'لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني.') },
       { type: 'rows', pad: 24, items: [
-        { src: E('sunscreen-studio'), tag: tx(lang, 'Your usual', 'منتجك المعتاد'), name: c.name.d, line: tx(lang, '50 g', '50 جم'), price: c.price.d, cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, '/products/daily-defense-sunscreen-spf-50') },
-        { src: E('set-spf-stock-up'), tag: tx(lang, 'Keep a spare', 'خلّي عندك واحد احتياطي'), name: c.sets.spf2, line: tx(lang, 'Two packs, 50 g each.', 'عبوتين، كل واحدة 50 جم.'), price: c.price.spf2, save: c.save(99), cta: tx(lang, 'Shop the SPF Stock-Up', 'تسوّقي عبوتين واقي شمس'), href: U(lang, '/products/spf-stock-up') },
+        { src: E('sunscreen-studio'), tag: tx(lang, 'Your usual', 'منتجك'), name: c.name.d, line: tx(lang, 'One pack, 50 g', 'عبوة واحدة، ⁦50⁩ جم'), price: c.price.d, cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, '/products/daily-defense-sunscreen-spf-50') },
+        { src: E('set-spf-stock-up'), tag: tx(lang, 'Keep a spare', 'عبوة احتياطي'), name: c.sets.spf2, line: tx(lang, 'Two packs, 50 g each', 'عبوتين، ⁦50⁩ جم لكل عبوة'), price: c.price.spf2, save: c.save(99), cta: tx(lang, 'Shop the Stock-Up', 'تسوّقي العبوتين'), href: U(lang, '/products/spf-stock-up') },
       ] },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
     ],
     variants: [
       ['Serum', 'Clarity Serum + Serum Stock-Up (save EGP 99)', 'سيروم كلاريتي + عبوتين سيروم (وفّري 99 ج.م)'],
-      ['Cream', 'Daily Barrier Moisturizing Cream only (no Stock-Up exists)', 'كريم ديلي باريير بس (مفيش عبوتين)'],
+      ['Cream', 'Daily Barrier Moisturizing Cream only (no Stock-Up exists)', 'كريم ديلي باريير المرطّب بس (مفيش عبوتين)'],
       ['Cleanser', 'Daily Reset Cleanser only', 'غسول ديلي ريست بس'],
       ['From a set', 'Only the product that is due, never the whole set again', 'المنتج اللي قرّب يخلص بس، مش المجموعة كلها'],
     ],
@@ -318,13 +349,21 @@ export const EMAILS = [
       ...foot(c),
     ],
     variants: [
-      ['Serum or cleanser, no sunscreen', 'Daily Defense SPF 50+ (as designed)', 'ديلي ديفنس ⁦SPF 50+⁩ (زي التصميم)'],
+      ['Serum or cleanser, no sunscreen', 'Daily Defense Sunscreen SPF 50+ (as designed)', 'واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (زي التصميم)'],
       ['Serum, no moisturizer', 'Cream: “Already have a moisturizer you like? Keep it. If you want hydration without the heavy feel, this is ours.”', 'الكريم: «عندك مرطّب بتحبيه؟ خليكي عليه. ولو عايزة ترطيب من غير إحساس تقيل، ده بتاعنا.»'],
       ['Sunscreen only', 'Serum: “If excess oil or dark spots are on your mind, this is the step we made for them.”', 'السيروم: «لو الدهون الزايدة أو التصبغات شاغلينك، دي الخطوة اللي عملناها ليهم.»'],
       ['Owns all four', 'Not sent', 'مش بيتبعت'],
     ],
   },
   // ═════════ C · ROUTINE GUIDE (by purchase) ═════════
-  getStarted('P1', ['c', 's', 'm', 'd'], 'Full Ritual'),
-  getStarted('P1s', ['s'], 'Clarity Serum only'),
+  getStarted('P1', ['c', 's', 'm', 'd'], 'all four steps (Full Ritual, or all four bought)'),
+  getStarted('P1s', ['s'], 'Clarity Serum (or Serum Stock-Up)'),
+  getStarted('P1c', ['c'], 'Daily Reset Cleanser'),
+  getStarted('P1m', ['m'], 'Daily Barrier Moisturizing Cream'),
+  getStarted('P1d', ['d'], 'Daily Defense Sunscreen (or SPF Stock-Up)'),
+  getStarted('P1-core', ['c', 's'], 'cleanser + serum (The Core Duo)'),
+  getStarted('P1-cpduo', ['s', 'd'], 'serum + sunscreen (Clear & Protect Duo)'),
+  getStarted('P1-trio', ['c', 's', 'd'], 'cleanser + serum + sunscreen (Clear & Protect Trio)'),
+  getStarted('P1-night', ['c', 's', 'm'], 'cleanser + serum + cream (The Night Ritual)'),
+  getStarted('P1-mix', [], 'any other mix (no highlighting)'),
 ];

@@ -12,19 +12,19 @@ Welcome flow · immediately after sign-up. Stops if she orders.
 | Subject | Welcome to Between Two Suns | أهلًا بيكي في Between Two Suns |
 | Preview | Your EGP 75 welcome offer is inside, plus where to start. | جوّه هدية ترحيب بخصم 75 ج.م، ومنين تبدئي. |
 | head · eyebrow | Climate-adapted skincare | عناية ببشرتك تناسب جوّنا |
-| head · title | Welcome to Between Two Suns. | أهلًا بيكي في Between Two Suns. |
+| head · title | Welcome to Between Two Suns. | أهلًا بيكي في ⁦Between Two Suns⁩ |
 | head · lead | Made in Egypt for the days that don’t slow down. Four skincare essentials to cleanse, treat, moisturize and protect — from the first sun to the second. | معمولة في مصر لأيامك المليانة حركة. أربع خطوات أساسية لتنظيف بشرتك، والعناية بيها، وترطيبها وحمايتها — من أول شمس لحد تاني شمس. |
-| offer · label | Your welcome offer | هدية الترحيب |
+| offer · label | Your welcome offer | هديتنا ليكي |
 | offer · terms | EGP 75 off your first order of EGP 800 or more. The button below applies it for you. | خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر. الزرار اللي تحت بيضيف الخصم تلقائيًا. |
 | offer · button | Shop now | تسوّقي دلوقتي |
 | quote · eyebrow | What we believe | اللي مؤمنين بيه |
-| quote · title | A routine, not a cabinet. | روتين بسيط، مش رف مليان منتجات. |
-| quote · text | More products don’t automatically mean better skincare. We believe in clear steps, purposeful formulas and knowing why every product belongs in your routine. | مش كل ما المنتجات تزيد، العناية تبقى أحسن. إحنا مؤمنين بخطوات واضحة، وتركيبات ليها هدف، وإنك تبقي عارفة كل منتج في روتينك موجود ليه. |
+| quote · title | A routine, not a cabinet. | روتين واضح، مش منتجات مالهاش آخر. |
+| quote · text | More products don’t automatically mean better skincare. We believe in clear steps, purposeful formulas and knowing why every product belongs in your routine. | العناية الأفضل مش معناها منتجات أكتر. إحنا مؤمنين بخطوات واضحة، وتركيبات ليها هدف، وإنك تبقي عارفة كل منتج في روتينك موجود ليه. |
 | text · h | Not sure where to start? | مش عارفة تبدئي منين؟ |
 | text · p | Three quick questions, and we’ll show you a good starting point. | تلات أسئلة سريعة، وهنوريكي أنسب نقطة بداية ليكي. |
 | text · button | Find your routine | اكتشفي روتينك |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
@@ -36,11 +36,11 @@ Welcome flow · day 2. Stops if she orders.
 |---|---|---|
 | Subject | Your skin goes through a lot in one day | بشرتك بتعدّي على كتير في يوم واحد |
 | Preview | Why we made a routine that keeps up with yours. | ليه عملنا روتين يواكب يومك. |
-| head · eyebrow | Why Between Two Suns | ليه Between Two Suns؟ |
+| head · eyebrow | Why Between Two Suns | ليه ⁦Between Two Suns⁩؟ |
 | head · title | From the first sun to the second. | من أول شمس لحد تاني شمس. |
 | head · lead | Your day doesn’t happen in one place, one temperature or one kind of weather. Taking care of your skin shouldn’t mean planning your whole day around it. | يومك مش كله في مكان واحد، ولا في نفس الجو. والعناية ببشرتك مش المفروض تخلّيكي تغيّري يومك عشانها. |
 | quote · title | When the air feels heavy, your skincare shouldn’t. | الرطوبة تقيلة كفاية. روتينك مش لازم يكون تقيل زيها. |
-| quote · text | The hotter the day, the less you want to feel on your face. | كل ما الحر يزيد، كل ما تحبّي تحسّي بمنتجات أقل على وشك. |
+| quote · text | The hotter the day, the less you want to feel on your face. | كل ما الجو يسخن، كل ما بشرتك تحتاج روتين أخف. |
 | grid · items[0].name | Sun protection isn’t just for beach days. | واقي الشمس مش للمصيف بس. |
 | grid · items[1].name | Air-conditioning can leave your skin feeling dry, too. | والتكييف كمان ممكن يخلّي بشرتك ناشفة. |
 | steps · h | Light textures. Four steps. | قوام خفيف. أربع خطوات. |
@@ -83,7 +83,7 @@ Welcome flow · day 9. Only if still no order.
 | faq · items[3][1] | Yes. Where available, cash on delivery carries no additional charge. Please have the exact amount ready for the courier. | أيوه. لو الدفع عند الاستلام متاح لطلبك، فهو من غير رسوم إضافية. ياريت تجهّزي المبلغ بالظبط للمندوب. |
 | faq · items[4][0] | Where are Between Two Suns products made? | منتجات Between Two Suns بتتصنع فين؟ |
 | faq · items[4][1] | In Egypt. They are manufactured by Integrated Cosmetics Industries for Nuu Group for Cosmetics. | في مصر، بتصنّعها شركة Integrated Cosmetics Industries لصالح شركة مجموعة نيو لمستحضرات التجميل. |
-| offer · label | Your welcome offer | هدية الترحيب |
+| offer · label | Your welcome offer | هديتنا ليكي |
 | offer · terms | EGP 75 off your first order of EGP 800 or more. | خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر. |
 | offer · button | Shop now | تسوّقي دلوقتي |
 
@@ -107,13 +107,13 @@ Sent by Judge.me (owner, 3 Dec), after verified delivery; one email per order. C
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | How is Clarity Serum working for you? | كانت تجربتك إيه مع سيروم كلاريتي؟ |
-| Preview | Your honest feedback helps others choose. | رأيك الصريح بيساعد غيرك تختار. |
+| Subject | How’s your skin getting on with Clarity Serum? | تجربتك مع سيروم كلاريتي عاملة إيه؟ |
+| Preview | Your honest feedback helps others find what’s right for their skin. | تجربتك بتساعد غيرك يختار اللي يناسب بشرته. |
 | product · tag | Treat | عناية |
 | product · name | Clarity Serum | سيروم كلاريتي |
-| head · title | We’d love your honest feedback. | يهمنا نعرف رأيك. |
-| head · lead | How has Clarity Serum been working for you? Your experience can help others decide whether it’s right for their routine. Whatever your experience, we’d love to hear it. | كانت تجربتك إيه مع سيروم كلاريتي؟ رأيك ممكن يساعد غيرك يختار المنتج المناسب لروتينه. سواء تجربتك كانت إيجابية أو لأ، يهمنا نسمع منك. |
-| rating · note | Tap a star to start. Every rating opens the same review form. | اضغطي على نجمة عشان تبدئي. كل التقييمات بتفتح نفس صفحة الرأي. |
+| head · title | How’s your skin getting on with Clarity Serum? | تجربتك مع سيروم كلاريتي عاملة إيه؟ |
+| head · lead | We’d love to hear about your experience. Your honest feedback helps others find what’s right for their skin. | يهمنا نسمع رأيك. تجربتك بتساعد غيرك يختار اللي يناسب بشرته. |
+| rating · note | Tap a star to share your experience. | اختاري تقييمك وشاركينا تجربتك. |
 | text · button | Write a review | اكتبي رأيك |
 
 ## WB1 · Win-back · first-time customer
@@ -154,7 +154,7 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | head · eyebrow | Find your starting point | نقطة البداية |
 | head · title | Start with what your skin needs. | ابدئي باللي بشرتك محتاجاه. |
 | head · lead | Each set gives you ready steps for your routine, for less than buying the same products separately. | كل مجموعة فيها خطوات جاهزة لروتينك، بسعر أقل من شراء نفس المنتجات بشكل منفصل. |
-| feature · tag | Most of what your mornings need | أساسيات الصبح |
+| feature · tag | Your morning essentials | أساسيات روتين الصبح |
 | feature · name | The Clear & Protect Trio | ثلاثي الصفاء والحماية |
 | feature · line | Cleanse, treat and protect, every morning. | نضّفي، واعتني، واحمي بشرتك كل صبح. |
 | feature · price | EGP 1,349 | 1,349 ج.م |
@@ -162,16 +162,19 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | feature · button | Shop the Trio | تسوّقي الثلاثي |
 | rows · items[0].tag | Excess oil & shine | للدهون واللمعان |
 | rows · items[0].name | The Core Duo | الثنائي الأساسي |
+| rows · items[0].line | Cleanse and treat, morning and night. | نضّفي واعتني ببشرتك، الصبح وبالليل. |
 | rows · items[0].price | EGP 849 | 849 ج.م |
 | rows · items[0].save | Save EGP 49 | وفّري 49 ج.م |
 | rows · items[0].cta | Shop now | تسوّقي دلوقتي |
-| rows · items[1].tag | Dark spots & sun protection | للتصبغات والحماية من الشمس |
+| rows · items[1].tag | Dark spots & sun | للتصبغات والشمس |
 | rows · items[1].name | Clear & Protect Duo | ثنائي الصفاء والحماية |
+| rows · items[1].line | Treat and protect, every morning. | اهتمي ببشرتك واحميها كل صبح. |
 | rows · items[1].price | EGP 949 | 949 ج.م |
 | rows · items[1].save | Save EGP 49 | وفّري 49 ج.م |
 | rows · items[1].cta | Shop now | تسوّقي دلوقتي |
-| rows · items[2].tag | The whole routine | للروتين كله |
+| rows · items[2].tag | The whole routine | الروتين كله |
 | rows · items[2].name | The Full Ritual | الروتين الكامل |
+| rows · items[2].line | Everything for morning and night. | كل اللي محتاجاه للصبح وبالليل. |
 | rows · items[2].price | EGP 1,699 | 1,699 ج.م |
 | rows · items[2].save | Save EGP 147 | وفّري 147 ج.م |
 | rows · items[2].cta | Shop now | تسوّقي دلوقتي |
@@ -205,7 +208,7 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | lines · items[1].price | EGP 499 | 499 ج.م |
 | text · button | Go to my bag | روحي للسلة |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
@@ -225,9 +228,10 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | lines · items[0].qty | Qty 1 | الكمية: 1 |
 | lines · items[0].price | EGP 1,699 | 1,699 ج.م |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+| text · link | Return to your checkout | ارجعي لطلبك |
 
 ## K2 · Checkout recovery 2 · pay on arrival
 
@@ -273,24 +277,23 @@ From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 d
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
-| Preview | Reorder your Daily Defense SPF 50+, or keep a spare. | اطلبي ديلي ديفنس ⁦SPF 50+⁩ تاني، أو خلّي عندك واحد احتياطي. |
+| Preview | Reorder your Daily Defense SPF 50+, or keep a spare. | اطلبي واقي الشمس ديلي ديفنس تاني، أو خلّي عندك عبوة احتياطي. |
 | head · eyebrow | Your routine | روتينك |
 | head · title | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
 | head · lead | If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock. | لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
-| head · button | Reorder sunscreen | اطلبي واقي الشمس تاني |
-| rows · items[0].tag | Your usual | منتجك المعتاد |
+| rows · items[0].tag | Your usual | منتجك |
 | rows · items[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
-| rows · items[0].line | 50 g | 50 جم |
+| rows · items[0].line | One pack, 50 g | عبوة واحدة، ⁦50⁩ جم |
 | rows · items[0].price | EGP 499 | 499 ج.م |
 | rows · items[0].cta | Reorder | اطلبيه تاني |
-| rows · items[1].tag | Keep a spare | خلّي عندك واحد احتياطي |
+| rows · items[1].tag | Keep a spare | عبوة احتياطي |
 | rows · items[1].name | SPF Stock-Up | عبوتين واقي شمس |
-| rows · items[1].line | Two packs, 50 g each. | عبوتين، كل واحدة 50 جم. |
+| rows · items[1].line | Two packs, 50 g each | عبوتين، ⁦50⁩ جم لكل عبوة |
 | rows · items[1].price | EGP 899 | 899 ج.م |
 | rows · items[1].save | Save EGP 99 | وفّري 99 ج.م |
-| rows · items[1].cta | Shop the SPF Stock-Up | تسوّقي عبوتين واقي شمس |
+| rows · items[1].cta | Shop the Stock-Up | تسوّقي العبوتين |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
@@ -299,7 +302,7 @@ From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 d
 | Variant | English | Arabic |
 |---|---|---|
 | Serum | Clarity Serum + Serum Stock-Up (save EGP 99) | سيروم كلاريتي + عبوتين سيروم (وفّري 99 ج.م) |
-| Cream | Daily Barrier Moisturizing Cream only (no Stock-Up exists) | كريم ديلي باريير بس (مفيش عبوتين) |
+| Cream | Daily Barrier Moisturizing Cream only (no Stock-Up exists) | كريم ديلي باريير المرطّب بس (مفيش عبوتين) |
 | Cleanser | Daily Reset Cleanser only | غسول ديلي ريست بس |
 | From a set | Only the product that is due, never the whole set again | المنتج اللي قرّب يخلص بس، مش المجموعة كلها |
 
@@ -318,7 +321,7 @@ From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 d
 | rows · items[0].price | EGP 499 | 499 ج.م |
 | rows · items[0].cta | Reorder | اطلبيه تاني |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
@@ -340,7 +343,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | rows · items[1].price | EGP 499 | 499 ج.م |
 | rows · items[1].cta | Reorder | اطلبيه تاني |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
-| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من 1,200 ج.م |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
@@ -350,22 +353,24 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Still deciding on Clarity Serum? | عايزة تعرفي أكتر عن سيروم كلاريتي؟ |
-| Preview | 5% Niacinamide + 3% Tranexamic Acid, in a lightweight serum. | ⁦5%⁩ نياسيناميد + ⁦3%⁩ ترانيكساميك أسيد، في سيروم خفيف. |
-| spotlight · eyebrow | 02 · Treat | 02 · عناية |
-| spotlight · title | Still deciding on Clarity Serum? | عايزة تعرفي أكتر عن سيروم كلاريتي؟ |
+| Subject | A little more clarity. | خطوة لبشرة بلون أكثر تجانسًا. |
+| Preview | Clarity Serum: how it feels, and how to use it. | سيروم كلاريتي: إحساسه على البشرة، وطريقة استخدامه. |
+| spotlight · eyebrow | Clarity Serum | سيروم كلاريتي |
+| spotlight · title | A little more clarity. | خطوة لبشرة بلون أكثر تجانسًا. |
 | spotlight · lead | Controls oil, hydrates and evens out your skin tone. | بيتحكم في الدهون، ويرطّب، ويوحّد لون بشرتك. |
 | spotlight · stats[0][0] | 5% | 5% |
 | spotlight · stats[0][1] | Niacinamide | نياسيناميد |
 | spotlight · stats[1][0] | 3% | 3% |
 | spotlight · stats[1][1] | Tranexamic Acid | ترانيكساميك أسيد |
-| spotlight · button | See Clarity Serum | شوفي التفاصيل |
+| spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
 | faq · items[0][1] | A lightweight serum, with Hyaluronic Acid for hydration without the heavy feel. | سيروم خفيف، فيه هيالورونيك أسيد للترطيب من غير إحساس تقيل. |
 | faq · items[1][0] | How to use it | طريقة الاستخدام |
 | faq · items[1][1] | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
 | text · p | Not sure where it fits in your routine? Answer three quick questions to find your starting point. | مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي. |
 | text · link | Find your routine | اكتشفي روتينك |
+| text · link2 | Shop Clarity Serum · EGP 499 | تسوّقي سيروم كلاريتي · 499 ج.م |
+| text · link2Href | {{SITE}}/products/clarity-serum | {{SITE}}/ar/products/clarity-serum |
 
 ## B1c · Browse recovery · product spotlight (cleanser)
 
@@ -373,21 +378,23 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Still deciding on Daily Reset Cleanser? | عايزة تعرفي أكتر عن غسول ديلي ريست؟ |
-| Preview | Clean skin. Not that tight, stripped feeling. | بشرة نضيفة ومنتعشة، من غير إحساس الشد. |
-| spotlight · eyebrow | 01 · Cleanse | 01 · تنظيف |
-| spotlight · title | Still deciding on Daily Reset Cleanser? | عايزة تعرفي أكتر عن غسول ديلي ريست؟ |
-| spotlight · lead | Fresh, clean skin. Comfortable after every wash. | بشرة نضيفة ومنتعشة، ومرتاحة بعد كل غسلة. |
-| spotlight · chips[0] | Non-stripping | لا يجرّد البشرة |
+| Subject | Fresh skin. Without the tight feeling. | بشرة نضيفة ومنتعشة، من غير إحساس الشد. |
+| Preview | Daily Reset Cleanser: how it feels, and how to use it. | غسول ديلي ريست: إحساسه على البشرة، وطريقة استخدامه. |
+| spotlight · eyebrow | Daily Reset Cleanser | غسول ديلي ريست |
+| spotlight · title | Fresh skin. Without the tight feeling. | بشرة نضيفة ومنتعشة، من غير إحساس الشد. |
+| spotlight · lead | A gel cleanser that washes off oil and the day, and keeps your skin hydrated. | جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك. |
+| spotlight · chips[0] | Non-stripping | من غير إحساس بالجفاف أو الشد |
 | spotlight · chips[1] | Soap-free | خالٍ من الصابون |
 | spotlight · chips[2] | Non-comedogenic | لا يسد المسام |
-| spotlight · button | See Daily Reset Cleanser | شوفي التفاصيل |
+| spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
-| faq · items[0][1] | A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling. | غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس الشدّ. |
+| faq · items[0][1] | A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling. | غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس بالجفاف أو الشد. |
 | faq · items[1][0] | How to use it | طريقة الاستخدام |
 | faq · items[1][1] | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
 | text · p | Not sure where it fits in your routine? Answer three quick questions to find your starting point. | مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي. |
 | text · link | Find your routine | اكتشفي روتينك |
+| text · link2 | Shop Daily Reset Cleanser · EGP 399 | تسوّقي غسول ديلي ريست · 399 ج.م |
+| text · link2Href | {{SITE}}/products/daily-reset-cleanser | {{SITE}}/ar/products/daily-reset-cleanser |
 
 ## B1m · Browse recovery · product spotlight (moisturizer)
 
@@ -395,21 +402,23 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Still deciding on Daily Barrier Moisturizing Cream? | عايزة تعرفي أكتر عن كريم ديلي باريير المرطّب؟ |
-| Preview | Your skin needs moisture. Not the extra weight. | بشرتك محتاجة ترطيب، مش إحساس تقيل. |
-| spotlight · eyebrow | 03 · Moisturize | 03 · ترطيب |
-| spotlight · title | Still deciding on Daily Barrier Moisturizing Cream? | عايزة تعرفي أكتر عن كريم ديلي باريير المرطّب؟ |
+| Subject | Hydration without the heavy feel. | ترطيب من غير إحساس تقيل. |
+| Preview | Daily Barrier Moisturizing Cream: how it feels, and how to use it. | كريم ديلي باريير المرطّب: إحساسه على البشرة، وطريقة استخدامه. |
+| spotlight · eyebrow | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| spotlight · title | Hydration without the heavy feel. | ترطيب من غير إحساس تقيل. |
 | spotlight · lead | Hydrates, supports your skin barrier and feels light. | بيرطّب، وبيدعم حاجز بشرتك، وخفيف على البشرة. |
 | spotlight · chips[0] | Oil-control | يتحكم في الدهون |
 | spotlight · chips[1] | Non-comedogenic | لا يسد المسام |
 | spotlight · chips[2] | Fragrance-free | خالٍ من العطور |
-| spotlight · button | See Daily Barrier Moisturizing Cream | شوفي التفاصيل |
+| spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
 | faq · items[0][1] | A lightweight cream with Ceramides, Niacinamide and Zinc PCA: hydration without the extra weight. | كريم خفيف فيه سيراميدات ونياسيناميد وزنك PCA: ترطيب من غير إحساس تقيل. |
 | faq · items[1][0] | How to use it | طريقة الاستخدام |
 | faq · items[1][1] | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
 | text · p | Not sure where it fits in your routine? Answer three quick questions to find your starting point. | مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي. |
 | text · link | Find your routine | اكتشفي روتينك |
+| text · link2 | Shop Daily Barrier Moisturizing Cream · EGP 449 | تسوّقي كريم ديلي باريير المرطّب · 449 ج.م |
+| text · link2Href | {{SITE}}/products/daily-barrier-moisturizing-cream | {{SITE}}/ar/products/daily-barrier-moisturizing-cream |
 
 ## B1d · Browse recovery · product spotlight (sunscreen)
 
@@ -417,10 +426,10 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Still deciding on Daily Defense Sunscreen SPF 50+? | عايزة تعرفي أكتر عن واقي الشمس ديلي ديفنس ⁦SPF 50+⁩؟ |
-| Preview | Sun protection without the sunscreen feeling. | حماية من الشمس من غير الإحساس التقيل. |
-| spotlight · eyebrow | 04 · Protect | 04 · حماية |
-| spotlight · title | Still deciding on Daily Defense Sunscreen SPF 50+? | عايزة تعرفي أكتر عن واقي الشمس ديلي ديفنس ⁦SPF 50+⁩؟ |
+| Subject | High protection. Light on skin. | حماية عالية، خفيفة على بشرتك. |
+| Preview | Daily Defense Sunscreen SPF 50+: how it feels, and how to use it. | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩: إحساسه على البشرة، وطريقة استخدامه. |
+| spotlight · eyebrow | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
+| spotlight · title | High protection. Light on skin. | حماية عالية، خفيفة على بشرتك. |
 | spotlight · lead | Lightweight, fast-absorbing SPF with an invisible finish. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. |
 | spotlight · stats[0][0] | SPF 50+ | SPF 50+ |
 | spotlight · stats[0][1] | Broad-spectrum | حماية واسعة الطيف |
@@ -429,13 +438,15 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | spotlight · chips[0] | Hydrating | مرطّب |
 | spotlight · chips[1] | No white cast | بدون أثر أبيض |
 | spotlight · chips[2] | Non-greasy | غير دهني |
-| spotlight · button | See Daily Defense Sunscreen | شوفي التفاصيل |
+| spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
 | faq · items[0][1] | Lightweight and fast-absorbing, with an invisible finish. The last step every morning. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. آخر خطوة كل صبح. |
 | faq · items[1][0] | How to use it | طريقة الاستخدام |
 | faq · items[1][1] | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
 | text · p | Not sure where it fits in your routine? Answer three quick questions to find your starting point. | مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي. |
 | text · link | Find your routine | اكتشفي روتينك |
+| text · link2 | Shop Daily Defense Sunscreen · EGP 499 | تسوّقي واقي الشمس ديلي ديفنس · 499 ج.م |
+| text · link2Href | {{SITE}}/products/daily-defense-sunscreen-spf-50 | {{SITE}}/ar/products/daily-defense-sunscreen-spf-50 |
 
 ## X1 · A step to complement your routine
 
@@ -457,18 +468,18 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Variant | English | Arabic |
 |---|---|---|
-| Serum or cleanser, no sunscreen | Daily Defense SPF 50+ (as designed) | ديلي ديفنس ⁦SPF 50+⁩ (زي التصميم) |
+| Serum or cleanser, no sunscreen | Daily Defense Sunscreen SPF 50+ (as designed) | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ (زي التصميم) |
 | Serum, no moisturizer | Cream: “Already have a moisturizer you like? Keep it. If you want hydration without the heavy feel, this is ours.” | الكريم: «عندك مرطّب بتحبيه؟ خليكي عليه. ولو عايزة ترطيب من غير إحساس تقيل، ده بتاعنا.» |
 | Sunscreen only | Serum: “If excess oil or dark spots are on your mind, this is the step we made for them.” | السيروم: «لو الدهون الزايدة أو التصبغات شاغلينك، دي الخطوة اللي عملناها ليهم.» |
 | Owns all four | Not sent | مش بيتبعت |
 
-## P1 · Getting started · Full Ritual
+## P1 · Getting started · all four steps (Full Ritual, or all four bought)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. One version per product or set.
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | How to start with your Full Ritual | إزاي تبدئي الروتين الكامل |
+| Subject | Getting started with your full routine | إزاي تبدئي روتينك الكامل |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
 | head · eyebrow | Your order has arrived | طلبك وصل |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
@@ -502,13 +513,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. One ve
 | steps · rows[3].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
-## P1s · Getting started · Clarity Serum only
+## P1s · Getting started · Clarity Serum (or Serum Stock-Up)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. One version per product or set.
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | How to start with your Clarity Serum | إزاي تبدئي سيروم كلاريتي |
+| Subject | Getting started with your Clarity Serum | إزاي تستخدمي سيروم كلاريتي |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
 | head · eyebrow | Your order has arrived | طلبك وصل |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
@@ -527,10 +538,296 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. One ve
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
-| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Clarity Serum is in bold; the grey steps are the ones you already use. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. سيروم كلاريتي مكتوب بالأسود، والخطوات الرمادي هي اللي بتستخدميها من روتينك. |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Clarity Serum is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. سيروم كلاريتي هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
 | steps · h | How to use it | طريقة الاستخدام |
 | steps · rows[0].label | Treat | عناية |
 | steps · rows[0].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[0].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
 | steps · rows[0].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1c · Getting started · Daily Reset Cleanser
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your Daily Reset Cleanser | إزاي تستخدمي غسول ديلي ريست |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[0].steps[1][1] | Treat | عناية |
+| ampm2 · cols[0].steps[1][2] | other | other |
+| ampm2 · cols[0].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[0].steps[2][2] | other | other |
+| ampm2 · cols[0].steps[3][1] | Protect | حماية |
+| ampm2 · cols[0].steps[3][2] | other | other |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[1].steps[1][1] | Treat | عناية |
+| ampm2 · cols[1].steps[1][2] | other | other |
+| ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
+| steps · h | How to use it | طريقة الاستخدام |
+| steps · rows[0].label | Cleanse | تنظيف |
+| steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
+| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1m · Getting started · Daily Barrier Moisturizing Cream
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your Daily Barrier Moisturizing Cream | إزاي تستخدمي كريم ديلي باريير المرطّب |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[0].steps[0][2] | other | other |
+| ampm2 · cols[0].steps[1][1] | Treat | عناية |
+| ampm2 · cols[0].steps[1][2] | other | other |
+| ampm2 · cols[0].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · cols[0].steps[3][1] | Protect | حماية |
+| ampm2 · cols[0].steps[3][2] | other | other |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[1].steps[0][2] | other | other |
+| ampm2 · cols[1].steps[1][1] | Treat | عناية |
+| ampm2 · cols[1].steps[1][2] | other | other |
+| ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Barrier Moisturizing Cream is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. كريم ديلي باريير المرطّب هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
+| steps · h | How to use it | طريقة الاستخدام |
+| steps · rows[0].label | Moisturize | ترطيب |
+| steps · rows[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| steps · rows[0].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
+| steps · rows[0].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1d · Getting started · Daily Defense Sunscreen (or SPF Stock-Up)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your Daily Defense Sunscreen | إزاي تستخدمي واقي الشمس ديلي ديفنس |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[0].steps[0][2] | other | other |
+| ampm2 · cols[0].steps[1][1] | Treat | عناية |
+| ampm2 · cols[0].steps[1][2] | other | other |
+| ampm2 · cols[0].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[0].steps[2][2] | other | other |
+| ampm2 · cols[0].steps[3][1] | Daily Defense Sunscreen | واقي الشمس ديلي ديفنس |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[1].steps[0][2] | other | other |
+| ampm2 · cols[1].steps[1][1] | Treat | عناية |
+| ampm2 · cols[1].steps[1][2] | other | other |
+| ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Defense Sunscreen is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. واقي الشمس ديلي ديفنس هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
+| steps · h | How to use it | طريقة الاستخدام |
+| steps · rows[0].label | Protect | حماية |
+| steps · rows[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
+| steps · rows[0].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
+| steps · rows[0].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1-core · Getting started · cleanser + serum (The Core Duo)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your routine | إزاي تبدئي روتينك |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[0].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[0].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[0].steps[2][2] | other | other |
+| ampm2 · cols[0].steps[3][1] | Protect | حماية |
+| ampm2 · cols[0].steps[3][2] | other | other |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser and Clarity Serum are highlighted. The other steps show where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست وسيروم كلاريتي هما الخطوات المميزة هنا، وباقي الخطوات بتوضح مكانهم في روتين العناية ببشرتك. |
+| steps · h | How to use each one | طريقة استخدام كل منتج |
+| steps · rows[0].label | Cleanse | تنظيف |
+| steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
+| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[1].label | Treat | عناية |
+| steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
+| steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
+| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1-cpduo · Getting started · serum + sunscreen (Clear & Protect Duo)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your routine | إزاي تبدئي روتينك |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[0].steps[0][2] | other | other |
+| ampm2 · cols[0].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[0].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[0].steps[2][2] | other | other |
+| ampm2 · cols[0].steps[3][1] | Daily Defense Sunscreen | واقي الشمس ديلي ديفنس |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Cleanse | تنظيف |
+| ampm2 · cols[1].steps[0][2] | other | other |
+| ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Clarity Serum and Daily Defense Sunscreen are highlighted. The other steps show where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. سيروم كلاريتي وواقي الشمس ديلي ديفنس هما الخطوات المميزة هنا، وباقي الخطوات بتوضح مكانهم في روتين العناية ببشرتك. |
+| steps · h | How to use each one | طريقة استخدام كل منتج |
+| steps · rows[0].label | Treat | عناية |
+| steps · rows[0].name | Clarity Serum | سيروم كلاريتي |
+| steps · rows[0].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
+| steps · rows[0].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].label | Protect | حماية |
+| steps · rows[1].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
+| steps · rows[1].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
+| steps · rows[1].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1-trio · Getting started · cleanser + serum + sunscreen (Clear & Protect Trio)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your routine | إزاي تبدئي روتينك |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[0].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[0].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[0].steps[2][2] | other | other |
+| ampm2 · cols[0].steps[3][1] | Daily Defense Sunscreen | واقي الشمس ديلي ديفنس |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
+| ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser, Clarity Serum and Daily Defense Sunscreen are highlighted. The other step shows where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست، سيروم كلاريتي وواقي الشمس ديلي ديفنس هم الخطوات المميزة هنا، والخطوة الباقية بتوضح مكانهم في روتين العناية ببشرتك. |
+| steps · h | How to use each one | طريقة استخدام كل منتج |
+| steps · rows[0].label | Cleanse | تنظيف |
+| steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
+| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[1].label | Treat | عناية |
+| steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
+| steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
+| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[2].label | Protect | حماية |
+| steps · rows[2].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
+| steps · rows[2].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
+| steps · rows[2].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1-night · Getting started · cleanser + serum + cream (The Night Ritual)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your routine | إزاي تبدئي روتينك |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[0].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[0].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · cols[0].steps[3][1] | Protect | حماية |
+| ampm2 · cols[0].steps[3][2] | other | other |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser, Clarity Serum and Daily Barrier Moisturizing Cream are highlighted. The other step shows where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست، سيروم كلاريتي وكريم ديلي باريير المرطّب هم الخطوات المميزة هنا، والخطوة الباقية بتوضح مكانهم في روتين العناية ببشرتك. |
+| steps · h | How to use each one | طريقة استخدام كل منتج |
+| steps · rows[0].label | Cleanse | تنظيف |
+| steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
+| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[1].label | Treat | عناية |
+| steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
+| steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
+| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[2].label | Moisturize | ترطيب |
+| steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| steps · rows[2].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
+| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
+
+## P1-mix · Getting started · any other mix (no highlighting)
+
+Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Getting started with your routine | إزاي تبدئي روتينك |
+| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
+| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
+| head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
+| ampm2 · cols[0].label | Morning | الصبح |
+| ampm2 · cols[0].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[0].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[0].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · cols[0].steps[3][1] | Daily Defense Sunscreen | واقي الشمس ديلي ديفنس |
+| ampm2 · cols[1].label | Evening | بالليل |
+| ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
+| ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
+| ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Use the steps you have, in this order. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. استخدمي الخطوات اللي عندك، بالترتيب ده. |
+| steps · h | How to use each one | طريقة استخدام كل منتج |
+| steps · rows[0].label | Cleanse | تنظيف |
+| steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
+| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[1].label | Treat | عناية |
+| steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
+| steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
+| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[2].label | Moisturize | ترطيب |
+| steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| steps · rows[2].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
+| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[3].label | Protect | حماية |
+| steps · rows[3].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
+| steps · rows[3].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
+| steps · rows[3].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |

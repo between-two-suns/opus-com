@@ -20,17 +20,22 @@ Shopify admin → **Apps → Judge.me** → **Settings** (or **Emails / Requests
 | Colours | Button #20233A (navy) with white text · stars #E8A33D · text #20233A · background white | Matches the design |
 | Language | Arabic version for customers who shop in Arabic, if Judge.me offers it (check "Languages") | One language per customer |
 
-## Wording
+## Wording (owner's final brief, 3 Dec)
 | | English | Arabic |
 |---|---|---|
-| Subject | How is {product} working for you? | كانت تجربتك إيه مع {product}؟ |
-| Heading | We’d love your honest feedback. | يهمنا نعرف رأيك. |
-| Body | How has {product} been working for you? Your experience can help others decide whether it’s right for their routine. Whatever your experience, we’d love to hear it. | كانت تجربتك إيه مع {product}؟ رأيك ممكن يساعد غيرك يختار المنتج المناسب لروتينه. سواء تجربتك كانت إيجابية أو لأ، يهمنا نسمع منك. |
+| Subject | How’s your skin getting on with {product}? | تجربتك مع {product} عاملة إيه؟ |
+| Heading | How’s your skin getting on with {product}? | تجربتك مع {product} عاملة إيه؟ |
+| Body | We’d love to hear about your experience. Your honest feedback helps others find what’s right for their skin. | يهمنا نسمع رأيك. تجربتك بتساعد غيرك يختار اللي يناسب بشرته. |
+| Under the stars | Tap a star to share your experience. | اختاري تقييمك وشاركينا تجربتك. |
 | Button | Write a review | اكتبي رأيك |
-| Under the stars | Every rating opens the same review form. | كل التقييمات بتفتح نفس صفحة الرأي. |
+
+Grammar note for Arabic: «تجربتك مع … عاملة إيه؟» works for every product name, so one Arabic version covers all four
+products and the sets.
 
 ({product} = Judge.me's product-name field.)
 
 ## Check after setting it up
 Send yourself a test from Judge.me, open it on your phone in both languages, tap a low star and a high star: both
-must open the same review form. Send Claude a screenshot.
+must open the same review form, with the star you tapped already selected. Check that the product name in the subject
+is the one you ordered. Send Claude a screenshot of the email and of the form. (Our design preview cannot prove this:
+Judge.me builds the real email and the star links.)

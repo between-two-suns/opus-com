@@ -1,0 +1,719 @@
+{
+ "date": "2026-12-03",
+ "results": [
+  {
+   "file": "B1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1c.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1c.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1c.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1c.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1d.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1d.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1d.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1d.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1m.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1m.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "B1m.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "B1m.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "C1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "C1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "C1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "C1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K2.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K2.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K2.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K2.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K3.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K3.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "K3.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "K3.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-core.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-core.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-core.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-core.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-cpduo.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-cpduo.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-cpduo.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-cpduo.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-mix.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-mix.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-mix.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-mix.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-night.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-night.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-night.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-night.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-trio.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-trio.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1-trio.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1-trio.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1c.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1c.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1c.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1c.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1d.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1d.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1d.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1d.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1m.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1m.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1m.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1m.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1s.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1s.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P1s.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P1s.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P2.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P2.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "P2.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "P2.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "RV.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "RV.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "RV.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "RV.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "S1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "S1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "S1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "S1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W2.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W2.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W2.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W2.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W3.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W3.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W3.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W3.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W4.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W4.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "W4.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "W4.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "WB1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "WB1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "WB1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "WB1.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "WB2.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "WB2.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "WB2.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "WB2.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "X1.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "X1.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "X1.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "X1.en.html",
+   "width": 390,
+   "issues": []
+  }
+ ],
+ "links": [
+  {
+   "href": "/ar/products/clarity-serum",
+   "status": "200"
+  },
+  {
+   "href": "/ar/pages/routines",
+   "status": "200"
+  },
+  {
+   "href": "/products/clarity-serum",
+   "status": "200"
+  },
+  {
+   "href": "/pages/routines",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/daily-reset-cleanser",
+   "status": "200"
+  },
+  {
+   "href": "/products/daily-reset-cleanser",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/daily-defense-sunscreen-spf-50",
+   "status": "200"
+  },
+  {
+   "href": "/products/daily-defense-sunscreen-spf-50",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/daily-barrier-moisturizing-cream",
+   "status": "200"
+  },
+  {
+   "href": "/products/daily-barrier-moisturizing-cream",
+   "status": "200"
+  },
+  {
+   "href": "/ar/cart",
+   "status": "200"
+  },
+  {
+   "href": "/cart",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/spf-stock-up",
+   "status": "200"
+  },
+  {
+   "href": "/products/spf-stock-up",
+   "status": "200"
+  },
+  {
+   "href": "/ar/discount/WELCOME75?redirect=/ar/collections/all",
+   "status": "store-only (discount link, applies code then redirects)"
+  },
+  {
+   "href": "/discount/WELCOME75?redirect=/collections/all",
+   "status": "store-only (discount link, applies code then redirects)"
+  },
+  {
+   "href": "/ar/pages/about",
+   "status": "200"
+  },
+  {
+   "href": "/pages/about",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/the-clear-protect-trio",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/the-core-duo",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/clear-protect-duo",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/the-full-ritual",
+   "status": "200"
+  },
+  {
+   "href": "/ar/pages/sets",
+   "status": "200"
+  },
+  {
+   "href": "/products/the-clear-protect-trio",
+   "status": "200"
+  },
+  {
+   "href": "/products/the-core-duo",
+   "status": "200"
+  },
+  {
+   "href": "/products/clear-protect-duo",
+   "status": "200"
+  },
+  {
+   "href": "/products/the-full-ritual",
+   "status": "200"
+  },
+  {
+   "href": "/pages/sets",
+   "status": "200"
+  }
+ ]
+}

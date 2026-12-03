@@ -1,4 +1,4 @@
-# Email status (3 Dec 2026)
+# Email status (3 Dec 2026, after the final refinement round: see final-qa-2026-12-03.md)
 
 "Design" and "Copy" = finished and reviewed in previews. "Paste file" = ready in review/emails/paste/. "Inbox-tested" = seen in a real inbox (Gmail / Apple Mail) after sending from Shopify. Nothing is switched on.
 
@@ -12,7 +12,7 @@
 | K1–K3 | Checkout reminders | ✅ | ✅ | ✅ | ⬜ | Shopify dynamic checkout section + link |
 | B1, B1c, B1m, B1d | Product spotlight ×4 | ✅ | ✅ | ✅ | ⬜ | Browse automation (phase 2) |
 | X1 | Complement | ✅ | ✅ | ✅ | ⬜ | Delivery events (courier) |
-| P1 / P1s (+ variants) | How to start | ✅ (Full Ritual + serum-only shown) | ✅ | ✅ | ⬜ | Delivery events; one version per product/set via Flow |
+| P1 ×10 | How to start | ✅ (all 10 versions built; P1, P1s, P1-night, P1-mix shown) | ✅ | ✅ | ⬜ | Delivery events; Flow picks the version (final-qa §4) |
 | P2 | Check-in | ✅ | ✅ | ✅ | ⬜ | Delivery events |
 | RV | Review request | ✅ style guide | ✅ | — (Judge.me sends it) | ⬜ | Judge.me settings (content/retention/judgeme-setup.md) |
 | R1, R2 | Restock | ✅ | ✅ | ✅ | ⬜ | Delivery events; restock dates in Flow |
