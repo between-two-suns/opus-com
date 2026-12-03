@@ -29,6 +29,7 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 17 | Rollback reference noted: Version 1.1 theme stays unpublished; restore files in review/ (backups) | 🤖 | ✅ |
 | 15b | Turn the Judge.me app embed off until real reviews exist (speed; review/launch/speed-2026-12-02.md) | 👤 | ⬜ |
 | 15c | Retention emails: approve designs (review/emails/sheets), brand settings, Welcome + Checkout + Bag automations built from content/retention/lifecycle-plan.md §5 (EN + AR) | 👤 (🤖 step list + checks) | ⬜ before launch |
+| 15c3 | **Photo rework (owner action point, 3 Dec):** owner may reshoot/replace site and email photos. Emails use their own named photo files (bts-email-*.jpg) with fixed shapes, so a new photo = Files → open the file → Replace; every email using it updates, no redesign. Shot list: review/emails/photo-plan.md | 👤 | ⬜ open |
 | 15c2 | Connect betweentwosuns.co, authenticate the sender (DNS), DMARC | 👤 | ⬜ before any marketing email |
 | 15d | Order cancelled + Refund emails (EN + AR, InstaPay): built in notifications/, owner installs | 🤖 ✅ built · 👤 install | ⬜ install |
 | 15f | WELCOME75 first-order only (done 2 Dec): test with a new email (works) and an existing customer (refused) | 👤 test order | ⬜ |
