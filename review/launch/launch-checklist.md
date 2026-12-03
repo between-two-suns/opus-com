@@ -36,6 +36,31 @@ Version to publish: **BTS Store — Version 1.2 (new copy)**, theme 168818671874
 | 15e | Analytics: Google & YouTube + Facebook & Instagram apps (free, by Shopify); 🤖 checks purchase events with the test order | 👤 + 🤖 | ⬜ |
 | 18 | Owner approves publishing | 👤 | ⬜ |
 
+Email items 15c–15f are now tracked in section D (one list for the whole email system).
+
+## D. Email system (owner's approval brief, 3 Dec; detail in review/emails/implementation-matrix.md)
+
+Phase 1 can go live only when every line here is ✅. Nothing is switched on until the owner approves.
+
+| | Item | Who | Status |
+|---|---|---|---|
+| D1 | Courier chosen; it confirms whether it updates Shopify tracking with Delivered / Refused / Returned (app or API) | 👤 | ⬜ **blocks P1, P2, X1, restock** |
+| D2 | Until then, ops rules: mark COD orders paid on the day the courier confirms collection; tag prepaid orders `delivered`; cancel refused orders within 14 days of fulfilment | 👤 ops | ⬜ |
+| D3 | Shipping rates and free-delivery threshold (EGP 1,200) in Shopify; emails and site already say 1,200 | 👤 | ⬜ (same as A4) |
+| D4 | Connect betweentwosuns.co, authenticate the sender (SPF, DKIM), add DMARC; sender hello@betweentwosuns.co | 👤 (🤖 gives the records) | ⬜ |
+| D5 | Business address for email footers (Shopify Settings → Store details); required in marketing emails | 👤 | ⬜ |
+| D6 | Order emails EN pasted, AR translations re-registered (new versions), cancelled + refund installed | 👤 EN · 🤖 AR | ⬜ |
+| D7 | Real inbox tests: Gmail (web, Android, iPhone), Outlook (Windows, web), Apple Mail (iPhone, Mac); light and dark; images off; EN and AR | 👤 sends · 🤖 reviews screenshots | ⬜ |
+| D8 | WELCOME75 test: new email → applies on a EGP 800+ order; existing customer → refused; Stock-Up only → refused | 👤 | ⬜ |
+| D9 | COD checkout recovery test: start a checkout, leave it → K1 arrives; start another and finish with COD → no reminder | 👤 | ⬜ |
+| D10 | Judge.me free-plan setup and its 6 tests (content/retention/judgeme-setup.md) | 👤 | ⬜ |
+| D11 | Language routing: sign up and order from /ar → Arabic emails; from English → English | 👤 + 🤖 | ⬜ |
+| D12 | Unsubscribe and consent: unsubscribe link works and stops all marketing; order emails still arrive; checkout consent box unticked by default | 👤 + 🤖 | ⬜ |
+| D13 | Prices in emails: emails show fixed prices (B1×4, W3, R1, R2). They match the store on 3 Dec. Process: any price change → Claude compares, rebuilds and gives new paste files before the change goes live | 🤖 | ✅ process set · ⬜ re-check before activation |
+| D14 | Duplicate and frequency control: customer fields created, each flow's conditions set, demonstration test (matrix §4) | 🤖 builds · 👤 approves | ⬜ |
+| D15 | Analytics: link tags present on a test email; the click shows in Shopify Analytics with the right campaign; purchase attributed | 🤖 | ⬜ |
+| D16 | Owner approves each flow before it is switched on (Phase 1 first) | 👤 | ⬜ |
+
 ## B. Launch day
 
 | | Item | Who |

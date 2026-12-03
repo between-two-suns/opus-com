@@ -32,7 +32,7 @@ for (const f of files) {
           const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
           const textH = a.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
           if (textH > lh * 1.5) issues.push(`button on two lines: "${a.textContent.trim()}"`);
-          if (a.getBoundingClientRect().height < 40) issues.push(`button under 40px tall: "${a.textContent.trim()}"`);
+          if (a.getBoundingClientRect().height < 44) issues.push(`button under 44px tall: "${a.textContent.trim()}"`);
           if (a.getBoundingClientRect().right > window.innerWidth + 1 || a.getBoundingClientRect().left < -1) issues.push(`button cut off: "${a.textContent.trim()}"`);
         }
       }

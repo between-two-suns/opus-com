@@ -110,14 +110,14 @@ const SETOF = { 'c,s,m,d': 'full', 'c,s,d': 'trio', 'c,s,m': 'night', 's,d': 'cp
 const SETPHOTO = { full: 'set-full-ritual', trio: 'set-clear-protect-trio', night: 'set-night-ritual', cpduo: 'set-clear-protect-duo', core: 'set-core-duo' };
 const getStarted = (id, mine, label) => ({
   id, name: `Getting started · ${label}`, family: 'C routine',
-  when: 'Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.',
+  when: 'The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.',
   copy: {
-    en: { subject: mine.length === 4 ? 'Getting started with your full routine' : mine.length === 1 ? `Getting started with your ${short(COPY.en.name[mine[0]])}` : 'Getting started with your routine', preview: 'Morning and evening, in the right order.' },
-    ar: { subject: mine.length === 4 ? 'إزاي تبدئي روتينك الكامل' : mine.length === 1 ? `إزاي تستخدمي ${short(COPY.ar.name[mine[0]])}` : 'إزاي تبدئي روتينك', preview: 'الصبح وبالليل، بالترتيب الصح.' },
+    en: { subject: mine.length === 4 ? 'Getting started with your full routine' : mine.length === 1 ? `Getting started with your ${short(COPY.en.name[mine[0]])}` : 'Getting started with your routine', preview: mine.join() === 'd' ? 'Apply it last every morning, and reapply during the day.' : 'Morning and evening, in the right order.' },
+    ar: { subject: mine.length === 4 ? 'إزاي تبدئي روتينك الكامل' : mine.length === 1 ? `إزاي تستخدمي ${short(COPY.ar.name[mine[0]])}` : 'إزاي تبدئي روتينك', preview: mine.join() === 'd' ? 'حطّيه آخر خطوة كل صبح، وجدّديه خلال اليوم.' : 'الصبح وبالليل، بالترتيب الصح.' },
   },
   modules: (lang, c) => {
     const all = mine.length === 0; // fallback: no highlighting, no "yours"
-    const st = (k) => [STEPN[k], all || mine.includes(k) ? short(c.name[k]) : c.step['s' + STEPN[k]], all || mine.includes(k) ? '' : 'other'];
+    const st = (k) => [STEPN[k], all || mine.includes(k) ? short(c.name[k]) : c.step['s' + STEPN[k]], all || mine.includes(k) ? '' : 'other', !all && mine.length < 4 && mine.includes(k)]; // [step, name, 'other', in her order]
     const set = SETOF[mine.join(',')];
     const names = mine.map((k) => short(c.name[k]));
     const others = 4 - mine.length;
@@ -134,11 +134,11 @@ const getStarted = (id, mine, label) => ({
     const rows = all ? ['c', 's', 'm', 'd'] : mine;
     return [
       ...(hero ? [{ type: 'photo', src: E(hero), inset: true, pad: 8, alt: set ? c.sets[set] : c.name[mine[0]] }] : []),
-      { type: 'head', pad: hero ? 24 : 28, eyebrow: tx(lang, 'Your order has arrived', 'طلبك وصل'), rule: '#7DB993', size: 40, title: tx(lang, 'Let’s start your routine.', 'خلّينا نبدأ روتينك.'),
+      { type: 'head', pad: hero ? 24 : 28, eyebrow: tx(lang, 'Your routine guide', 'دليل روتينك'), rule: '#7DB993', size: 40, title: tx(lang, 'Let’s start your routine.', 'خلّينا نبدأ روتينك.'),
         lead: tx(lang, 'Keep this email to come back to how to use your products, morning and evening.', 'احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل.') },
-      { type: 'ampm2', cols, note: tx(lang, 'Sunscreen goes on last every morning. Reapply every 2 hours.', 'واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين.') + legend },
+      { type: 'ampm2', cols, yours: tx(lang, 'Yours', 'عندك'), note: tx(lang, 'Sunscreen goes on last every morning. Reapply every 2 hours.', 'واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين.') + legend },
       { type: 'steps', pad: 24, h: rows.length === 1 ? tx(lang, 'How to use it', 'طريقة الاستخدام') : tx(lang, 'How to use each one', 'طريقة استخدام كل منتج'), rows: stepRows(c, rows, 'how', true) },
-      { type: 'text', p: tx(lang, 'New to a product? Introduce one at a time, and patch test first if your skin is sensitive.', 'أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة.'), muted: true, size: 14 },
+      { type: 'text', p: tx(lang, 'New to a product? Introduce one at a time, and patch test first if your skin is sensitive.', 'أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة.'), muted: true, size: 15 },
       ...foot(c),
     ];
   },
@@ -188,7 +188,7 @@ export const EMAILS = [
     ],
   },
   {
-    id: 'P2', name: 'Check-in', family: 'A editorial', when: '10 days after verified delivery.',
+    id: 'P2', name: 'Check-in', family: 'A editorial', when: 'Day 7 after verified delivery (testing assumption, owner 3 Dec).',
     copy: { en: { subject: 'How’s your skin feeling?', preview: 'A quick check-in, and help if you need it.' }, ar: { subject: 'بشرتك عاملة إيه؟', preview: 'سؤال سريع، ومساعدة لو محتاجاها.' } },
     modules: (lang, c) => [
       { type: 'photo', src: E('checkin-hero'), inset: true, pad: 8, alt: '' },
@@ -198,11 +198,11 @@ export const EMAILS = [
     ],
   },
   {
-    id: 'RV', name: 'Review request · style guide for Judge.me', family: 'A editorial', when: 'Sent by Judge.me (owner, 3 Dec), after verified delivery; one email per order. Copy, colours and layout to enter in Judge.me’s review-request settings.',
+    id: 'RV', name: 'Review request · style guide for Judge.me', family: 'A editorial', when: 'Sent by Judge.me, free plan (owner, 3 Dec): target 14 days after delivery. The free plan can only time from fulfilment, so it is set to fulfilment + 18 days (courier transit 1–5 days). One email per order, no reminder (reminders are paid). This design is the style reference; on the free plan only the body text and global styling can be edited.',
     copy: { en: { subject: 'How’s your skin getting on with Clarity Serum?', preview: 'Your honest feedback helps others find what’s right for their skin.' }, ar: { subject: 'تجربتك مع سيروم كلاريتي عاملة إيه؟', preview: 'تجربتك بتساعد غيرك يختار اللي يناسب بشرته.' } },
     modules: (lang, c) => [
       { type: 'product', pad: 24, step: 2, src: E('serum-studio'), tag: c.step.s2, name: c.name.s },
-      { type: 'head', pad: 24, title: tx(lang, `How’s your skin getting on with ${c.name.s}?`, `تجربتك مع ${c.name.s} عاملة إيه؟`), size: 38,
+      { type: 'head', pad: 24, title: tx(lang, `How’s ${short(c.name.s)} working for you?`, `${short(c.name.s)} عامل معاكي إيه؟`), size: 34,
         lead: tx(lang, 'We’d love to hear about your experience. Your honest feedback helps others find what’s right for their skin.', 'يهمنا نسمع رأيك. تجربتك بتساعد غيرك يختار اللي يناسب بشرته.') },
       { type: 'rating', href: '#', note: tx(lang, 'Tap a star to share your experience.', 'اختاري تقييمك وشاركينا تجربتك.') },
       { type: 'text', center: true, p: '', button: tx(lang, 'Write a review', 'اكتبي رأيك') },
@@ -242,7 +242,7 @@ export const EMAILS = [
         { src: E('set-clear-protect-duo'), tag: tx(lang, 'Dark spots & sun', 'للتصبغات والشمس'), name: c.sets.cpduo, line: c.setLine('clear-protect-duo'), price: c.price.cpduo, save: c.save(49), cta: c.shop, href: U(lang, '/products/clear-protect-duo') },
         { src: E('set-full-ritual'), tag: tx(lang, 'The whole routine', 'الروتين كله'), name: c.sets.full, line: c.setLine('the-full-ritual'), price: c.price.full, save: c.save(147), cta: c.shop, href: U(lang, '/products/the-full-ritual') },
       ] },
-      { type: 'text', pad: 20, p: tx(lang, 'Free delivery in Cairo & Giza on orders of EGP 1,200 or more, after discounts.', 'التوصيل مجاني للقاهرة والجيزة للطلبات من 1,200 ج.م أو أكتر بعد الخصم.'), muted: true, size: 14, link: c.sets_, linkHref: U(lang, '/pages/sets') },
+      { type: 'text', pad: 20, p: tx(lang, 'Free delivery in Cairo & Giza on orders of EGP 1,200 or more, after discounts.', 'التوصيل مجاني للقاهرة والجيزة للطلبات من 1,200 ج.م أو أكتر بعد الخصم.'), muted: true, size: 15, link: c.sets_, linkHref: U(lang, '/pages/sets') },
       ...foot(c),
     ],
     variants: [
@@ -341,7 +341,7 @@ export const EMAILS = [
   // ═════════ B · PRODUCT SPOTLIGHT (one per product) ═════════
   spotlight('s', 'B1'), spotlight('c', 'B1c'), spotlight('m', 'B1m'), spotlight('d', 'B1d'),
   {
-    id: 'X1', name: 'A step to complement your routine', family: 'B product', when: '14 days after verified delivery, if her orders don’t include a step. One recommendation by what she bought (variants).',
+    id: 'X1', name: 'A step to complement your routine', family: 'B product', when: '21 days after verified delivery (testing assumption, owner 3 Dec), if her orders don’t include a step. One recommendation by what she bought (variants).',
     copy: { en: { subject: 'A step to complement your routine', preview: 'Made to work with what you already use.' }, ar: { subject: 'خطوة تكمّل روتينك', preview: 'معمولة تشتغل مع اللي بتستخدميه.' } },
     modules: (lang, c) => [
       { type: 'spotlight', step: 4, src: E('complement-sunscreen'), alt: tx(lang, 'Sunscreen on the face in the sun', 'واقي شمس على الوش في الشمس'), eyebrow: tx(lang, 'For your routine', 'لروتينك'), title: tx(lang, 'A step to complement your routine.', 'خطوة تكمّل روتينك.'),

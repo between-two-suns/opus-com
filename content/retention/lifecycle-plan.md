@@ -4,6 +4,10 @@ Version 2, 2 December 2026, written after the owner's brief "Retention, conversi
 optimization". Replaces `retention-plan.md` (kept for history). Email copy: `email-copy.md` (generated from
 `tools/email/emails.mjs`). Designs: `review/emails/`. Nothing here is switched on; nothing has been sent to customers.
 
+> **3 Dec 2026 (v3, owner's approval brief):** timings, launch phases, Judge.me (free plan), delivery/COD rules,
+> replenishment data, analytics and the per-flow status now live in **`review/emails/implementation-matrix.md`**, which
+> wins where the two differ. §3.2's frequency rule is unchanged, but the matrix shows what can and can't enforce it.
+
 **Status words used below:** Planned · Designed · Built (exists in the store or theme, not live) · Tested · Approved
 (owner) · Blocked (waiting on something named) · Deferred (later phase).
 
@@ -117,14 +121,14 @@ Restock due (each product) · Quiet 180 days.
 |---|---|---|---|---|---|
 | Welcome | W1 now · W2 day 2 · W3 day 5 · W4 day 9 | Signs up (email consent) | Messaging "Welcome" template | Before launch | Designed (W1–W3), copy W4 |
 | Checkout recovery | K1 1 h · K2 24 h · K3 72 h | Abandoned checkout | Messaging "Abandoned checkout" | Before launch | Designed (K1), copy K2–K3 |
-| Bag recovery | C1 2 h | Abandoned cart (subscribers) | Messaging "Abandoned cart" | Before launch | Copy |
-| Browse recovery | B1 4 h, per product | Viewed product (subscribers) | Messaging "Abandoned product browse" | After first deliveries | Designed |
-| Getting started | P1 delivery day · P2 day 10 | Verified delivery | Custom Flow + Messaging | After first deliveries | Designed (P1 Full Ritual), 6 variants |
-| Complement | X1 day 14 | Verified delivery, missing step | Custom Flow | After first deliveries | Copy + 4 variants |
-| Review request | RV by product | Verified delivery | Judge.me | After ~10 deliveries | Designed |
-| Restock | R1 on due date · R2 +7 days | `bts.due_*` = today | Custom Flow (daily) | After first deliveries | Designed (R1 sunscreen), 4 variants |
-| Win-back | WB1 first-timer · WB2 repeat | Product window + 30 days | Custom Flow | After 3 months | Copy |
-| List care | S1 | No clicks/orders/visits 180 days | Custom Flow | After 6 months | Copy |
+| Bag recovery | C1 2 h | Abandoned cart (subscribers) | Messaging "Abandoned cart" | Phase 2 | Copy |
+| Browse recovery | B1 4 h, per product | Viewed product (subscribers) | Messaging "Abandoned product browse" | Phase 2 | Designed |
+| Getting started | P1 next morning · P2 day 7 | Verified delivery | Custom Flow + Messaging | Phase 1 | Designed, 10 versions |
+| Complement | X1 day 21 | Verified delivery, missing step | Custom Flow | Phase 2 | Copy + 4 variants |
+| Review request | RV, target day 14 after delivery (free plan: fulfilment + 18 days) | Fulfilled (free plan) | Judge.me free | Phase 1 | Designed; settings sheet ready |
+| Restock | R1 on estimated due date · R2 +7 days | `bts.due_*` = today | Custom Flow (daily) | Phase 2 | Designed (R1 sunscreen), 4 variants |
+| Win-back | WB1 first-timer · WB2 repeat | Product window + 30 days | Custom Flow | Phase 3 | Copy |
+| List care | S1 | No clicks/orders/visits 180 days | Custom Flow | Phase 3 | Copy |
 
 **Personalisation by product.** P1, B1, X1 and R1 have one version per product (and per set for P1). In Shopify
 Messaging this is done with one email per variant, chosen by a Flow condition on what she bought. If Messaging's own
