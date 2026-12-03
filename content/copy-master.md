@@ -4,6 +4,8 @@ The copy source of truth for the site (DECISIONS 294). Supplied by the owner on 
 Edit copy here first, then in the theme locales.
 
 ## Owner decisions applied (2026-11-17)
+
+- **2026-12-03 (owner):** Arabic "Climate-adapted skincare" = «عناية ببشرتك تناسب جوّنا» everywhere (hero eyebrow, announcement, password page, Climate page title); About heading «روتين بسيط، مش رف مليان منتجات.» (was «روتين، مش دولاب مليان.»). Serum line "Controls oil, hydrates and evens out your skin tone." stays (pack wording).
 - **Feminine Egyptian Arabic everywhere** (replaces the earlier gender-neutral rule). Includes the Arabic emails.
 - **Latin digits and ج.م** in Arabic, matching the bag and checkout (the master's Arabic-Indic digits and "جنيه" were converted below).
 - **5% Niacinamide + 3% Tranexamic Acid** is approved for the site (replaces the no-percentages-off-pack rule for the serum).
@@ -1967,7 +1969,7 @@ A routine, not a cabinet.
 
 Brand philosophy — AR
 
-روتين، مش دولاب مليان منتجات.
+روتين بسيط، مش رف مليان منتجات.
 
 Supporting copy — EN
 
