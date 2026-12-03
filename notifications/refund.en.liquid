@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">
-<title>Your refund has been issued</title>
+<title>Refund issued</title>
 <style>:root{color-scheme:light only;supported-color-schemes:light only} @media (max-width:620px){ .bts-wrap{width:100%!important} .bts-title{font-size:44px!important} }</style>
 </head>
 <body style="margin:0;padding:0;background:#ffffff">
@@ -13,10 +13,10 @@
 <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td height="6" style="height:6px;line-height:6px;font-size:0;background:#7DB993">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#89C3C8">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#D7A6DA">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#FFA37B">&nbsp;</td></tr></table></td></tr>
 <tr><td align="center" style="padding:36px 24px 8px">{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url }}" width="{{ shop.email_logo_width | default: 120 }}" alt="{{ shop.name }}" style="display:block;height:auto;border:0">{% else %}<span style="font-family:Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;font-size:28px;font-weight:800;letter-spacing:.02em;line-height:.9;color:#20233A;text-transform:uppercase">Between<br>Two Suns</span>{% endif %}</td></tr>
 <tr><td class="bts-pad" style="padding:28px 24px 0">
-  <h1 class="bts-title" style="margin:0;font-family:Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;font-size:54px;line-height:.95;font-weight:700;letter-spacing:0;text-transform:uppercase;color:#20233A">Your refund has been issued</h1>
+  <h1 style="margin:0;font-family:Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;font-size:38px;line-height:.95;font-weight:700;letter-spacing:0;text-transform:uppercase;color:#20233A">Refund issued</h1>
   <p style="margin:16px 0 0;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:17px;line-height:1.55;color:#20233A">We’ve refunded EGP {{ amount | money_without_currency | remove: '.00' }} for order {{ order_name }}.</p>
   
-  <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:24px 0 0"><tr><td style="border-radius:999px;background:#20233A"><a href="{{ shop.url }}" style="display:inline-block;padding:15px 28px;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">Shop again</a></td></tr></table>
+  <p style="margin:18px 0 0;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#20233A">Something not right? Reply to this email and we’ll sort it out.</p><p style="margin:12px 0 0;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:700"><a href="{{ order_status_url }}" style="color:#20233A;text-decoration:underline">View your order</a></p>
 </td></tr>
 {% assign bts_cash = false %}{% for tr in transactions %}{% assign g = tr.gateway | downcase %}{% if g contains 'cash' or g contains 'manual' or tr.manually_recorded_refund? %}{% assign bts_cash = true %}{% endif %}{% endfor %}{% if bts_cash %}<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:#F4F5F6;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#20233A">We sent it by InstaPay, or the method we agreed with you. It may take a little time to appear in your account.</p></td></tr>{% else %}<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:#F4F5F6;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#20233A">It’s been returned to your original payment method. Your bank or card provider may take a few business days to show it.</p></td></tr>{% endif %}
 <tr><td style="padding:28px 24px 0">
@@ -30,7 +30,7 @@
     {% endif %}{% endfor %}
   </table>
 </td></tr>
-<tr><td style="padding:32px 24px 0;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.6;color:#565A6D">Questions? Just reply to this email, or write to {{ shop.email }}.</td></tr>
+
 <tr><td style="padding:32px 24px 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid #E6E7EA"><tr><td style="padding-top:20px;font-family:Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:1.6;color:#565A6D"><strong style="color:#20233A">fresh skin. always.</strong><br>Between Two Suns · Made in Egypt</td></tr></table></td></tr>
 <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td height="6" style="height:6px;line-height:6px;font-size:0;background:#7DB993">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#89C3C8">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#D7A6DA">&nbsp;</td><td height="6" style="height:6px;line-height:6px;font-size:0;background:#FFA37B">&nbsp;</td></tr></table></td></tr>
 </table>

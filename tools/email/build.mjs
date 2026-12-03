@@ -1,10 +1,16 @@
-// Between Two Suns · marketing email design system (DECISIONS 430).
-// One source for the lifecycle emails: modules (below) + copy (emails.mjs) → HTML previews (EN + AR) and
-// phone/desktop screenshots in review/emails/, plus content/retention/email-copy.md (every subject, preview and line).
-// The modules map 1:1 to Shopify Messaging sections (header, image, text, button, product, discount, divider, columns,
-// footer); see content/retention/lifecycle-plan.md §8. Approved site lines are read from the theme locales, so the
-// emails can't drift from the website.
-// Usage (from tools/): node email/build.mjs [--shots]
+// Between Two Suns · lifecycle email design system v2 (DECISIONS 430, 436).
+// Copy + structure live in emails.mjs; this file holds the modules (email-safe HTML, inline styles, tables) and writes:
+//   review/emails/<id>.<lang>.html        previews (brand fonts embedded, as Apple Mail shows them)
+//   review/emails/paste/<id>.<lang>.txt   paste files for Shopify Email's "Custom Liquid" section (tested 3 Dec)
+//   content/retention/email-copy.md       every subject, preview and line, EN beside AR
+//   review/emails/shots/*.png             phone + desktop screenshots (with --shots)
+// Template families (owner's review §6.3): A editorial story · B product spotlight · C routine guide ·
+// D commerce/replenishment · E service (order emails live in tools/notifications/).
+// Photos: only approved photos, each in its own Shopify File "bts-email-<slot>.jpg" cut to a fixed shape
+// (hero 4:5, wide 3:2, product/set 1:1). To change a photo: Shopify admin → Content → Files → that file → Replace;
+// the URL stays the same, so every email using it updates (no re-paste).
+// Layout: one 600px column; two-up blocks use fluid inline-blocks that stack on phones without media queries.
+// Usage (from tools/): node email/build.mjs [--shots]   ONLY=W1,B1 to limit screenshots.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,114 +20,125 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const OUT = path.join(ROOT, 'review/emails');
 const CDN = 'https://cdn.shopify.com/s/files/1/0842/8122/9570/files/';
-export const img = (f, w = 1200) => `${CDN}${f}${f.includes('?') ? '&' : '?'}width=${w}`;
+export const img = (f, w = 1200) => `${CDN}${f}?width=${w}`;
 
-export const C = { ink: '#20233A', muted: '#565A6D', line: '#E6E7EA', paper: '#F4F5F6', s1: '#7DB993', s2: '#89C3C8', s3: '#D7A6DA', s4: '#FFA37B', ok: '#146C43', warm: '#FFF1E8' };
-const STEP = { 1: C.s1, 2: C.s2, 3: C.s3, 4: C.s4 };
+export const C = { ink: '#20233A', muted: '#565A6D', soft: '#8A8D9B', line: '#E6E7EA', paper: '#F6F5F2', s1: '#7DB993', s2: '#89C3C8', s3: '#D7A6DA', s4: '#FFA37B', ok: '#146C43' };
+export const TINT = { 1: '#EAF4EE', 2: '#E9F5F6', 3: '#F6ECF7', 4: '#FFF0E8' };
+export const STEP = { 1: C.s1, 2: C.s2, 3: C.s3, 4: C.s4 };
+const DEEP = { 1: '#3F7D55', 2: '#3D7F86', 3: '#8A4F8F', 4: '#B85A2E' }; // step colours dark enough for text on white
 const T = {
-  en: { dir: 'ltr', align: 'left', end: 'right', font: "Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif", display: "Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif", caps: 'uppercase', track: '.14em' },
-  ar: { dir: 'rtl', align: 'right', end: 'left', font: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", display: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", caps: 'none', track: '0' },
+  en: { dir: 'ltr', align: 'left', end: 'right', font: "Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif", display: "Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif", caps: 'uppercase', track: '.16em', lh: 1.6 },
+  ar: { dir: 'rtl', align: 'right', end: 'left', font: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", display: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", caps: 'none', track: '0', lh: 1.85 },
 };
+const PAD = 28;
+
+// ---------- small parts ----------
+const bar = (h = 5) => `<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>${[C.s1, C.s2, C.s3, C.s4].map((c) => `<td height="${h}" style="height:${h}px;line-height:${h}px;font-size:0;background:${c}">&nbsp;</td>`).join('')}</tr></table></td></tr>`;
+const header = () => `<tr><td align="center" style="padding:18px ${PAD}px 16px"><img src="{{LOGO}}" width="104" alt="Between Two Suns" style="display:block;width:104px;height:auto;border:0"></td></tr>`;
+const eyebrow = (t, s, color = C.muted, rule) => `<p style="margin:0 0 14px;font-family:${t.font};font-size:12px;line-height:1.4;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${color}">${rule ? `<span style="display:inline-block;width:22px;height:2px;background:${rule};vertical-align:middle"></span>&nbsp;&nbsp;` : ''}${s}</p>`;
+const display = (t, s, size = 46, color = C.ink) => `<h1 style="margin:0;font-family:${t.display};font-size:${t.dir === 'rtl' ? Math.round(size * 0.7) : size}px;line-height:${t.dir === 'rtl' ? 1.4 : 1};font-weight:${t.dir === 'rtl' ? 800 : 700};letter-spacing:${t.dir === 'rtl' ? 0 : '.005em'};text-transform:${t.caps};color:${color}">${s}</h1>`;
+const para = (t, s, o = {}) => `<p style="margin:${o.m || '14px 0 0'};font-family:${t.font};font-size:${o.size || 17}px;line-height:${t.lh};color:${o.color || C.ink};${o.bold ? 'font-weight:700;' : ''}${o.center ? 'text-align:center;' : ''}">${s}</p>`;
+export const button = (t, label, href = '#', o = {}) => `<table role="presentation" cellpadding="0" cellspacing="0" ${o.center ? 'align="center" ' : ''}style="border-collapse:collapse;margin:${o.m || '24px 0 0'}"><tr><td style="border-radius:999px;background:${o.ghost ? 'transparent' : C.ink}"><a href="${href}" style="display:inline-block;min-width:${o.wide ? 220 : 0}px;padding:${o.ghost ? '14px 28px' : '16px 32px'};${o.ghost ? `border:1.5px solid ${C.ink};` : ''}font-family:${t.font};font-size:16px;line-height:1.2;font-weight:700;text-align:center;color:${o.ghost ? C.ink : '#ffffff'};text-decoration:none;border-radius:999px">${label}</a></td></tr></table>`;
+const link = (t, label, href = '#', o = {}) => `<p style="margin:${o.m || '16px 0 0'};font-family:${t.font};font-size:15px;font-weight:700;${o.center ? 'text-align:center;' : ''}"><a href="${href}" style="color:${C.ink};text-decoration:underline;text-underline-offset:3px">${label}</a></p>`;
+const hr = (pad = `28px ${PAD}px 0`) => `<tr><td style="padding:${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="border-top:1px solid ${C.line};font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>`;
+// two-up blocks: fluid inline-blocks, side by side on desktop, stacked on phones
+const fluid = (cells, w = 262, gap = 12) => `<div style="font-size:0;text-align:center">${cells.map((c) => `<div class="bts-fluid" style="display:inline-block;width:100%;max-width:${w}px;vertical-align:top;margin:0 ${gap / 2}px ${gap}px;text-align:start">${c}</div>`).join('')}</div>`;
 
 // ---------- modules (each returns <tr> rows for the 600px column) ----------
-const bar = () => `<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>${[C.s1, C.s2, C.s3, C.s4].map((c) => `<td height="6" style="height:6px;line-height:6px;font-size:0;background:${c}">&nbsp;</td>`).join('')}</tr></table></td></tr>`;
-const header = (t) => `<tr><td align="center" style="padding:28px 24px 4px"><img src="{{LOGO}}" width="132" alt="Between Two Suns" style="display:block;width:132px;height:auto;border:0"></td></tr>`;
-const eyebrow = (t, s, color = C.muted) => `<p style="margin:0 0 12px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${color}">${s}</p>`;
-const title = (t, s, size) => `<h1 class="bts-title" style="margin:0;font-family:${t.display};font-size:${t.dir === 'rtl' ? (size ? size * 0.74 : 36) : size || 50}px;line-height:${t.dir === 'rtl' ? 1.35 : 0.98};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${s}</h1>`;
-const h2 = (t, s) => `<h2 style="margin:0 0 10px;font-family:${t.display};font-size:${t.dir === 'rtl' ? 24 : 30}px;line-height:${t.dir === 'rtl' ? 1.4 : 1};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${s}</h2>`;
-const p = (t, s, o = {}) => `<p style="margin:${o.m || '14px 0 0'};font-family:${t.font};font-size:${o.size || 17}px;line-height:${t.dir === 'rtl' ? 1.8 : 1.6};color:${o.color || C.ink};${o.bold ? 'font-weight:700;' : ''}">${s}</p>`;
-export const button = (t, label, href = '#', o = {}) => `<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:${o.m || '24px 0 0'}"><tr><td style="border-radius:999px;background:${o.ghost ? '#ffffff' : C.ink};${o.ghost ? `border:2px solid ${C.ink};` : ''}"><a href="${href}" style="display:inline-block;padding:${o.ghost ? '13px 26px' : '15px 28px'};font-family:${t.font};font-size:16px;font-weight:700;color:${o.ghost ? C.ink : '#ffffff'};text-decoration:none;border-radius:999px">${label}</a></td></tr></table>`;
-const link = (t, label, href = '#') => `<p style="margin:14px 0 0;font-family:${t.font};font-size:15px;font-weight:700"><a href="${href}" style="color:${C.ink};text-decoration:underline">${label}</a></p>`;
-const dot = (c, s = 10) => `<span style="display:inline-block;width:${s}px;height:${s}px;border-radius:${s / 2}px;background:${c};vertical-align:middle"></span>`;
-
 const M = {
-  hero: (t, m) => `<tr><td class="bts-pad" style="padding:28px 24px 0">${m.eyebrow ? eyebrow(t, m.eyebrow) : ''}${title(t, m.title, m.size)}${m.text ? p(t, m.text) : ''}${m.button ? button(t, m.button, m.href) : ''}${m.link ? link(t, m.link, m.linkHref) : ''}</td></tr>`,
-  image: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px ${m.full ? 0 : 24}px 0"><img src="${img(m.src, 1200)}" width="${m.full ? 600 : 552}" alt="${m.alt || ''}" style="display:block;width:100%;max-width:${m.full ? 600 : 552}px;height:auto;border:0;border-radius:${m.full ? 0 : 20}px"></td></tr>`,
-  text: (t, m) => `<tr><td class="bts-pad" style="padding:${m.pad ?? 20}px 24px 0">${m.h ? h2(t, m.h) : ''}${(Array.isArray(m.p) ? m.p : [m.p]).filter(Boolean).map((s, i) => p(t, s, { m: i || m.h ? '12px 0 0' : '0', color: m.muted ? C.muted : C.ink, size: m.size })).join('')}${m.button ? button(t, m.button, m.href, { ghost: m.ghost }) : ''}${m.link ? link(t, m.link, m.linkHref) : ''}</td></tr>`,
-  quote: (t, m) => `<tr><td style="padding:28px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.paper};border-radius:20px"><tr><td style="padding:26px 24px">${eyebrow(t, m.eyebrow)}<p style="margin:0;font-family:${t.display};font-size:${t.dir === 'rtl' ? 24 : 32}px;line-height:${t.dir === 'rtl' ? 1.45 : 1.02};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${m.title}</p>${m.text ? p(t, m.text, { size: 16, color: C.muted }) : ''}</td></tr></table></td></tr>`,
-  offer: (t, m) => `<tr><td style="padding:28px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:2px dashed ${C.ink};border-radius:20px"><tr><td align="center" style="padding:24px 20px">${eyebrow(t, m.label)}<p style="margin:0;font-family:${T.en.display};font-size:40px;line-height:1;font-weight:700;letter-spacing:.06em;color:${C.ink}" dir="ltr">${m.code}</p>${p(t, m.terms, { size: 15, color: C.muted, m: '12px 0 0' }).replace('<p ', '<p align="center" ')}</td></tr></table></td></tr>`,
-  // the four steps with their colour; rows = [{step, name, line}]
-  steps: (t, m) => `<tr><td style="padding:24px 24px 0">${m.h ? h2(t, m.h) : ''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${m.rows.map((r) => `<tr><td width="6" style="width:6px;background:${STEP[r.step]};border-radius:3px">&nbsp;</td><td style="padding:${t.dir === 'rtl' ? '14px 16px 14px 0' : '14px 0 14px 16px'};border-bottom:1px solid ${C.line}"><p style="margin:0;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">0${r.step} · ${r.label}</p><p style="margin:4px 0 0;font-family:${t.font};font-size:17px;font-weight:800;color:${C.ink}">${r.name}</p><p style="margin:4px 0 0;font-family:${t.font};font-size:15px;line-height:1.55;color:${C.muted}">${r.line}</p></td></tr>`).join('<tr><td colspan="2" style="height:8px;font-size:0;line-height:0">&nbsp;</td></tr>')}</table></td></tr>`,
-  // product row: studio photo + name + line + price + link (Shopify Messaging "Product" section)
-  products: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px 24px 0">${m.h ? h2(t, m.h) : ''}${m.items.map((it) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bts-prod" style="border-collapse:collapse;margin:0 0 12px;background:${C.paper};border-radius:20px"><tr><td width="${m.big ? 200 : 132}" valign="middle" style="padding:0;width:${m.big ? 200 : 132}px"><img src="${img(it.img, 400)}" width="${m.big ? 200 : 132}" alt="${it.alt || it.name}" style="display:block;width:${m.big ? 200 : 132}px;height:${m.big ? 200 : 132}px;object-fit:cover;border-radius:${t.dir === 'rtl' ? '0 20px 20px 0' : '20px 0 0 20px'}"></td><td valign="middle" style="padding:16px 18px">${it.tag ? `<p style="margin:0 0 6px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">${it.tag}</p>` : ''}<p style="margin:0;font-family:${t.font};font-size:17px;line-height:1.3;font-weight:800;color:${C.ink}">${it.name}</p>${it.line ? `<p style="margin:6px 0 0;font-family:${t.font};font-size:14px;line-height:1.5;color:${C.muted}">${it.line}</p>` : ''}${it.price ? `<p style="margin:8px 0 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink}">${it.price}</p>` : ''}${it.cta ? `<p style="margin:8px 0 0;font-family:${t.font};font-size:14px;font-weight:700"><a href="#" style="color:${C.ink};text-decoration:underline">${it.cta}</a></p>` : ''}</td></tr></table>`).join('')}</td></tr>`,
-  // recovered bag / checkout lines (Shopify fills these in; sample shown)
-  lines: (t, m) => `<tr><td style="padding:24px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${m.items.map((it) => `<tr style="border-bottom:1px solid ${C.line}"><td width="68" style="padding:12px 0;width:68px"><img src="${img(it.img, 160)}" width="60" height="60" alt="" style="display:block;width:60px;height:60px;border-radius:14px;object-fit:cover;background:${C.paper}"></td><td style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${it.name}</strong><br><span style="font-size:13px;color:${C.muted}">${it.qty}</span></td><td style="padding:12px 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink};text-align:${t.end};white-space:nowrap">${it.price}</td></tr>`).join('')}</table></td></tr>`,
-  // three short reassurance rows (delivery, cash on delivery, returns, made in Egypt)
-  reassure: (t, m) => `<tr><td style="padding:24px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.paper};border-radius:20px"><tr><td style="padding:8px 22px">${m.rows.map((r, i) => `<p style="margin:0;padding:12px 0;${i ? `border-top:1px solid ${C.line};` : ''}font-family:${t.font};font-size:15px;line-height:1.5;color:${C.ink}">${dot([C.s1, C.s2, C.s3, C.s4][i % 4])}&nbsp;&nbsp;<strong>${r[0]}</strong>${r[1] ? ` <span style="color:${C.muted}">· ${r[1]}</span>` : ''}</p>`).join('')}</td></tr></table></td></tr>`,
-  routine: (t, m) => `<tr><td style="padding:24px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.paper};border-radius:20px"><tr><td style="padding:22px 24px">${eyebrow(t, m.h)}<p style="margin:0 0 6px;font-family:${t.font};font-size:16px;line-height:1.6;color:${C.ink}">${dot(C.s1)} ${dot(C.s2)} ${dot(C.s3)} ${dot(C.s4)}&nbsp;&nbsp;<strong>${m.am}</strong> ${m.amSteps}</p><p style="margin:0 0 10px;font-family:${t.font};font-size:16px;line-height:1.6;color:${C.ink}">${dot(C.s1)} ${dot(C.s2)} ${dot(C.s3)} <span style="display:inline-block;width:10px"></span>&nbsp;&nbsp;<strong>${m.pm}</strong> ${m.pmSteps}</p>${m.note ? `<p style="margin:0;font-family:${t.font};font-size:14px;line-height:1.55;color:${C.muted}">${m.note}</p>` : ''}</td></tr></table></td></tr>`,
-  faq: (t, m) => `<tr><td style="padding:20px 24px 0">${m.items.map((q, i) => `<div style="padding:16px 0;${i ? `border-top:1px solid ${C.line}` : ''}"><p style="margin:0;font-family:${t.font};font-size:17px;font-weight:800;color:${C.ink}">${q[0]}</p><p style="margin:6px 0 0;font-family:${t.font};font-size:15px;line-height:1.6;color:${C.muted}">${q[1]}</p></div>`).join('')}</td></tr>`,
-  // two-up set cards on desktop, stacked on phones
-  cards: (t, m) => `<tr><td style="padding:24px 18px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>${m.items.map((it, i) => `${i && i % 2 === 0 ? '</tr><tr>' : ''}<td class="bts-col" width="50%" valign="top" style="width:50%;padding:6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${C.paper};border-radius:20px"><tr><td><img src="${img(it.img, 600)}" width="270" alt="${it.alt || it.name}" style="display:block;width:100%;height:auto;border-radius:20px 20px 0 0"></td></tr><tr><td style="padding:16px 18px 20px">${it.tag ? `<p style="margin:0 0 6px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">${it.tag}</p>` : ''}<p style="margin:0;font-family:${t.font};font-size:17px;font-weight:800;color:${C.ink}">${it.name}</p><p style="margin:6px 0 0;font-family:${t.font};font-size:14px;line-height:1.5;color:${C.muted}">${it.line}</p><p style="margin:10px 0 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink}">${it.price}</p></td></tr></table></td>`).join('')}</tr></table></td></tr>`,
-  rating: (t, m) => `<tr><td align="center" style="padding:24px 24px 0"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse" dir="ltr"><tr>${[1, 2, 3, 4, 5].map((n) => `<td style="padding:0 5px"><a href="#" style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:24px;border:2px solid ${C.ink};text-align:center;font-family:${T.en.font};font-size:18px;font-weight:800;color:${C.ink};text-decoration:none">${n}</a></td>`).join('')}</tr></table><p style="margin:10px 0 0;font-family:${t.font};font-size:13px;color:${C.muted}">${m.note}</p></td></tr>`,
-  support: (t, m) => `<tr><td style="padding:28px 24px 0;font-family:${t.font};font-size:15px;line-height:1.6;color:${C.muted}">${m.text}</td></tr>`,
-  footer: (t, m) => `<tr><td style="padding:32px 24px 36px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${t.font};font-size:13px;line-height:1.7;color:${C.muted}"><strong style="color:${C.ink}">${m.tagline}</strong><br>Between Two Suns · ${m.made}${m.legal ? `<br><span style="font-size:12px">${m.legal}</span>` : ''}</td></tr></table></td></tr>`,
+  // A · full-bleed photo (no frame), or inset with rounded corners
+  photo: (t, m) => `<tr><td style="padding:${m.inset ? `${m.pad ?? 24}px ${PAD}px 0` : `${m.pad ?? 0}px 0 0`}"><img src="${img(m.src)}" width="${m.inset ? 544 : 600}" alt="${m.alt || ''}" style="display:block;width:100%;max-width:${m.inset ? 544 : 600}px;height:auto;border:0${m.inset ? ';border-radius:18px' : ''}"></td></tr>${m.caption ? `<tr><td style="padding:10px ${PAD}px 0;font-family:${t.font};font-size:13px;line-height:1.5;color:${C.soft}">${m.caption}</td></tr>` : ''}`,
+  // headline block: eyebrow, display title, lead, buttons
+  head: (t, m) => `<tr><td style="padding:${m.pad ?? 32}px ${PAD}px 0${m.center ? ';text-align:center' : ''}">${m.eyebrow ? eyebrow(t, m.eyebrow, m.eyebrowColor || C.muted, m.rule) : ''}${display(t, m.title, m.size)}${m.lead ? para(t, m.lead, { size: 18, m: '16px 0 0', center: m.center }) : ''}${m.button ? button(t, m.button, m.href, { center: m.center, wide: m.center }) : ''}${m.link ? link(t, m.link, m.linkHref, { center: m.center }) : ''}</td></tr>`,
+  text: (t, m) => `<tr><td style="padding:${m.pad ?? 20}px ${PAD}px 0${m.center ? ';text-align:center' : ''}">${m.h ? `<h2 style="margin:0 0 4px;font-family:${t.display};font-size:${t.dir === 'rtl' ? 22 : 28}px;line-height:${t.dir === 'rtl' ? 1.45 : 1.05};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${m.h}</h2>` : ''}${(Array.isArray(m.p) ? m.p : [m.p]).filter(Boolean).map((s, i) => para(t, s, { m: i || m.h ? '10px 0 0' : '0', color: m.muted ? C.muted : C.ink, size: m.size, center: m.center })).join('')}${m.button ? button(t, m.button, m.href, { ghost: m.ghost, center: m.center }) : ''}${m.link ? link(t, m.link, m.linkHref, { center: m.center }) : ''}</td></tr>`,
+  // big pull quote with a coloured rule (no grey card)
+  quote: (t, m) => `<tr><td style="padding:36px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="4" style="width:4px;background:${m.color || C.s2};border-radius:2px">&nbsp;</td><td style="padding:${t.dir === 'rtl' ? '2px 22px 2px 0' : '2px 0 2px 22px'}">${m.eyebrow ? eyebrow(t, m.eyebrow, C.muted) : ''}<p style="margin:0;font-family:${t.display};font-size:${t.dir === 'rtl' ? 25 : 34}px;line-height:${t.dir === 'rtl' ? 1.5 : 1.04};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${m.title}</p>${m.text ? para(t, m.text, { size: 16, color: C.muted, m: '12px 0 0' }) : ''}</td></tr></table></td></tr>`,
+  // welcome offer: typographic, between two hairlines
+  offer: (t, m) => `<tr><td style="padding:32px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.ink};border-bottom:1px solid ${C.ink}"><tr><td align="center" style="padding:26px 8px 28px;text-align:center">${eyebrow(t, m.label, C.muted)}<p dir="ltr" style="margin:0;font-family:${T.en.display};font-size:44px;line-height:1;font-weight:700;letter-spacing:.12em;color:${C.ink}">${m.code}</p>${para(t, m.terms, { size: 15, color: C.muted, m: '14px 0 0', center: true })}${m.button ? button(t, m.button, m.href, { center: true, wide: true, m: '20px auto 0' }) : ''}</td></tr></table></td></tr>`,
+  // three square photos with captions
+  strip: (t, m) => `<tr><td style="padding:24px ${PAD - 6}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>${m.items.map((it) => `<td width="33%" valign="top" style="width:33.33%;padding:0 6px"><img src="${img(it.src, 400)}" width="176" alt="${it.alt || ''}" style="display:block;width:100%;height:auto;border-radius:14px;border:0"><p style="margin:10px 0 0;font-family:${t.font};font-size:13px;line-height:1.45;color:${C.muted}">${it.caption}</p></td>`).join('')}</tr></table></td></tr>`,
+  // B · product spotlight: tinted panel, studio photo, big numbers, button
+  spotlight: (t, m) => `<tr><td style="padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${TINT[m.step]}"><tr><td style="padding:0"><img src="${img(m.src)}" width="600" alt="${m.alt || ''}" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr><tr><td style="padding:28px ${PAD}px 32px">${eyebrow(t, m.eyebrow, DEEP[m.step], STEP[m.step])}${display(t, m.title, 42)}${m.lead ? para(t, m.lead, { size: 18, m: '14px 0 0' }) : ''}${m.stats ? `<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:22px 0 0"><tr>${m.stats.map((s, i) => `<td valign="top" style="padding:${i ? (t.dir === 'rtl' ? '0 22px 0 0' : '0 0 0 22px') : '0'};${i ? `border-${t.dir === 'rtl' ? 'right' : 'left'}:1px solid ${C.line};` : ''}"><p dir="ltr" style="margin:0;font-family:${T.en.display};font-size:48px;line-height:1;font-weight:700;color:${DEEP[m.step]};text-align:${t.align}">${s[0]}</p><p style="margin:6px 0 0;font-family:${t.font};font-size:14px;line-height:1.4;font-weight:600;color:${C.ink}">${s[1]}</p></td>`).join('')}</tr></table>` : ''}${m.button ? button(t, m.button, m.href, { m: '26px 0 0' }) : ''}</td></tr></table></td></tr>`,
+  // C · routine guide: morning and evening side by side (stack on phones)
+  ampm: (t, m) => `<tr><td style="padding:28px ${PAD - 6}px 0">${fluid(m.cols.map((col) => `<img src="${img(col.src, 600)}" width="262" alt="${col.alt || ''}" style="display:block;width:100%;height:auto;border-radius:16px;border:0"><p style="margin:16px 0 8px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">${col.label}</p>${col.steps.map((s) => `<p style="margin:0 0 8px;font-family:${t.font};font-size:16px;line-height:1.45;color:${C.ink}"><span style="display:inline-block;width:24px;height:24px;line-height:24px;border-radius:12px;background:${STEP[s[0]]};color:${C.ink};font-size:12px;font-weight:800;text-align:center;vertical-align:middle">${s[0]}</span>&nbsp;&nbsp;${s[1]}</p>`).join('')}`), 262, 12)}${m.note ? para(t, m.note, { size: 14, color: C.muted, m: '4px 6px 0' }) : ''}</td></tr>`,
+  // numbered how-to steps with step colour
+  steps: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px ${PAD}px 0">${m.h ? `<h2 style="margin:0 0 8px;font-family:${t.display};font-size:${t.dir === 'rtl' ? 22 : 28}px;line-height:${t.dir === 'rtl' ? 1.45 : 1.05};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${m.h}</h2>` : ''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${m.rows.map((r, i) => `<tr><td width="44" valign="top" style="width:44px;padding:16px 0;${i ? `border-top:1px solid ${C.line};` : ''}"><span style="display:inline-block;width:32px;height:32px;line-height:32px;border-radius:16px;background:${STEP[r.step]};font-family:${T.en.font};font-size:13px;font-weight:800;color:${C.ink};text-align:center">0${r.step}</span></td><td valign="top" style="padding:16px 0;${i ? `border-top:1px solid ${C.line};` : ''}"><p style="margin:0;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${DEEP[r.step]}">${r.label}</p><p style="margin:3px 0 0;font-family:${t.font};font-size:17px;line-height:1.35;font-weight:800;color:${C.ink}">${r.name}</p><p style="margin:5px 0 0;font-family:${t.font};font-size:15px;line-height:${t.lh};color:${C.muted}">${r.line}</p></td></tr>`).join('')}</table></td></tr>`,
+  // D · commerce grid: square photo cards with price, saving and a link (2-up, stack on phones)
+  grid: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px ${PAD - 6}px 0">${fluid(m.items.map((it) => `<a href="#" style="text-decoration:none;color:${C.ink}"><img src="${img(it.src, 600)}" width="262" alt="${it.alt || it.name}" style="display:block;width:100%;height:auto;border-radius:16px;border:0"></a>${it.tag ? `<p style="margin:14px 0 0;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">${it.tag}</p>` : ''}<p style="margin:${it.tag ? 4 : 14}px 0 0;font-family:${t.font};font-size:18px;line-height:1.3;font-weight:800;color:${C.ink}">${it.name}</p>${it.line ? `<p style="margin:5px 0 0;font-family:${t.font};font-size:14px;line-height:1.5;color:${C.muted}">${it.line}</p>` : ''}<p style="margin:10px 0 0;font-family:${t.font};font-size:16px;font-weight:700;color:${C.ink}">${it.price}${it.save ? `&nbsp;&nbsp;<span style="font-size:13px;font-weight:700;color:${C.ok}">${it.save}</span>` : ''}</p>${it.cta ? `<p style="margin:10px 0 8px;font-family:${t.font};font-size:15px;font-weight:700"><a href="#" style="color:${C.ink};text-decoration:underline;text-underline-offset:3px">${it.cta}</a></p>` : ''}`), 262, 16)}</td></tr>`,
+  // one product as a wide row: square photo + text
+  product: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${TINT[m.step] || C.paper};border-radius:18px"><tr><td width="168" valign="middle" style="width:168px;padding:0"><img src="${img(m.src, 400)}" width="168" alt="${m.alt || m.name}" style="display:block;width:168px;height:168px;border-radius:${t.dir === 'rtl' ? '0 18px 18px 0' : '18px 0 0 18px'};border:0"></td><td valign="middle" style="padding:18px 20px">${m.tag ? `<p style="margin:0 0 4px;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${DEEP[m.step] || C.muted}">${m.tag}</p>` : ''}<p style="margin:0;font-family:${t.font};font-size:17px;line-height:1.3;font-weight:800;color:${C.ink}">${m.name}</p>${m.price ? `<p style="margin:6px 0 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink}">${m.price}</p>` : ''}${m.cta ? `<p style="margin:8px 0 0;font-family:${t.font};font-size:15px;font-weight:700"><a href="#" style="color:${C.ink};text-decoration:underline;text-underline-offset:3px">${m.cta}</a></p>` : ''}</td></tr></table></td></tr>`,
+  // checkout / bag lines (Shopify fills these in; sample shown)
+  lines: (t, m) => `<tr><td style="padding:24px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${m.items.map((it, i) => `<tr><td width="76" style="width:76px;padding:12px 0;${i ? `border-top:1px solid ${C.line};` : ''}"><img src="${img(it.src, 200)}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:14px;border:0"></td><td style="padding:12px 0;${i ? `border-top:1px solid ${C.line};` : ''}font-family:${t.font};font-size:16px;line-height:1.4;color:${C.ink}"><strong>${it.name}</strong><br><span style="font-size:13px;color:${C.muted}">${it.qty}</span></td><td style="padding:12px 0;${i ? `border-top:1px solid ${C.line};` : ''}font-family:${t.font};font-size:16px;font-weight:700;color:${C.ink};text-align:${t.end};white-space:nowrap">${it.price}</td></tr>`).join('')}</table></td></tr>`,
+  // quiet reassurance: small coloured dots, hairlines, no card
+  reassure: (t, m) => `<tr><td style="padding:24px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}">${m.rows.map((r, i) => `<tr><td style="padding:13px 0;border-bottom:1px solid ${C.line};font-family:${t.font};font-size:15px;line-height:1.5;color:${C.ink}"><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:${[C.s1, C.s2, C.s3, C.s4][i % 4]};vertical-align:middle"></span>&nbsp;&nbsp;<strong>${r[0]}</strong>${r[1] ? ` <span style="color:${C.muted}">· ${r[1]}</span>` : ''}</td></tr>`).join('')}</table></td></tr>`,
+  faq: (t, m) => `<tr><td style="padding:${m.pad ?? 20}px ${PAD}px 0">${m.items.map((q, i) => `<div style="padding:18px 0;${i ? `border-top:1px solid ${C.line}` : ''}"><p style="margin:0;font-family:${t.font};font-size:17px;line-height:1.4;font-weight:800;color:${C.ink}">${q[0]}</p><p style="margin:6px 0 0;font-family:${t.font};font-size:15px;line-height:${t.lh};color:${C.muted}">${q[1]}</p></div>`).join('')}</td></tr>`,
+  rating: (t, m) => `<tr><td align="center" style="padding:28px ${PAD}px 0;text-align:center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" style="border-collapse:collapse" dir="ltr"><tr>${[1, 2, 3, 4, 5].map((n) => `<td style="padding:0 5px"><a href="#" style="display:inline-block;width:50px;height:50px;line-height:50px;border-radius:25px;border:1.5px solid ${C.ink};text-align:center;font-family:${T.en.font};font-size:18px;font-weight:800;color:${C.ink};text-decoration:none">${n}</a></td>`).join('')}</tr></table><p style="margin:12px 0 0;font-family:${t.font};font-size:13px;color:${C.muted}">${m.note}</p></td></tr>`,
+  support: (t, m) => `<tr><td style="padding:32px ${PAD}px 0;font-family:${t.font};font-size:15px;line-height:1.6;color:${C.muted}">${m.text}</td></tr>`,
+  footer: (t, m) => `<tr><td style="padding:28px ${PAD}px 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:18px;font-family:${t.font};font-size:13px;line-height:1.7;color:${C.muted}"><strong style="color:${C.ink}">${m.tagline}</strong><br>Between Two Suns · ${m.made}</td></tr></table></td></tr>`,
 };
 
 export function render(email, lang) {
   const t = T[lang];
-  const rows = email.modules(lang, COPY[lang]).map((m) => M[m.type](t, m)).join('\n');
+  const rows = email.modules(lang, COPY[lang]).map((m) => {
+    if (!M[m.type]) throw new Error(`${email.id}: unknown module ${m.type}`);
+    return M[m.type](t, m);
+  }).join('\n');
   return `<!doctype html>
 <html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only"><title>${email.copy[lang].subject}</title>
-<style>{{FONTS}} @media (max-width:620px){ .bts-wrap{width:100%!important} .bts-col{display:block!important;width:100%!important;padding:6px 0!important} .bts-title{font-size:${t.dir === 'rtl' ? 32 : 44}px!important} }</style></head>
+<title>${email.copy[lang].subject}</title><style>{{FONTS}} @media (max-width:620px){.bts-fluid{max-width:100%!important;margin:0 0 20px!important}}</style></head>
 <body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.copy[lang].preview}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#ffffff"><tr><td align="center">
-<table role="presentation" class="bts-wrap" width="600" cellpadding="0" cellspacing="0" dir="${t.dir}" style="border-collapse:collapse;width:600px;max-width:600px;text-align:${t.align}">
-${bar()}${header(t)}
+<table role="presentation" class="bts-wrap" width="600" cellpadding="0" cellspacing="0" dir="${t.dir}" style="border-collapse:collapse;width:100%;max-width:600px;text-align:${t.align}">
+${bar()}${header()}
 ${rows}
-${bar()}
+${bar(4)}
 </table></td></tr></table></body></html>`;
 }
 
 // ---------- outputs ----------
 fs.mkdirSync(OUT, { recursive: true });
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'notifications/bts-email-logo.png')).toString('base64');
-// Previews: brand fonts as Apple Mail / iOS Mail show them (they load web fonts); Gmail falls back to system fonts.
 const fontDir = path.join(ROOT, 'theme/assets');
-const face = (fam, file, w = '100 900') => `@font-face{font-family:'${fam}';src:url('data:font/woff2;base64,${fs.readFileSync(path.join(fontDir, file)).toString('base64')}') format('woff2');font-weight:${w}}`;
+const face = (fam, file) => `@font-face{font-family:'${fam}';src:url('data:font/woff2;base64,${fs.readFileSync(path.join(fontDir, file)).toString('base64')}') format('woff2');font-weight:100 900}`;
 const FONTS = process.env.NO_FONTS ? '' : face('Figtree', 'font-body.woff2') + face('Antonio', 'font-display.woff2') + face('Alexandria', 'font-arabic.woff2');
 const built = [];
 for (const e of EMAILS) for (const lang of ['en', 'ar']) {
-  const html = render(e, lang).replace('{{LOGO}}', logo).replace('{{FONTS}}', FONTS);
   const f = path.join(OUT, `${e.id}.${lang}.html`);
-  fs.writeFileSync(f, html); built.push([e, lang, f]);
+  fs.writeFileSync(f, render(e, lang).replace('{{LOGO}}', logo).replace('{{FONTS}}', FONTS));
+  built.push([e, lang, f]);
 }
 console.log('built', built.length, 'previews in', path.relative(ROOT, OUT));
 
-// Paste files for Shopify Email's "Custom Liquid" section (tested 3 Dec: layout, images and inline styles survive).
-// Body only: Shopify's own header shows the logo and its footer carries the address + unsubscribe link.
-// Brand fonts load in Apple Mail / iOS Mail; Gmail and Outlook fall back to the system fonts in each font stack.
+// paste files for Shopify Email "Custom Liquid": body only (Shopify's header shows the logo, its footer the address
+// and unsubscribe link), ASCII with HTML entities so a text editor can't garble it, brand fonts via Google Fonts
+// (Apple Mail loads them; Gmail/Outlook use the fallbacks in each font stack)
 {
   const PASTE = path.join(OUT, 'paste'); fs.mkdirSync(PASTE, { recursive: true });
-  const fontsLink = '<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&family=Antonio:wght@700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">';
+  for (const f of fs.readdirSync(PASTE)) fs.unlinkSync(path.join(PASTE, f));
+  const fontsLink = '<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Antonio:wght@700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@media (max-width:620px){.bts-fluid{max-width:100%!important;margin:0 0 20px!important}}</style>';
   for (const e of EMAILS) for (const lang of ['en', 'ar']) {
     const html = render(e, lang);
-    const start = html.indexOf('<table role="presentation" class="bts-wrap"');
-    const end = html.lastIndexOf('</table></td></tr></table>');
-    let body = html.slice(start, end) + '</table>';
-    body = body.replace(/<tr><td align="center" style="padding:28px 24px 4px"><img src="\{\{LOGO\}\}"[^>]*><\/td><\/tr>/, '').replace('style="border-collapse:collapse;width:600px', 'style="margin:0 auto;border-collapse:collapse;width:600px');
+    let body = html.slice(html.indexOf('<table role="presentation" class="bts-wrap"'), html.lastIndexOf('</table></td></tr></table>')) + '</table>';
+    body = body.replace(header(), '').replace('style="border-collapse:collapse;width:100%;max-width:600px', 'style="margin:0 auto;border-collapse:collapse;width:100%;max-width:600px');
     const out = `{% comment %} Between Two Suns · ${e.id} ${e.name} · ${lang.toUpperCase()} · paste into a Custom Liquid section. Subject: ${e.copy[lang].subject} · Preview text: ${e.copy[lang].preview} · Generated by tools/email/build.mjs (edit there). {% endcomment %}\n${fontsLink}\n<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}">\n${body}\n</div>\n`;
     fs.writeFileSync(path.join(PASTE, `${e.id}.${lang}.txt`), [...out].map((ch) => (ch.codePointAt(0) < 128 ? ch : `&#${ch.codePointAt(0)};`)).join(''));
   }
   console.log('paste files in', path.relative(ROOT, PASTE));
 }
 
-// copy document: every subject, preview text and line, EN beside AR
+// copy document: every visible string, EN beside AR, in module order
 {
+  const SKIP = new Set(['type', 'src', 'href', 'linkHref', 'alt', 'step', 'color', 'size', 'pad', 'inset', 'center', 'ghost', 'rule', 'eyebrowColor', 'code']);
+  const leaves = (o, p = '') => (typeof o === 'string' ? [[p, o]] : Array.isArray(o) ? o.flatMap((v, i) => leaves(v, `${p}[${i}]`)) : o && typeof o === 'object' ? Object.entries(o).filter(([k]) => !SKIP.has(k)).flatMap(([k, v]) => leaves(v, p ? `${p}.${k}` : k)) : []);
   const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  let md = `# Lifecycle emails — final copy (EN + AR)\n\nGenerated by \`tools/email/build.mjs\` from \`tools/email/emails.mjs\` (edit there). Status of each email: see\n\`content/retention/lifecycle-plan.md\`. Designs: \`review/emails/\`.\n`;
+  let md = '# Lifecycle emails — final copy (EN + AR)\n\nGenerated by `tools/email/build.mjs` from `tools/email/emails.mjs` (edit there). Status: `content/retention/lifecycle-plan.md`.\nDesigns: `review/emails/sheets/`. Paste files: `review/emails/paste/`.\n';
   for (const e of EMAILS) {
-    md += `\n## ${e.id} · ${e.name}\n\n${e.when}\n\n| | English | Arabic |\n|---|---|---|\n| Subject | ${e.copy.en.subject} | ${e.copy.ar.subject} |\n| Preview | ${e.copy.en.preview} | ${e.copy.ar.preview} |\n`;
+    md += `\n## ${e.id} · ${e.name}\n\n${e.when}\n\n| Part | English | Arabic |\n|---|---|---|\n| Subject | ${e.copy.en.subject} | ${e.copy.ar.subject} |\n| Preview | ${e.copy.en.preview} | ${e.copy.ar.preview} |\n`;
     const en = e.modules('en', COPY.en), ar = e.modules('ar', COPY.ar);
     en.forEach((m, i) => {
-      const a = ar[i] || {};
-      const fields = ['eyebrow', 'title', 'h', 'text', 'p', 'label', 'terms', 'button', 'link', 'note', 'am', 'amSteps', 'pm', 'pmSteps'];
-      for (const k of fields) if (m[k] && k !== 'p') md += `| ${m.type} · ${k} | ${strip(m[k])} | ${strip(a[k] || '')} |\n`;
-      if (m.p) (Array.isArray(m.p) ? m.p : [m.p]).forEach((s, j) => md += `| ${m.type} · text | ${strip(s)} | ${strip((Array.isArray(a.p) ? a.p : [a.p])[j] || '')} |\n`);
-      if (m.rows && m.type === 'steps') m.rows.forEach((r, j) => md += `| step 0${r.step} | ${strip(r.name)}: ${strip(r.line)} | ${strip(a.rows[j].name)}: ${strip(a.rows[j].line)} |\n`);
-      if (m.rows && m.type === 'reassure') m.rows.forEach((r, j) => md += `| reassurance | ${strip(r.join(' · '))} | ${strip(a.rows[j].join(' · '))} |\n`);
-      if (m.items && (m.type === 'faq')) m.items.forEach((q, j) => md += `| Q&A | **${strip(q[0])}** ${strip(q[1])} | **${strip(a.items[j][0])}** ${strip(a.items[j][1])} |\n`);
-      if (m.items && (m.type === 'products' || m.type === 'cards')) m.items.forEach((it, j) => md += `| ${m.type} | ${strip([it.tag, it.name, it.line, it.price, it.cta].filter(Boolean).join(' · '))} | ${strip([a.items[j].tag, a.items[j].name, a.items[j].line, a.items[j].price, a.items[j].cta].filter(Boolean).join(' · '))} |\n`);
+      if (m.type === 'footer' || m.type === 'support') return;
+      const a = Object.fromEntries(leaves(ar[i]));
+      for (const [k, v] of leaves(m)) if (strip(v)) md += `| ${m.type} · ${k} | ${strip(v)} | ${strip(a[k] ?? '')} |\n`;
     });
     if (e.variants) { md += `\n**Variants:**\n\n| Variant | English | Arabic |\n|---|---|---|\n`; for (const v of e.variants) md += `| ${v[0]} | ${v[1]} | ${v[2]} |\n`; }
   }
@@ -129,7 +146,7 @@ console.log('built', built.length, 'previews in', path.relative(ROOT, OUT));
   console.log('wrote content/retention/email-copy.md');
 }
 
-// screenshots: phone (390 wide, as a mail app shows it) and desktop (email centred in a 1100-wide inbox pane)
+// screenshots: phone (390 wide, as a mail app shows it) and desktop (email centred in an inbox pane)
 if (process.argv.includes('--shots')) {
   const { createRequire } = await import('node:module');
   const { chromium } = createRequire(import.meta.url)('playwright');
@@ -142,14 +159,14 @@ if (process.argv.includes('--shots')) {
       const page = await browser.newPage({ viewport: vp, deviceScaleFactor: kind === 'phone' ? 2 : 1 });
       if (kind === 'desktop') {
         await page.setContent(`<body style="margin:0;background:#EDEEF0;font-family:Arial"><div style="max-width:760px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)"><div style="padding:14px 20px;border-bottom:1px solid #e5e5e5;font-size:14px;color:#333"><b>Between Two Suns</b> &lt;hello@betweentwosuns.co&gt;<br><span style="font-size:16px;font-weight:bold">${e.copy[lang].subject}</span></div><iframe id="m" style="width:100%;border:0;display:block" src="file://${f}"></iframe></div></body>`);
-        await page.waitForTimeout(400);
-        const h = await page.evaluate(() => { const fr = document.getElementById('m'); return fr.contentDocument.documentElement.scrollHeight; });
+        await page.waitForTimeout(500);
+        const h = await page.evaluate(() => document.getElementById('m').contentDocument.documentElement.scrollHeight);
         await page.evaluate((h) => { document.getElementById('m').style.height = h + 'px'; }, h);
       } else {
         await page.goto('file://' + f);
       }
       await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(700);
       await page.screenshot({ path: path.join(SHOTS, `${e.id}.${lang}.${kind}.png`), fullPage: true });
       await page.close();
     }
