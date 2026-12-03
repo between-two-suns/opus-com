@@ -27,9 +27,9 @@ const T = {
       text: "Thanks{% if customer.first_name %}, {{ customer.first_name }}{% endif %}. We're getting your order ready and we'll email you as soon as it ships." },
     shipping: { pre: 'Your order is on its way.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
     delivered: { pre: "Your order has arrived. Here's how to start.", title: "It's arrived", text: "Your order {{ order_name }} has been delivered. Here's how to start." },
-    cancelled: { pre: 'Your order has been cancelled.', title: 'Your order has been cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
-    refund: { pre: 'Your refund has been issued.', title: 'Your refund has been issued', text: 'We’ve refunded {{ amount | money }} for order {{ order_name }}.' },
-    shop: 'Shop again', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Refunded',
+    cancelled: { pre: 'Your order has been cancelled.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
+    refund: { pre: 'Your refund has been issued.', title: 'Refund issued', text: 'We’ve refunded {{ amount | money }} for order {{ order_name }}.' },
+    shop: 'View your order', helpFirst: 'Something not right? Reply to this email and we’ll sort it out.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Refunded',
     payNone: 'You haven’t been charged for this order, so there’s nothing to pay.',
     payVoid: 'The payment was cancelled before you were charged.',
     payRefunded: 'Your payment has been refunded to your original payment method. Your bank or card provider may take a few business days to show it.',
@@ -50,9 +50,9 @@ const T = {
       text: 'شكرًا{% if customer.first_name %} يا {{ customer.first_name }}{% endif %}. بنجهّز طلبك دلوقتي، وهنبعتلك إيميل أول ما يتشحن.' },
     shipping: { pre: 'طلبك في الطريق.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
     delivered: { pre: 'طلبك وصلك. وده ترتيب روتينك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك. وده ترتيب روتينك:' },
-    cancelled: { pre: 'طلبك اتلغى.', title: 'طلبك اتلغى', text: "طلبك {{ order_name }} اتلغى{% if cancel_reason == 'customer' %} زي ما طلبتي{% endif %}." },
-    refund: { pre: 'فلوسك اترجّعت.', title: 'رجّعنالك فلوسك', text: 'رجّعنالك {{ amount | money }} عن طلب {{ order_name }}.' },
-    shop: 'تسوّقي تاني', items: 'منتجات الطلب', refunded: 'المنتجات اللي اترجّعت فلوسها', refundedQty: 'اترجّع',
+    cancelled: { pre: 'تم إلغاء طلبك.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
+    refund: { pre: 'تم استرداد المبلغ.', title: 'تم استرداد المبلغ', text: 'تم استرداد {{ amount | money }} لطلبك {{ order_name }}.' },
+    shop: 'شوفي تفاصيل الطلب', helpFirst: 'في حاجة مش مظبوطة؟ ردّي على الإيميل ده وهنحلّها معاكي.', items: 'منتجات الطلب', refunded: 'المنتجات اللي رجّعنالك تمنها', refundedQty: 'الكمية',
     payNone: 'مفيش أي مبلغ اتدفع على الطلب ده، فمش مطلوب منك تدفعي حاجة.',
     payVoid: 'الدفع اتلغى قبل ما يتخصم منك أي مبلغ.',
     payRefunded: 'المبلغ اترجّع لنفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
@@ -132,7 +132,7 @@ function email(kind, lang) {
   const t = T[lang]; const k = t[kind];
   const cta = kind === 'confirmation' ? button(t, '{{ order_status_url }}', t.view)
     : kind === 'shipping' ? `{% if fulfillment.tracking_urls.size > 0 %}${button(t, '{{ fulfillment.tracking_urls.first }}', t.track)}{% else %}${button(t, '{{ order_status_url }}', t.track)}{% endif %}`
-    : kind === 'cancelled' || kind === 'refund' ? button(t, '{{ shop.url }}', t.shop)
+    : kind === 'cancelled' || kind === 'refund' ? `<p style="margin:18px 0 0;font-family:${t.font};font-size:16px;line-height:1.6;color:${C.ink}">${t.helpFirst}</p><p style="margin:12px 0 0;font-family:${t.font};font-size:15px;font-weight:700"><a href="{{ order_status_url }}" style="color:${C.ink};text-decoration:underline">${t.shop}</a></p>`
     : button(t, '{{ shop.url }}/pages/account', t.account);
   const note = (s) => `<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:${C.paper};font-family:${t.font};font-size:15px;line-height:1.6;color:${C.ink}">${s}</p></td></tr>`;
   const body = kind === 'cancelled'
@@ -157,13 +157,13 @@ function email(kind, lang) {
 <tr><td>${bar}</td></tr>
 <tr><td align="center" style="padding:36px 24px 8px">{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url }}" width="{{ shop.email_logo_width | default: 120 }}" alt="{{ shop.name }}" style="display:block;height:auto;border:0">{% else %}<span style="font-family:${T.en.display};font-size:28px;font-weight:800;letter-spacing:.02em;line-height:.9;color:${C.ink};text-transform:uppercase">Between<br>Two Suns</span>{% endif %}</td></tr>
 <tr><td class="bts-pad" style="padding:28px 24px 0">
-  <h1 class="bts-title" style="margin:0;font-family:${t.display};font-size:${t.dir === 'rtl' ? 40 : 54}px;line-height:${t.dir === 'rtl' ? '1.3' : '.95'};font-weight:${t.dir === 'rtl' ? 800 : 700};letter-spacing:0;text-transform:${t.caps};color:${C.ink}">${k.title}</h1>
+  <h1 ${kind === 'cancelled' || kind === 'refund' ? '' : 'class="bts-title" '}style="margin:0;font-family:${t.display};font-size:${kind === 'cancelled' || kind === 'refund' ? (t.dir === 'rtl' ? 30 : 38) : t.dir === 'rtl' ? 40 : 54}px;line-height:${t.dir === 'rtl' ? '1.3' : '.95'};font-weight:${t.dir === 'rtl' ? 800 : 700};letter-spacing:0;text-transform:${t.caps};color:${C.ink}">${k.title}</h1>
   <p style="margin:16px 0 0;font-family:${t.font};font-size:17px;line-height:1.55;color:${C.ink}">${k.text}</p>
   ${kind !== 'confirmation' ? '' : `<p style="margin:12px 0 0;font-family:${t.font};font-size:14px;color:${C.muted}">${t.order} {{ order_name }}</p>`}
   ${cta}
 </td></tr>
 ${body}
-<tr><td style="padding:32px 24px 0;font-family:${t.font};font-size:14px;line-height:1.6;color:${C.muted}">${t.help}</td></tr>
+${kind === 'cancelled' || kind === 'refund' ? '' : `<tr><td style="padding:32px 24px 0;font-family:${t.font};font-size:14px;line-height:1.6;color:${C.muted}">${t.help}</td></tr>`}
 <tr><td style="padding:32px 24px 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${t.font};font-size:13px;line-height:1.6;color:${C.muted}"><strong style="color:${C.ink}">${t.tagline}</strong><br>Between Two Suns · ${t.made}</td></tr></table></td></tr>
 <tr><td>${bar}</td></tr>
 </table>
