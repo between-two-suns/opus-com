@@ -89,7 +89,7 @@ Welcome flow · day 9. Only if still no order.
 
 ## P2 · Check-in
 
-10 days after verified delivery.
+Day 7 after verified delivery (testing assumption, owner 3 Dec).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -103,7 +103,7 @@ Welcome flow · day 9. Only if still no order.
 
 ## RV · Review request · style guide for Judge.me
 
-Sent by Judge.me (owner, 3 Dec), after verified delivery; one email per order. Copy, colours and layout to enter in Judge.me’s review-request settings.
+Sent by Judge.me, free plan (owner, 3 Dec): target 14 days after delivery. The free plan can only time from fulfilment, so it is set to fulfilment + 18 days (courier transit 1–5 days). One email per order, no reminder (reminders are paid). This design is the style reference; on the free plan only the body text and global styling can be edited.
 
 | Part | English | Arabic |
 |---|---|---|
@@ -111,7 +111,7 @@ Sent by Judge.me (owner, 3 Dec), after verified delivery; one email per order. C
 | Preview | Your honest feedback helps others find what’s right for their skin. | تجربتك بتساعد غيرك يختار اللي يناسب بشرته. |
 | product · tag | Treat | عناية |
 | product · name | Clarity Serum | سيروم كلاريتي |
-| head · title | How’s your skin getting on with Clarity Serum? | تجربتك مع سيروم كلاريتي عاملة إيه؟ |
+| head · title | How’s Clarity Serum working for you? | سيروم كلاريتي عامل معاكي إيه؟ |
 | head · lead | We’d love to hear about your experience. Your honest feedback helps others find what’s right for their skin. | يهمنا نسمع رأيك. تجربتك بتساعد غيرك يختار اللي يناسب بشرته. |
 | rating · note | Tap a star to share your experience. | اختاري تقييمك وشاركينا تجربتك. |
 | text · button | Write a review | اكتبي رأيك |
@@ -450,7 +450,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 ## X1 · A step to complement your routine
 
-14 days after verified delivery, if her orders don’t include a step. One recommendation by what she bought (variants).
+21 days after verified delivery (testing assumption, owner 3 Dec), if her orders don’t include a step. One recommendation by what she bought (variants).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -475,13 +475,13 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 ## P1 · Getting started · all four steps (Full Ritual, or all four bought)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your full routine | إزاي تبدئي روتينك الكامل |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -493,6 +493,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Cleanse | تنظيف |
@@ -515,13 +516,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1s · Getting started · Clarity Serum (or Serum Stock-Up)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your Clarity Serum | إزاي تستخدمي سيروم كلاريتي |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -538,6 +539,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Clarity Serum is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. سيروم كلاريتي هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
 | steps · h | How to use it | طريقة الاستخدام |
 | steps · rows[0].label | Treat | عناية |
@@ -548,13 +550,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1c · Getting started · Daily Reset Cleanser
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your Daily Reset Cleanser | إزاي تستخدمي غسول ديلي ريست |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -571,6 +573,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][2] | other | other |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
 | steps · h | How to use it | طريقة الاستخدام |
 | steps · rows[0].label | Cleanse | تنظيف |
@@ -581,13 +584,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1m · Getting started · Daily Barrier Moisturizing Cream
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your Daily Barrier Moisturizing Cream | إزاي تستخدمي كريم ديلي باريير المرطّب |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -604,6 +607,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][1] | Treat | عناية |
 | ampm2 · cols[1].steps[1][2] | other | other |
 | ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Barrier Moisturizing Cream is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. كريم ديلي باريير المرطّب هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
 | steps · h | How to use it | طريقة الاستخدام |
 | steps · rows[0].label | Moisturize | ترطيب |
@@ -614,13 +618,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1d · Getting started · Daily Defense Sunscreen (or SPF Stock-Up)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your Daily Defense Sunscreen | إزاي تستخدمي واقي الشمس ديلي ديفنس |
-| Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| Preview | Apply it last every morning, and reapply during the day. | حطّيه آخر خطوة كل صبح، وجدّديه خلال اليوم. |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -638,6 +642,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][2] | other | other |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Defense Sunscreen is highlighted. The other steps show where it fits into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. واقي الشمس ديلي ديفنس هو الخطوة المميزة هنا، وباقي الخطوات بتوضح مكانه في روتين العناية ببشرتك. |
 | steps · h | How to use it | طريقة الاستخدام |
 | steps · rows[0].label | Protect | حماية |
@@ -648,13 +653,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1-core · Getting started · cleanser + serum (The Core Duo)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your routine | إزاي تبدئي روتينك |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -669,6 +674,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser and Clarity Serum are highlighted. The other steps show where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست وسيروم كلاريتي هما الخطوات المميزة هنا، وباقي الخطوات بتوضح مكانهم في روتين العناية ببشرتك. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Cleanse | تنظيف |
@@ -683,13 +689,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1-cpduo · Getting started · serum + sunscreen (Clear & Protect Duo)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your routine | إزاي تبدئي روتينك |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -705,6 +711,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Clarity Serum and Daily Defense Sunscreen are highlighted. The other steps show where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. سيروم كلاريتي وواقي الشمس ديلي ديفنس هما الخطوات المميزة هنا، وباقي الخطوات بتوضح مكانهم في روتين العناية ببشرتك. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Treat | عناية |
@@ -719,13 +726,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1-trio · Getting started · cleanser + serum + sunscreen (Clear & Protect Trio)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your routine | إزاي تبدئي روتينك |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -739,6 +746,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Moisturize | ترطيب |
 | ampm2 · cols[1].steps[2][2] | other | other |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser, Clarity Serum and Daily Defense Sunscreen are highlighted. The other step shows where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست، سيروم كلاريتي وواقي الشمس ديلي ديفنس هم الخطوات المميزة هنا، والخطوة الباقية بتوضح مكانهم في روتين العناية ببشرتك. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Cleanse | تنظيف |
@@ -757,13 +765,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1-night · Getting started · cleanser + serum + cream (The Night Ritual)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your routine | إزاي تبدئي روتينك |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -776,6 +784,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Your Daily Reset Cleanser, Clarity Serum and Daily Barrier Moisturizing Cream are highlighted. The other step shows where they fit into a complete skincare routine. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. غسول ديلي ريست، سيروم كلاريتي وكريم ديلي باريير المرطّب هم الخطوات المميزة هنا، والخطوة الباقية بتوضح مكانهم في روتين العناية ببشرتك. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Cleanse | تنظيف |
@@ -794,13 +803,13 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 
 ## P1-mix · Getting started · any other mix (no highlighting)
 
-Day of verified delivery, or the next morning. Never on fulfilment alone. Flow picks the version from the steps in the order.
+The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alone. Flow picks the version from the steps in the order. The delivered order email (sent to everyone) only confirms arrival.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Getting started with your routine | إزاي تبدئي روتينك |
 | Preview | Morning and evening, in the right order. | الصبح وبالليل، بالترتيب الصح. |
-| head · eyebrow | Your order has arrived | طلبك وصل |
+| head · eyebrow | Your routine guide | دليل روتينك |
 | head · title | Let’s start your routine. | خلّينا نبدأ روتينك. |
 | head · lead | Keep this email to come back to how to use your products, morning and evening. | احتفظي بالإيميل ده عشان ترجعي لطريقة استخدام منتجاتك، الصبح وبالليل. |
 | ampm2 · cols[0].label | Morning | الصبح |
@@ -812,6 +821,7 @@ Day of verified delivery, or the next morning. Never on fulfilment alone. Flow p
 | ampm2 · cols[1].steps[0][1] | Daily Reset Cleanser | غسول ديلي ريست |
 | ampm2 · cols[1].steps[1][1] | Clarity Serum | سيروم كلاريتي |
 | ampm2 · cols[1].steps[2][1] | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| ampm2 · yours | Yours | عندك |
 | ampm2 · note | Sunscreen goes on last every morning. Reapply every 2 hours. Use the steps you have, in this order. | واقي الشمس آخر خطوة كل صبح. وجدّديه كل ساعتين. استخدمي الخطوات اللي عندك، بالترتيب ده. |
 | steps · h | How to use each one | طريقة استخدام كل منتج |
 | steps · rows[0].label | Cleanse | تنظيف |
