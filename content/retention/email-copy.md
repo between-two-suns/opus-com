@@ -24,7 +24,7 @@ Welcome flow · immediately after sign-up. Stops if she orders.
 | text · text | Answer three quick questions and we’ll show you the steps that suit your skin. | جاوبي على تلات أسئلة سريعة، وهنقولك الخطوات اللي تناسب بشرتك. |
 | reassurance | Free delivery in Cairo & Giza · on orders of EGP 1,200 or more | توصيل مجاني للقاهرة والجيزة · للطلبات من 1,200 ج.م |
 | reassurance | Cash on delivery · pay when your order arrives | الدفع عند الاستلام · ادفعي لما طلبك يوصلك |
-| reassurance | Made in Egypt · by Integrated Cosmetics Industries | صناعة مصرية · في Integrated Cosmetics Industries |
+| reassurance | Made in Egypt · | صناعة مصرية · |
 | support · text | Questions? Reply to this email. A real person reads every one. | عندك سؤال؟ ردّي على الإيميل ده، وفي حد مننا بيقرا كل رسالة. |
 
 ## W2 · Welcome · brand storytelling (climate)
