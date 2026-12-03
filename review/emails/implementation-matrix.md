@@ -186,9 +186,9 @@ orders, revenue, unsubscribes, complaints, holdout result) is the interface.
 | 28 site links resolve | ✅ 28/28 |
 | Body text on phones | 15–17 px; small print raised: routine notes 15, row text 14, star note 15, footer 14 |
 | Purchased vs suggested steps (P1) | Purchased steps bold, filled colour circle, green "✓ Yours / ✓ عندك" tag; other steps grey, outline circle |
-| System fonts only (no custom fonts, like Gmail and Outlook) | Shots in review/emails/stress/*.fallback.png: layout holds; English headlines fall back to a condensed or regular sans |
-| Dark mode (simulated full inversion, like the Gmail and Outlook apps) | review/emails/stress/*.dark.png: text readable; the logo keeps a white box (expected; safer than a vanishing logo) |
-| Images blocked | review/emails/stress/*.imagesoff.png: alt text in the body font, all text and buttons still there |
+| System fonts only (no custom fonts, like Gmail and Outlook) | Shots in review/emails/stress/*.fallback.jpg: layout holds; English headlines fall back to a condensed or regular sans |
+| Dark mode (simulated full inversion, like the Gmail and Outlook apps) | review/emails/stress/*.dark.jpg: text readable; the logo keeps a white box (expected; safer than a vanishing logo) |
+| Images blocked | review/emails/stress/*.imagesoff.jpg: alt text in the body font, all text and buttons still there |
 
 **Not done (needs real inboxes, owner or a test tool):** Gmail (web, Android, iOS), Outlook (Windows desktop, web, app)
 and Apple Mail (iOS, macOS) with real sends. Simulations above are not proof of how those clients render.
