@@ -11,14 +11,14 @@ Welcome flow · immediately after sign-up. Stops if she orders.
 |---|---|---|
 | Subject | Welcome to Between Two Suns | أهلًا بيكي في Between Two Suns |
 | Preview | Your EGP 75 welcome offer is inside, plus where to start. | جوّه هدية ترحيب بخصم 75 ج.م، ومنين تبدئي. |
-| head · eyebrow | Climate-adapted skincare | عناية بالبشرة متكيّفة مع المناخ |
+| head · eyebrow | Climate-adapted skincare | عناية ببشرتك تناسب جوّنا |
 | head · title | Welcome to Between Two Suns | أهلًا بيكي في Between Two Suns |
 | head · lead | Made in Egypt for the days that don’t slow down. Four skincare essentials to cleanse, treat, moisturize and protect — from the first sun to the second. | معمولة في مصر لأيامك المليانة حركة. أربع خطوات أساسية لتنظيف بشرتك، والعناية بيها، وترطيبها وحمايتها — من أول شمس لحد تاني شمس. |
 | offer · label | Your welcome offer | هدية الترحيب |
 | offer · terms | EGP 75 off your first order of EGP 800 or more. Enter it at checkout with the email you signed up with. | خصم 75 ج.م على أول طلب من 800 ج.م أو أكتر. اكتبيه وقت إتمام الطلب بنفس الإيميل اللي اشتركتي بيه. |
 | offer · button | Shop now | تسوّقي دلوقتي |
 | quote · eyebrow | What we believe | اللي مؤمنين بيه |
-| quote · title | A routine, not a cabinet. | روتين، مش دولاب مليان منتجات. |
+| quote · title | A routine, not a cabinet. | روتين بسيط، مش رف مليان منتجات. |
 | quote · text | More products don’t automatically mean better skincare. We believe in clear steps, purposeful formulas and knowing why you’re using what you’re using. | مش كل ما المنتجات تزيد، العناية تبقى أحسن. إحنا مؤمنين بخطوات واضحة، وتركيبات ليها هدف، وإنك تبقي عارفة بتستخدمي كل منتج ليه. |
 | text · h | Not sure where to start? | مش عارفة تبدئي منين؟ |
 | text · p | Three quick questions, and we’ll show you the steps that suit your skin. | تلات أسئلة سريعة، وهنقولك الخطوات اللي تناسب بشرتك. |

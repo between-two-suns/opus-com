@@ -64,7 +64,7 @@ export const EMAILS = [
         lead: tx(lang, 'Made in Egypt for the days that don’t slow down. Four skincare essentials to cleanse, treat, moisturize and protect — from the first sun to the second.', 'معمولة في مصر لأيامك المليانة حركة. أربع خطوات أساسية لتنظيف بشرتك، والعناية بيها، وترطيبها وحمايتها — من أول شمس لحد تاني شمس.') },
       { type: 'offer', label: tx(lang, 'Your welcome offer', 'هدية الترحيب'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more. Enter it at checkout with the email you signed up with.', 'خصم 75 ج.م على أول طلب من 800 ج.م أو أكتر. اكتبيه وقت إتمام الطلب بنفس الإيميل اللي اشتركتي بيه.'), button: c.shop },
       { type: 'photo', src: E('welcome-ritual'), inset: true, pad: 36, alt: c.sets.full },
-      { type: 'quote', color: '#7DB993', eyebrow: tx(lang, 'What we believe', 'اللي مؤمنين بيه'), title: tx(lang, 'A routine, not a cabinet.', 'روتين، مش دولاب مليان منتجات.'),
+      { type: 'quote', color: '#7DB993', eyebrow: tx(lang, 'What we believe', 'اللي مؤمنين بيه'), title: tx(lang, 'A routine, not a cabinet.', 'روتين بسيط، مش رف مليان منتجات.'),
         text: tx(lang, 'More products don’t automatically mean better skincare. We believe in clear steps, purposeful formulas and knowing why you’re using what you’re using.', 'مش كل ما المنتجات تزيد، العناية تبقى أحسن. إحنا مؤمنين بخطوات واضحة، وتركيبات ليها هدف، وإنك تبقي عارفة بتستخدمي كل منتج ليه.') },
       { type: 'text', pad: 32, h: tx(lang, 'Not sure where to start?', 'مش عارفة تبدئي منين؟'), p: tx(lang, 'Three quick questions, and we’ll show you the steps that suit your skin.', 'تلات أسئلة سريعة، وهنقولك الخطوات اللي تناسب بشرتك.'), button: c.finder, ghost: true },
       { type: 'reassure', rows: c.reassure },
