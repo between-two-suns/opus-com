@@ -28,13 +28,15 @@ const T = {
     shipping: { pre: 'Your order is on its way.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
     delivered: { pre: "Your order has arrived. Here's how to start.", title: "It's arrived", text: "Your order {{ order_name }} has been delivered. Here's how to start." },
     cancelled: { pre: 'Your order has been cancelled.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
-    refund: { pre: 'Your refund has been issued.', title: 'Refund issued', text: 'We’ve refunded {{ amount | money }} for order {{ order_name }}.' },
-    shop: 'View your order', helpFirst: 'Something not right? Reply to this email and we’ll sort it out.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Refunded',
+    refund: { pre: 'Your refund has been issued.', title: 'Refund issued', text: '{% if amount < total_price %}A partial refund of {{ amount | money }} for order {{ order_name }} has been issued.{% else %}Your refund of {{ amount | money }} for order {{ order_name }} has been issued.{% endif %}' },
+    shop: 'View your order', helpFirst: 'If you have any questions about your order, reply to this email and we’ll help.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Qty',
+    payPartial: 'Part of your payment has been refunded. We’ll email you as soon as any remaining refund is issued.',
+    payHold: 'You haven’t been charged; the payment hold on your card will be released.',
     payNone: 'You haven’t been charged for this order, so there’s nothing to pay.',
     payVoid: 'The payment was cancelled before you were charged.',
-    payRefunded: 'Your payment has been refunded to your original payment method. Your bank or card provider may take a few business days to show it.',
+    payRefunded: 'Your payment has been refunded. Your bank or payment provider may take a few business days to show it.',
     payPaid: 'We’ll refund your payment to your original payment method and email you as soon as the refund has been issued.',
-    refundCash: 'We sent it by InstaPay, or the method we agreed with you. It may take a little time to appear in your account.',
+    refundCash: 'It was issued using the refund method we agreed with you.',
     refundCard: 'It’s been returned to your original payment method. Your bank or card provider may take a few business days to show it.',
   },
   ar: {
@@ -50,15 +52,17 @@ const T = {
       text: 'شكرًا{% if customer.first_name %} يا {{ customer.first_name }}{% endif %}. بنجهّز طلبك دلوقتي، وهنبعتلك إيميل أول ما يتشحن.' },
     shipping: { pre: 'طلبك في الطريق.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
     delivered: { pre: 'طلبك وصلك. وده ترتيب روتينك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك. وده ترتيب روتينك:' },
-    cancelled: { pre: 'تم إلغاء طلبك.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
-    refund: { pre: 'تم استرداد المبلغ.', title: 'تم استرداد المبلغ', text: 'تم استرداد {{ amount | money }} لطلبك {{ order_name }}.' },
-    shop: 'شوفي تفاصيل الطلب', helpFirst: 'في حاجة مش مظبوطة؟ ردّي على الإيميل ده وهنحلّها معاكي.', items: 'منتجات الطلب', refunded: 'المنتجات اللي رجّعنالك تمنها', refundedQty: 'الكمية',
+    cancelled: { pre: 'تم إلغاء طلبك.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك رقم {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
+    refund: { pre: 'تم رد المبلغ.', title: 'تم استرداد المبلغ', text: '{% if amount < total_price %}تم رد جزء من المبلغ ({{ amount | money }}) عن طلبك رقم {{ order_name }}.{% else %}تم رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% endif %}' },
+    shop: 'شوفي تفاصيل الطلب', helpFirst: 'لو عندك أي استفسار بخصوص طلبك، ردّي على الإيميل ده وهنساعدك.', items: 'منتجات الطلب', refunded: 'المنتجات اللي تم رد قيمتها', refundedQty: 'الكمية',
     payNone: 'مفيش أي مبلغ اتدفع على الطلب ده، فمش مطلوب منك تدفعي حاجة.',
     payVoid: 'الدفع اتلغى قبل ما يتخصم منك أي مبلغ.',
-    payRefunded: 'المبلغ اترجّع لنفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
-    payPaid: 'هنرجّعلك المبلغ على نفس طريقة الدفع، وهنبعتلك إيميل أول ما الفلوس تترجّع فعلًا.',
-    refundCash: 'بعتناه على InstaPay، أو بالطريقة اللي اتفقنا عليها معاكي. ممكن ياخد شوية وقت لحد ما يظهر في حسابك.',
-    refundCard: 'رجع على نفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
+    payRefunded: 'تم رد المبلغ. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
+    payPartial: 'تم رد جزء من المبلغ، وهنبعتلك إيميل أول ما يتم رد أي مبلغ متبقّي.',
+    payHold: 'مفيش أي مبلغ اتخصم منك، والمبلغ المحجوز على الكارت هيتلغى.',
+    payPaid: 'هنرد المبلغ على نفس طريقة الدفع، وهنبعتلك إيميل أول ما يتم الرد فعلًا.',
+    refundCash: 'تم رد المبلغ بالطريقة المتفق عليها.',
+    refundCard: 'تم الرد على نفس طريقة الدفع اللي استخدمتيها. البنك أو جهة الدفع ممكن تاخد كام يوم عمل عشان يظهر.',
   },
 };
 
@@ -136,7 +140,7 @@ function email(kind, lang) {
     : button(t, '{{ shop.url }}/pages/account', t.account);
   const note = (s) => `<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:${C.paper};font-family:${t.font};font-size:15px;line-height:1.6;color:${C.ink}">${s}</p></td></tr>`;
   const body = kind === 'cancelled'
-    ? `{% if financial_status == 'refunded' or financial_status == 'partially_refunded' %}${note(t.payRefunded)}{% elsif financial_status == 'voided' %}${note(t.payVoid)}{% elsif financial_status == 'paid' %}${note(t.payPaid)}{% else %}${note(t.payNone)}{% endif %}` + items(t, 'confirmation')
+    ? `{% if financial_status == 'refunded' %}${note(t.payRefunded)}{% elsif financial_status == 'partially_refunded' %}${note(t.payPartial)}{% elsif financial_status == 'voided' %}${note(t.payVoid)}{% elsif financial_status == 'authorized' %}${note(t.payHold)}{% elsif financial_status == 'paid' or financial_status == 'partially_paid' %}${note(t.payPaid)}{% else %}${note(t.payNone)}{% endif %}` + items(t, 'confirmation')
     : kind === 'refund'
     ? `{% assign bts_cash = false %}{% for tr in transactions %}{% assign g = tr.gateway | downcase %}{% if g contains 'cash' or g contains 'manual' or tr.manually_recorded_refund? %}{% assign bts_cash = true %}{% endif %}{% endfor %}{% if bts_cash %}${note(t.refundCash)}{% else %}${note(t.refundCard)}{% endif %}` + refundItems(t)
     : kind === 'delivered'
