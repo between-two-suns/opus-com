@@ -17,7 +17,7 @@ const T = {
   en: {
     dir: 'ltr', align: 'left', font: "Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif", display: "Antonio, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif", caps: 'uppercase',
     tagline: 'fresh skin. always.', made: 'Made in Egypt',
-    order: 'Order', view: 'View your order', track: 'Track your order', account: 'Your routine and reorders',
+    order: 'Order', view: 'View your order', seeOrder: 'View your order', track: 'Track your order', account: 'Your routine and reorders',
     subtotal: 'Subtotal', discount: 'Discount', shipLabel: 'Shipping', free: 'Free', total: 'Total', qty: 'Qty', to: 'Delivering to',
     cod: 'Paying cash on delivery: please have {{ total_price | money }} ready when it arrives.',
     routineH: 'How to start', am: 'Morning', pm: 'Evening',
@@ -42,7 +42,7 @@ const T = {
   ar: {
     dir: 'rtl', align: 'right', font: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", display: "Alexandria, Tahoma, 'Segoe UI', Arial, sans-serif", caps: 'none',
     tagline: 'بشرة منتعشة. دايمًا.', made: 'صناعة مصرية',
-    order: 'طلب', view: 'تابعي طلبك', track: 'تابعي الشحنة', account: 'روتينك وإعادة الطلب',
+    order: 'طلب', view: 'تابعي طلبك', seeOrder: 'شوفي طلبك', track: 'تابعي الشحنة', account: 'روتينك وإعادة الطلب',
     subtotal: 'المجموع', discount: 'الخصم', shipLabel: 'الشحن', free: 'مجاني', total: 'الإجمالي', qty: 'الكمية', to: 'التوصيل إلى',
     cod: 'الدفع عند الاستلام: ياريت تجهّزي {{ total_price | money }} وقت الاستلام.',
     routineH: 'ترتيب الروتين', am: 'الصبح', pm: 'بالليل',
@@ -80,6 +80,12 @@ const routine = (t, strong) => `
   </td></tr></table>
 </td></tr>`;
 
+// Arabic product names (store's approved Arabic titles), chosen by product handle; any other product keeps its order title.
+const AR_NAMES = { 'daily-reset-cleanser': 'غسول ديلي ريست', 'clarity-serum': 'سيروم كلاريتي', 'daily-barrier-moisturizing-cream': 'كريم ديلي باريير المرطّب',
+  'daily-defense-sunscreen-spf-50': 'واقي الشمس ديلي ديفنس ⁦SPF 50+⁩', 'the-full-ritual': 'الروتين الكامل', 'the-clear-protect-trio': 'ثلاثي الصفاء والحماية',
+  'the-night-ritual': 'روتين الليل', 'clear-protect-duo': 'ثنائي الصفاء والحماية', 'the-core-duo': 'الثنائي الأساسي', 'spf-stock-up': 'عبوتين واقي شمس', 'serum-stock-up': 'عبوتين سيروم' };
+const nm = (t, v) => (t.dir !== 'rtl' ? `{{ ${v}.title }}`
+  : `{% case ${v}.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ ${v}.title }}{% endcase %}`);
 // Line items: order confirmation loops the order's lines; shipping/delivered loop what was in this fulfillment.
 const items = (t, kind) => {
   const loop = kind === 'confirmation' ? '{% for line in subtotal_line_items %}' : '{% for f in fulfillment.fulfillment_line_items %}{% assign line = f.line_item %}{% assign qty = f.quantity %}';
@@ -91,7 +97,7 @@ const items = (t, kind) => {
     ${loop}
     <tr style="border-bottom:1px solid ${C.line}">
       <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
-      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${qty}</span></td>
+      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${qty}</span></td>
       ${price}
     </tr>
     {% endfor %}
@@ -107,12 +113,12 @@ const refundItems = (t) => `{% assign bts_any = false %}{% for line in line_item
     {% if refund_line_items.size > 0 %}{% for line in refund_line_items %}
     <tr style="border-bottom:1px solid ${C.line}">
       <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.line_item.image %}<img src="{{ line.line_item | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
-      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.line_item.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.quantity }}</span></td>
+      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line.line_item')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.quantity }}</span></td>
     </tr>
     {% endfor %}{% else %}{% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
     <tr style="border-bottom:1px solid ${C.line}">
       <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
-      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>{{ line.title }}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
+      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
     </tr>
     {% endif %}{% endfor %}{% endif %}
   </table>
@@ -143,7 +149,7 @@ function email(kind, lang) {
   const cta = kind === 'confirmation' ? button(t, '{{ order_status_url }}', t.view)
     : kind === 'shipping' ? `{% if fulfillment.tracking_urls.size > 0 %}${button(t, '{{ fulfillment.tracking_urls.first }}', t.track)}{% else %}${button(t, '{{ order_status_url }}', t.track)}{% endif %}`
     : kind === 'cancelled' || kind === 'refund' ? `<p style="margin:18px 0 0;font-family:${t.font};font-size:16px;line-height:1.6;color:${C.ink}">${t.helpFirst}</p><p style="margin:12px 0 0;font-family:${t.font};font-size:15px;font-weight:700"><a href="{{ order_status_url }}" style="color:${C.ink};text-decoration:underline">${t.shop}</a></p>`
-    : button(t, '{{ shop.url }}/pages/account', t.account);
+    : button(t, '{{ order_status_url }}', t.seeOrder); // delivered (owner 3 Dec: "View your order" / «شوفي طلبك»)
   const note = (s) => `<tr><td style="padding:24px 24px 0"><p style="margin:0;padding:16px 18px;border-radius:14px;background:${C.paper};font-family:${t.font};font-size:15px;line-height:1.6;color:${C.ink}">${s}</p></td></tr>`;
   const body = kind === 'cancelled'
     ? `{% if financial_status == 'refunded' %}${note(t.payRefunded)}{% elsif financial_status == 'partially_refunded' %}${note(t.payPartial)}{% elsif financial_status == 'voided' %}${note(t.payVoid)}{% elsif financial_status == 'authorized' %}${note(t.payHold)}{% elsif financial_status == 'paid' or financial_status == 'partially_paid' %}${note(t.payPaid)}{% else %}${note(t.payNone)}{% endif %}` + items(t, 'confirmation')
@@ -207,8 +213,8 @@ if (process.argv.includes('--preview')) {
   // sample photos come from the local preview server (node preview/server.js)
   const IMG = process.env.IMG_BASE || 'http://localhost:4321/img';
   const lines = [
-    { title: 'The Full Ritual', quantity: 1, final_line_price: 169900, image: `${IMG}/bts-the-full-ritual.jpg?width=160` },
-    { title: 'Clarity Serum', quantity: 1, final_line_price: 49900, image: `${IMG}/bts-clarity-serum-studio.jpg?width=160` },
+    { title: 'The Full Ritual', product: { handle: 'the-full-ritual' }, quantity: 1, final_line_price: 169900, image: `${IMG}/bts-the-full-ritual.jpg?width=160` },
+    { title: 'Clarity Serum', product: { handle: 'clarity-serum' }, quantity: 1, final_line_price: 49900, image: `${IMG}/bts-clarity-serum-studio.jpg?width=160` },
   ];
   const data = {
     shop: { name: 'Between Two Suns', email: 'hello@betweentwosuns.co', url: 'https://betweentwosuns.co', email_logo_url: process.env.LOGO || '' },

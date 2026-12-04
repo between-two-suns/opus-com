@@ -1,4 +1,9 @@
-# Between Two Suns — email implementation matrix (3 Dec 2026)
+# Between Two Suns — email implementation matrix (3 Dec 2026, updated 4 Dec)
+
+> **4 Dec (DECISIONS 441):** configured by API: Arabic translations of all five order emails (current versions),
+> the data fields (§5, values set on all 11 products and the shop), two language segments, link tags in the paste
+> files, Flow code steps (`tools/flow/`, 28/28 tests). Flow workflows and Messaging automations can't be created
+> through my access: the owner builds them with review/launch/owner-setup-checklist.md (all OFF, test gate `bts-test`).
 
 Answer to the owner's brief "Email system approval & final implementation requirements". This document separates what
 **exists** from what is **planned**. Nothing has been switched on and no customer email has been sent.
@@ -28,7 +33,7 @@ no free-delivery rule yet.
 
 | Flow | Platform · trigger | Designed | Configured | Tested | Blocked by | Ready |
 |---|---|---|---|---|---|---|
-| **T** Order confirmation, shipping, delivered | Shopify notifications · order events | ✅ EN + AR (delivered email now confirms arrival only) | ◐ Arabic translations of the first three are installed but are the older version; English templates are pasted by the owner | ◐ rendering only (local Liquid previews); no real send | Owner pastes EN templates; Claude re-registers AR | ⬜ |
+| **T** Order confirmation, shipping, delivered | Shopify notifications · order events | ✅ EN + AR (delivered email now confirms arrival only) | ◐ Arabic of all five installed (4 Dec, current versions); English pasted by the owner (checklist §4) | ◐ rendering only (local Liquid previews); no real send | Owner pastes EN templates; Claude re-registers AR | ⬜ |
 | **T** Cancelled, refund | Shopify notifications | ✅ EN + AR, all payment states | ⬜ not installed | ✅ 26/26 scenario tests (cancel reasons, COD, card, pending vs issued refunds, partial, second refund, fee-only) in liquidjs; ⬜ real send | Owner installs | ⬜ |
 | **W1–W4** Welcome | Shopify Messaging · "Customer subscribes to email marketing" | ✅ W1–W3 designed, W4 copy | ⬜ | ◐ layout QA (below); WELCOME75 rules verified in admin | Sender domain (DNS) | ⬜ |
 | **K1–K3** Checkout recovery | Shopify Messaging · "Customer abandons checkout" | ✅ K1 designed, K2–K3 copy | ⬜ | ⬜ | Sender domain; COD test order | ⬜ |
@@ -135,7 +140,7 @@ cleanser 60. They are guesses to be replaced by real repurchase gaps.
 
 | Data | Where | Values |
 |---|---|---|
-| Units per variant | Product variant metafield `bts.units` | Single 1 · Stock-Up 2 |
+| Units per step | Product metafields `bts.units_c`, `units_s`, `units_m`, `units_d` (set 4 Dec on all 11 products) | e.g. Core Duo 1/1/0/0 · SPF Stock-Up 0/0/0/2 |
 | Set contents | Product metafield `bts.bundle_items` | e.g. Core Duo = cleanser 1, serum 1 |
 | Days per unit (hypothesis) | Shop metafield `bts.use_days` (JSON) | `{"d":28,"s":35,"m":35,"c":60}` |
 | Due date per product | Customer metafields `bts.due_c`, `bts.due_s`, `bts.due_m`, `bts.due_d` (date) | On each delivered order: new due = max(today, current due) + units × days per unit, for each product in it (sets expanded, quantity counted) |
@@ -151,7 +156,7 @@ Refunds remove the refunded units; a reorder before the due date pushes the date
 results split by language.
 
 **Link tags (every link in marketing emails):** `utm_source=bts_email` · `utm_medium=email` ·
-`utm_campaign=<code>_<version>` (e.g. `p1-core_v1`) · `utm_content=<lang>_<link>` (e.g. `ar_cta`, `ar_shop-link`).
+`utm_campaign=<code>_<version>` (e.g. `p1-core_v1`) · `utm_content=<lang>` (in the paste files since 4 Dec; per-link names later if needed). Discount links carry the tags inside `redirect=`.
 Judge.me links: `utm_source=judgeme`. If Shopify adds its own tags, keep both; check on the first test email.
 
 **Measured per flow and language, weekly:**

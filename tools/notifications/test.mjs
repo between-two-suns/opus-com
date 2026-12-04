@@ -42,6 +42,10 @@ const S = [
     { en: ['Clarity Serum', 'Qty: 2', 'A refund of EGP 998'], ar: ['الكمية: 2'] }, { en: ['Daily Defense', 'partial'], ar: [] }],
   ['refund · delivery fee only (no items)', 'refund', { amount: 10000, transactions: [{ kind: 'refund', status: 'success', gateway: 'paymob' }], refund_line_items: [], line_items_including_zero_quantity: [{ ...serum, refunded_quantity: 0 }] },
     { en: ['EGP 100'], ar: ['100 ج.م'] }, { en: ['Refunded items'], ar: ['المنتجات اللي تم رد قيمتها'] }],
+  ['refund · Arabic product name from the handle', 'refund', { amount: 49900, transactions: [{ kind: 'refund', status: 'success', gateway: 'paymob' }], refund_line_items: [{ line_item: { ...spf, product: { handle: 'daily-defense-sunscreen-spf-50' } }, quantity: 1 }] },
+    { en: ['Daily Defense Sunscreen SPF 50+'], ar: ['واقي الشمس ديلي ديفنس'] }, { en: ['واقي'], ar: ['Daily Defense'] }],
+  ['cancel · Arabic set name from the handle', 'order-cancelled', { financial_status: 'pending', cancel_reason: 'customer', subtotal_line_items: [{ ...serum, title: 'The Core Duo', product: { handle: 'the-core-duo' } }] },
+    { en: ['The Core Duo'], ar: ['الثنائي الأساسي'] }, { en: [], ar: ['Core Duo'] }],
   ['refund · fallback when Shopify sends no refund_line_items', 'refund', { amount: 49900, transactions: [{ kind: 'refund', status: 'success', gateway: 'paymob' }], line_items_including_zero_quantity: [{ ...serum, refunded_quantity: 0 }, { ...spf, refunded_quantity: 1 }] },
     { en: ['Refunded items', 'Daily Defense', 'Qty: 1'], ar: ['المنتجات اللي تم رد قيمتها'] }, { en: ['Clarity Serum'], ar: [] }],
 ];
