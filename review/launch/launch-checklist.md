@@ -40,6 +40,8 @@ Email items 15c–15f are now tracked in section D (one list for the whole email
 
 ## D. Email system (owner's approval brief, 3 Dec; detail in review/emails/implementation-matrix.md)
 
+**Owner's step-by-step list for everything below: review/launch/owner-setup-checklist.md (4 Dec).**
+
 Phase 1 can go live only when every line here is ✅. Nothing is switched on until the owner approves.
 
 | | Item | Who | Status |
@@ -49,7 +51,7 @@ Phase 1 can go live only when every line here is ✅. Nothing is switched on unt
 | D3 | Shipping rates and free-delivery threshold (EGP 1,200) in Shopify; emails and site already say 1,200 | 👤 | ⬜ (same as A4) |
 | D4 | Connect betweentwosuns.co, authenticate the sender (SPF, DKIM), add DMARC; sender hello@betweentwosuns.co | 👤 (🤖 gives the records) | ⬜ |
 | D5 | Business address for email footers (Shopify Settings → Store details); required in marketing emails | 👤 | ⬜ |
-| D6 | Order emails EN pasted, AR translations re-registered (new versions), cancelled + refund installed | 👤 EN · 🤖 AR | ⬜ |
+| D6 | Order emails EN pasted, AR translations re-registered (new versions), cancelled + refund installed | 👤 EN · 🤖 AR | ◐ AR all five installed 4 Dec; EN by owner, then 🤖 re-registers AR |
 | D7 | Real inbox tests: Gmail (web, Android, iPhone), Outlook (Windows, web), Apple Mail (iPhone, Mac); light and dark; images off; EN and AR | 👤 sends · 🤖 reviews screenshots | ⬜ |
 | D8 | WELCOME75 test: new email → applies on a EGP 800+ order; existing customer → refused; Stock-Up only → refused | 👤 | ⬜ |
 | D9 | COD checkout recovery test: start a checkout, leave it → K1 arrives; start another and finish with COD → no reminder | 👤 | ⬜ |

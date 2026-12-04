@@ -1,0 +1,28 @@
+// node tools/flow/test.mjs — checks the Run code steps with sample orders
+import fs from 'node:fs';
+const load = async (f) => (await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync(new URL(f, import.meta.url), 'utf8')))).default;
+const p1 = await load('./p1-version.js'), rs = await load('./restock-dates.js'), fq = await load('./frequency-check.js');
+const U = { cleanser: '1000', serum: '0100', cream: '0010', spf: '0001', full: '1111', trio: '1101', night: '1110', cpduo: '0101', core: '1100', spf2: '0002', serum2: '0200' };
+const li = (p, q = 1) => ({ currentQuantity: q, product: Object.fromEntries('csmd'.split('').map((k, i) => [k, { value: U[p][i] }])) });
+const shop = { useDays: { value: '{"c":60,"s":35,"m":35,"d":28}' } };
+let pass = 0, fail = 0;
+const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fail++; if (!ok) console.log('FAIL', name, got, want); };
+const v = (...items) => p1({ order: { lineItems: items } }).version;
+eq('full', v(li('full')), 'all'); eq('core', v(li('core')), 'core'); eq('trio', v(li('trio')), 'trio'); eq('night', v(li('night')), 'night');
+eq('cpduo', v(li('cpduo')), 'cpduo'); eq('serum stock-up', v(li('serum2')), 's'); eq('spf', v(li('spf')), 'd'); eq('cleanser', v(li('cleanser')), 'c');
+eq('cream', v(li('cream')), 'm'); eq('core + spf = trio', v(li('core'), li('spf')), 'trio'); eq('night + spf = all', v(li('night'), li('spf')), 'all');
+eq('cleanser + cream = mix', v(li('cleanser'), li('cream')), 'mix'); eq('refunded spf ignored', v(li('core'), li('spf', 0)), 'core'); eq('empty', v(), 'none');
+const vp = (p1v) => p1({ order: { name: '#1002', updatedAt: '2027-01-10T12:00:00Z', customer: { p1: { value: p1v } }, lineItems: [li('core')] } }).version;
+eq('same order again', vp('#1002|2027-01-09T12:00:00Z'), 'none'); eq('P1 10 days ago', vp('#1001|2026-12-31T12:00:00Z'), 'none'); eq('P1 40 days ago', vp('#1001|2026-12-01T12:00:00Z'), 'core');
+const r = (items, cust = {}) => rs({ shop, order: { updatedAt: '2027-01-10T12:00:00Z', customer: cust, lineItems: items } });
+eq('spf 1', r([li('spf')]), { dueC: '', dueS: '', dueM: '', dueD: '2027-02-07' });
+eq('spf stock-up', r([li('spf2')]).dueD, '2027-03-07');
+eq('2 x spf', r([li('spf', 2)]).dueD, '2027-03-07');
+eq('full ritual', r([li('full')]), { dueC: '2027-03-11', dueS: '2027-02-14', dueM: '2027-02-14', dueD: '2027-02-07' });
+eq('reorder before due extends from due', r([li('spf')], { dueD: { value: '2027-01-20' } }).dueD, '2027-02-17');
+eq('overdue restarts from today', r([li('spf')], { dueD: { value: '2026-12-01' } }).dueD, '2027-02-07');
+eq('refunded units removed', r([li('spf', 0), li('serum')]), { dueC: '', dueS: '2027-02-14', dueM: '', dueD: '' });
+eq('bad shop json falls back', rs({ shop: { useDays: { value: 'x' } }, order: { updatedAt: '2027-01-10T12:00:00Z', lineItems: [li('cleanser')] } }).dueC, '2027-03-11');
+const f = (last) => fq({ order: { updatedAt: '2027-01-10T12:00:00Z', customer: { last: last ? { value: last } : null } } }).ok;
+eq('freq none', f(null), true); eq('freq 2h ago', f('2027-01-10T10:00:00Z'), false); eq('freq 25h ago', f('2027-01-09T11:00:00Z'), true);
+console.log(`${pass}/${pass + fail} pass`); process.exit(fail ? 1 : 0);

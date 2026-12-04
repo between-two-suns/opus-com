@@ -12,10 +12,13 @@ Ten files: five emails × English (the template) and Arabic (its translation). G
 | Order cancelled | Order canceled | `order-cancelled.en.liquid` | `order-cancelled.ar.liquid` |
 | Refund | Refund notification | `refund.en.liquid` | `refund.ar.liquid` |
 
-Cancelled and refund (added 2 Dec 2026, DECISIONS 430) are built but **not installed**. The refund email says the money
+**4 Dec 2026 (DECISIONS 441):** the Arabic versions of all five are installed in the store by API (Arabic product
+names by product, Delivered button «شوفي طلبك» / "View your order"). The owner pastes the English ones; after that,
+Claude re-registers the Arabic (Shopify marks them outdated when the English changes). Steps: review/launch/owner-setup-checklist.md §4.
+Cancelled and refund were added 2 Dec 2026 (DECISIONS 430). The refund email says the money
 "has been refunded / sent", so **record a cash-on-delivery refund in Shopify only after the InstaPay transfer is
 sent** (Shopify sends this email when the refund is recorded). Subjects: `Your order {{ order_name }} has been cancelled`
-/ `طلبك {{ order_name }} اتلغى` · `Refund update for order {{ order_name }}` / `تحديث بخصوص استرداد مبلغ طلبك {{ order_name }}`
+/ `تم إلغاء طلبك {{ order_name }}` · `Refund update for order {{ order_name }}` / `تحديث بخصوص استرداد مبلغ طلبك {{ order_name }}`
 (neutral on purpose: the email itself says "Refund issued" or, when the payment provider still shows the refund as
 pending, "Refund in progress"; 3 Dec, DECISIONS 439). Scenario tests: `node tools/notifications/test.mjs` (26 cases).
 The cancel email tells cash-on-delivery customers they weren't charged, card customers that the refund follows (or has
@@ -40,6 +43,7 @@ been issued), using the order's payment status.
 - Order confirmation: items with photos, subtotal / discount / shipping / total, a cash-on-delivery reminder when the
   order is COD, the delivery address, "How to start" (morning and evening order, sunscreen last), help by reply.
 - Shipping confirmation: "Track your order" (the carrier's link, or the order page), what's in the parcel, "How to start".
-- Delivered: "How to start" first, then the items, and a button to the account page (routine and reorders).
+- Delivered: confirms arrival, the items, the short routine order, and a "View your order" / «شوفي طلبك» button.
+- Arabic: product names in Arabic (by product handle; unknown products fall back to the Shopify title).
 - No delivery-date promises, no new claims: the routine order is the FAQ's, the step names are the site's.
 - Arabic: right-to-left, order numbers and amounts kept left-to-right, feminine Egyptian Arabic (owner rule, copy-master).
