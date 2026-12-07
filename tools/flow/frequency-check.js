@@ -19,10 +19,15 @@
 //
 // When it's false, the workflow waits 1 day and checks again (once), then sends.
 
+// The order comes from the trigger (input.order) or, in the daily workflow, from the "For each" item
+// (input.getOrderDataForeachitem or similar); "now" is the scheduled run time when there is one.
+const pickOrder = (input) => input.order || Object.entries(input).find(([k]) => /foreachitem$/i.test(k))?.[1] || {};
+const nowOf = (input, o) => Date.parse(input.scheduledAt || '') || Date.parse(o.updatedAt || '') || Date.now();
+
 export default function main(input) {
-  const o = input.order || {};
+  const o = pickOrder(input);
   const c = o.customer || input.customer || {};
-  const now = Date.parse(o.updatedAt || '') || Date.now();
+  const now = nowOf(input, o);
   const last = c.last && c.last.value ? Date.parse(c.last.value) : NaN;
   return { ok: !(Number.isFinite(last) && now - last < 86400000) };
 }

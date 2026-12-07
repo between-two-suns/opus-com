@@ -1648,3 +1648,18 @@ Each entry: decision · why · reversibility. Newest last.
   - Link tags in all marketing paste files (`utm_source=bts_email&utm_medium=email&utm_campaign=<id>_v1&utm_content=<lang>`; discount links carry them inside `redirect=`), generated in tools/email/build.mjs.
   - Flow code steps `tools/flow/`: p1-version.js (which P1 from steps bought; once per order and not within 30 days), restock-dates.js (later of today/current due + units × days), frequency-check.js (1 per 24 h); `node tools/flow/test.mjs` 28/28.
   - Not possible from here: creating Flow workflows or Messaging automations (no API without Shopify's approved-app scope; owner's computer not attachable). Owner list with exact clicks: **review/launch/owner-setup-checklist.md** (domain/DNS, address, logo, EN order emails, shipping rates, courier + ops rules, Judge.me free + tests, Messaging W/K, Flow F1–F4 with a `bts-test` gate, inbox tests, 10 test orders, activation order). Small calls made: P1 sends 20 h after delivery is recorded (lands the next morning without a time-of-day step); duplicates stopped by the empty `delivered_at` check and order tags `bts-recorded` / `bts-p1`.
+
+442. **Owner's Mac build, round 1 review + fixes (7 Dec).** The owner connected the Mac. This session could only run commands there, not drive Chrome, so a Claude session on the Mac did the admin clicks from `review/launch/mac-build-task.md`.
+  - **Built (all off, nothing sent):** English order emails (all five match `notifications/*.en.liquid` byte for byte: store digests = local sha256); `BTS · W Welcome`; `BTS · K Checkout recovery` (test gate, EN/AR branches, K1 1 h / K2 24 h / K3 72 h, order check before K2/K3, Shopify's own abandoned-checkout email off); F2 `BTS · Delivered · cash collected`.
+  - **Done here:** Arabic translations of all five order emails re-registered against the new English digests (cancel and refund subjects too); delivered read back and matches.
+  - **Fixed:** the K2 and K3 checkout buttons had no link (`#`). Source now uses `{{CHECKOUT}}` like K1; paste files rebuilt.
+  - **Redesigned F3/F4:** this store's Flow has no "Order tags added" trigger. New design:
+    - `BTS · Delivered · record`: trigger "Order updated". Guards: `delivered_at` empty, not cancelled or refunded. Fires on any of: tag `delivered` / COD paid / fulfillment DELIVERED. Sets `delivered_at` and tag `bts-recorded`.
+    - Three daily 09:00 workflows (restock dates, P1, P2). Each claims an order with a tag before acting, so there are no duplicate emails and no double-extended restock dates.
+    - P2 = 8+ days after delivery.
+    - Flow code updated for "For each" items and the scheduled time; new `p2-due.js`; `node tools/flow/test.mjs` 35/35.
+    - Steps: `review/launch/mac-build-task-2.md`.
+  - **Open:**
+    - Judge.me 30-day request limit: one click by the owner.
+    - The COD gateway name is unconfirmed until the first COD test order.
+    - Shopify's template keeps a "no other abandoned checkout in the last 24 h" filter in K; accepted, it matches the frequency rule.

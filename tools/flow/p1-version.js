@@ -32,16 +32,21 @@
 
 const VERSIONS = { csmd: 'all', s: 's', c: 'c', m: 'm', d: 'd', cs: 'core', sd: 'cpduo', csd: 'trio', csm: 'night' };
 
+// The order comes from the trigger (input.order) or, in the daily workflow, from the "For each" item
+// (input.getOrderDataForeachitem or similar); "now" is the scheduled run time when there is one.
+const pickOrder = (input) => input.order || Object.entries(input).find(([k]) => /foreachitem$/i.test(k))?.[1] || {};
+const nowOf = (input, o) => Date.parse(input.scheduledAt || '') || Date.parse(o.updatedAt || '') || Date.now();
+
 export default function main(input) {
-  const o = input.order || {};
+  const o = pickOrder(input);
   const prev = (o.customer && o.customer.p1 && o.customer.p1.value) || '';
   if (prev) {
     const [name, at] = prev.split('|');
-    const now = Date.parse(o.updatedAt || '') || Date.now();
+    const now = nowOf(input, o);
     if (name === o.name || now - Date.parse(at) < 30 * 86400000) return { version: 'none' };
   }
   const has = { c: 0, s: 0, m: 0, d: 0 };
-  for (const li of (input.order && input.order.lineItems) || []) {
+  for (const li of o.lineItems || []) {
     const q = Number(li.currentQuantity) || 0;
     if (!q || !li.product) continue;
     for (const k of 'csmd') has[k] += q * (parseInt((li.product[k] && li.product[k].value) || '0', 10) || 0);

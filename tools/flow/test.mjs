@@ -1,7 +1,7 @@
 // node tools/flow/test.mjs — checks the Run code steps with sample orders
 import fs from 'node:fs';
 const load = async (f) => (await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync(new URL(f, import.meta.url), 'utf8')))).default;
-const p1 = await load('./p1-version.js'), rs = await load('./restock-dates.js'), fq = await load('./frequency-check.js');
+const p1 = await load('./p1-version.js'), rs = await load('./restock-dates.js'), fq = await load('./frequency-check.js'), p2 = await load('./p2-due.js');
 const U = { cleanser: '1000', serum: '0100', cream: '0010', spf: '0001', full: '1111', trio: '1101', night: '1110', cpduo: '0101', core: '1100', spf2: '0002', serum2: '0200' };
 const li = (p, q = 1) => ({ currentQuantity: q, product: Object.fromEntries('csmd'.split('').map((k, i) => [k, { value: U[p][i] }])) });
 const shop = { useDays: { value: '{"c":60,"s":35,"m":35,"d":28}' } };
@@ -25,4 +25,12 @@ eq('refunded units removed', r([li('spf', 0), li('serum')]), { dueC: '', dueS: '
 eq('bad shop json falls back', rs({ shop: { useDays: { value: 'x' } }, order: { updatedAt: '2027-01-10T12:00:00Z', lineItems: [li('cleanser')] } }).dueC, '2027-03-11');
 const f = (last) => fq({ order: { updatedAt: '2027-01-10T12:00:00Z', customer: { last: last ? { value: last } : null } } }).ok;
 eq('freq none', f(null), true); eq('freq 2h ago', f('2027-01-10T10:00:00Z'), false); eq('freq 25h ago', f('2027-01-09T11:00:00Z'), true);
+// daily-workflow shape: For each item + scheduledAt; restock counts from delivered_at
+const fe = { scheduledAt: '2027-01-12T07:00:00Z', getOrderDataForeachitem: { updatedAt: '2027-01-11T20:00:00Z', deliveredAt: { value: '2027-01-10T15:00:00Z' }, customer: {}, lineItems: [li('spf')] } };
+eq('foreach restock from delivered_at', rs({ shop, ...fe }).dueD, '2027-02-07');
+eq('foreach p1', p1(fe).version, 'd');
+const p2c = (at, extra = {}) => p2({ scheduledAt: '2027-01-20T07:00:00Z', getOrderDataForeachitem: { deliveredAt: { value: at }, displayFinancialStatus: 'PAID', ...extra } }).due;
+eq('p2 day 7', p2c('2027-01-13T15:00:00Z'), false); eq('p2 day 9', p2c('2027-01-11T06:00:00Z'), true);
+eq('p2 refunded', p2c('2027-01-01T06:00:00Z', { displayFinancialStatus: 'REFUNDED' }), false); eq('p2 partial refund ok', p2c('2027-01-01T06:00:00Z', { displayFinancialStatus: 'PARTIALLY_REFUNDED' }), true);
+eq('p2 cancelled', p2c('2027-01-01T06:00:00Z', { cancelledAt: '2027-01-02T00:00:00Z' }), false);
 console.log(`${pass}/${pass + fail} pass`); process.exit(fail ? 1 : 0);

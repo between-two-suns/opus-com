@@ -279,7 +279,7 @@ export const EMAILS = [
     id: 'K2', name: 'Checkout recovery 2 · pay on arrival', family: 'D commerce', when: '24 hours after an unfinished checkout. Stops when she orders.',
     copy: { en: { subject: 'Pay when your order arrives', preview: 'Cash on delivery, with no extra charge.' }, ar: { subject: 'ادفعي لما طلبك يوصلك', preview: 'الدفع عند الاستلام، من غير رسوم إضافية.' } },
     modules: (lang, c) => [
-      { type: 'head', pad: 28, title: tx(lang, 'No card needed.', 'مش محتاجة كارت.'), size: 38, lead: tx(lang, 'Choose cash on delivery at checkout and pay when your order reaches you, with no extra charge.', 'اختاري الدفع عند الاستلام وقت إتمام الطلب، وادفعي لما الطلب يوصلك، من غير أي رسوم إضافية.'), button: c.checkout },
+      { type: 'head', pad: 28, title: tx(lang, 'No card needed.', 'مش محتاجة كارت.'), size: 38, lead: tx(lang, 'Choose cash on delivery at checkout and pay when your order reaches you, with no extra charge.', 'اختاري الدفع عند الاستلام وقت إتمام الطلب، وادفعي لما الطلب يوصلك، من غير أي رسوم إضافية.'), button: c.checkout, href: '{{CHECKOUT}}' },
       { type: 'lines', items: [{ src: E('set-full-ritual'), name: c.sets.full, qty: c.qty, price: c.price.full }] },
       { type: 'faq', items: ['delivery_cost', 'delivery_time'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a)]) },
       ...foot(c),
@@ -291,7 +291,7 @@ export const EMAILS = [
     modules: (lang, c) => [
       { type: 'head', pad: 28, title: tx(lang, 'Questions before you order?', 'عندك أسئلة قبل ما تطلبي؟'), size: 38 },
       { type: 'faq', items: [[faq(lang, 'returns').q, tx(lang, 'You can return unopened products within 14 days of delivery, and we replace or refund damaged, defective or incorrect products at no additional shipping cost to you.', 'تقدري ترجّعي المنتجات اللي متفتحتش خلال 14 يوم من الاستلام، والمنتجات التالفة أو المعيبة أو الغلط بنستبدلها أو نرجّعلك فلوسها من غير أي تكلفة شحن زيادة.')], [faq(lang, 'inci').q, fill(faq(lang, 'inci').a)], [faq(lang, 'sensitive').q, faq(lang, 'sensitive').a]] },
-      { type: 'text', p: tx(lang, 'This is our last reminder about this checkout.', 'ده آخر تذكير مننا بالطلب ده.'), muted: true, size: 15, button: c.checkout },
+      { type: 'text', p: tx(lang, 'This is our last reminder about this checkout.', 'ده آخر تذكير مننا بالطلب ده.'), muted: true, size: 15, button: c.checkout, href: '{{CHECKOUT}}' },
       ...foot(c),
     ],
   },
