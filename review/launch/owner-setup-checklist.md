@@ -196,58 +196,9 @@ in `tools/flow/`: each has three parts to paste (Input query, Output schema, Cod
   name, usually "Cash on Delivery (COD)".
 - Action **Add order tags**: `delivered`
 
-**F3 · `BTS · Delivered · record`** (data only, no emails)
-1. Trigger **Order tags added**.
-2. Condition, all true:
-   - order tags include `delivered`
-   - order metafield `bts.delivered_at` **is empty** (this stops duplicates)
-   - order **cancelled at** is empty
-   - financial status is not **REFUNDED**
-3. Action **Update order metafield**: `bts.delivered_at` = `{{ order.updatedAt }}`
-4. Action **Run code**: paste `restock-dates.js` (all three parts)
-5. Four actions **Update customer metafield**, each inside a condition "Run code output is not empty":
-   - `bts.due_c` = `{{ runCode.dueC }}`
-   - `bts.due_s` = `{{ runCode.dueS }}`
-   - `bts.due_m` = `{{ runCode.dueM }}`
-   - `bts.due_d` = `{{ runCode.dueD }}`
-6. Action **Update order metafield**: `bts.restock_counted` = `true`
-7. Action **Add order tags**: `bts-recorded`
-
-**F4 · `BTS · P1 Getting started + P2 Check-in`** (marketing)
-1. Trigger **Order tags added**.
-2. Condition, all true:
-   - tags include `bts-recorded`
-   - tags don't include `bts-p1`
-   - customer tags include `bts-test` (the test gate)
-   - customer email marketing state = **SUBSCRIBED**
-3. Action **Add order tags**: `bts-p1` (so a second trigger stops here)
-4. **Run code**: paste `p1-version.js`
-5. **Wait 20 hours.** Delivery is confirmed in the afternoon, so P1 lands the next morning.
-6. Condition: order still not cancelled and not refunded. If it was, stop.
-7. **Run code**: paste `frequency-check.js`. If `ok` is false, wait 1 day.
-8. Condition on `runCode.version` (the P1 step) and the language. Then **Send marketing email**:
-
-   | version | email |
-   |---|---|
-   | all | P1 |
-   | s | P1s |
-   | c | P1c |
-   | m | P1m |
-   | d | P1d |
-   | core | P1-core |
-   | cpduo | P1-cpduo |
-   | trio | P1-trio |
-   | night | P1-night |
-   | mix | P1-mix |
-   | none | send nothing |
-
-   Arabic if the customer language starts with `ar`, otherwise English. That makes 20 emails, each pasted as in step 8.
-9. Then update two customer metafields:
-   - `bts.p1_order` = `{{ order.name }}|{{ order.updatedAt }}`
-   - `bts.last_marketing_at` = `{{ order.updatedAt }}`
-10. **Wait 7 days.**
-11. Condition: not cancelled, not refunded, still subscribed.
-12. Send **P2** (EN or AR), then update `bts.last_marketing_at` again.
+**F3/F4 → replaced (7 Dec).** This store's Flow has no "Order tags added" trigger, so delivery is recorded by
+`BTS · Delivered · record` (trigger "Order updated") and three daily 9:00 workflows do restock dates, P1 and P2.
+Exact build: `review/launch/mac-build-task-2.md` §3.
 
 **Phase 2, build later (I'll give the same kind of steps when Phase 1 has run for a few weeks):**
 - C1 bag

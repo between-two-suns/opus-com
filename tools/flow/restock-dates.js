@@ -4,8 +4,9 @@
 // Input (paste into "Input query"):
 //   query {
 //     shop { useDays: metafield(namespace: "bts", key: "use_days") { value } }
-//     order {
+//     order {            (daily workflow: the For each item instead of order)
 //       updatedAt
+//       deliveredAt: metafield(namespace: "bts", key: "delivered_at") { value }
 //       customer {
 //         dueC: metafield(namespace: "bts", key: "due_c") { value }
 //         dueS: metafield(namespace: "bts", key: "due_s") { value }
@@ -34,18 +35,24 @@
 //   }
 //
 // Rule (approved): new due = later of (today, current due) + units bought × days per unit. Days per unit come from
-// the shop field bts.use_days (internal estimates, never shown to customers). "Today" = when the order was last
-// updated, i.e. the moment it was marked delivered. The workflow runs this once per order (bts.delivered_at guard).
+// the shop field bts.use_days (internal estimates, never shown to customers). "Today" = the order's bts.delivered_at
+// (when delivery was recorded). The daily workflow runs this once per order (it tags the order bts-p1 first).
 
 const FALLBACK_DAYS = { c: 60, s: 35, m: 35, d: 28 };
 const DAY = 86400000;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 
+// The order comes from the trigger (input.order) or, in the daily workflow, from the "For each" item
+// (input.getOrderDataForeachitem or similar); "now" is the scheduled run time when there is one.
+const pickOrder = (input) => input.order || Object.entries(input).find(([k]) => /foreachitem$/i.test(k))?.[1] || {};
+const nowOf = (input, o) => Date.parse(input.scheduledAt || '') || Date.parse(o.updatedAt || '') || Date.now();
+
 export default function main(input) {
-  const order = input.order || {};
+  const order = pickOrder(input);
   let days = FALLBACK_DAYS;
   try { days = { ...FALLBACK_DAYS, ...JSON.parse(input.shop.useDays.value) }; } catch (e) { /* keep fallback */ }
-  const today = Date.parse(iso(order.updatedAt || Date.now()));
+  const delivered = order.deliveredAt && order.deliveredAt.value;
+  const today = Date.parse(iso(delivered || nowOf(input, order)));
   const units = { c: 0, s: 0, m: 0, d: 0 };
   for (const li of order.lineItems || []) {
     const q = Number(li.currentQuantity) || 0;
