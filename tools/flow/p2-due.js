@@ -15,6 +15,8 @@
 //   type Output {
 //     "true = send P2 now (8+ days after delivery, order not cancelled or refunded)"
 //     due: Boolean!
+//     "true = never send P2 for this order (cancelled, refunded or voided): tag it bts-p2 so the daily query drops it"
+//     skip: Boolean!
 //   }
 //
 // P1 goes out at the first 9:00 run after delivery is recorded, so 8 days after delivery ≈ 7 days after P1.
@@ -26,5 +28,7 @@ export default function main(input) {
   const now = Date.parse(input.scheduledAt || '') || Date.now();
   const at = Date.parse((o.deliveredAt && o.deliveredAt.value) || '');
   const bad = !!o.cancelledAt || /REFUNDED|VOIDED/.test(o.displayFinancialStatus || '') && o.displayFinancialStatus !== 'PARTIALLY_REFUNDED';
-  return { due: Number.isFinite(at) && !bad && now - at >= 8 * 86400000 };
+  // skip = a permanent no. Without it, cancelled/refunded orders would stay in the daily query forever and, past 100
+  // of them, crowd newer orders out of "Get order data" (limit 100, oldest first).
+  return { due: Number.isFinite(at) && !bad && now - at >= 8 * 86400000, skip: bad };
 }

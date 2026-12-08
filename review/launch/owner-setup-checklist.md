@@ -198,7 +198,7 @@ in `tools/flow/`: each has three parts to paste (Input query, Output schema, Cod
 
 **F3/F4 → replaced (7 Dec).** This store's Flow has no "Order tags added" trigger, so delivery is recorded by
 `BTS · Delivered · record` (trigger "Order updated") and three daily 9:00 workflows do restock dates, P1 and P2.
-Exact build: `review/launch/mac-build-task-2.md` §3.
+Exact build: `review/launch/mac-build-task-2.md` §3, then the D2/D3 fix in `review/launch/mac-build-task-3.md`.
 
 **Phase 2, build later (I'll give the same kind of steps when Phase 1 has run for a few weeks):**
 - C1 bag

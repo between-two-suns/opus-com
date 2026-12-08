@@ -10,6 +10,8 @@
 //       customer { last: metafield(namespace: "bts", key: "last_marketing_at") { value } }
 //     }
 //   }
+// In Flow's daily workflows the input uses Flow's metafield variable instead:
+//   query { scheduledAt getOrderDataForeachitem { updatedAt customer { lastMarketingEmail { value } } } }
 //
 // Output (paste into "Output schema"):
 //   type Output {
@@ -28,6 +30,8 @@ export default function main(input) {
   const o = pickOrder(input);
   const c = o.customer || input.customer || {};
   const now = nowOf(input, o);
-  const last = c.last && c.last.value ? Date.parse(c.last.value) : NaN;
+  // Shopify Flow names the bts.last_marketing_at variable lastMarketingEmail and won't let it be renamed to `last`.
+  const lm = c.last || c.lastMarketingEmail;
+  const last = lm && lm.value ? Date.parse(lm.value) : NaN;
   return { ok: !(Number.isFinite(last) && now - last < 86400000) };
 }
