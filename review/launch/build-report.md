@@ -194,3 +194,29 @@ So no gaps to report.
 - During the build, other text on the Mac's clipboard got pasted into a few email bodies and one value field, because
   the clipboard was in use at the same time. Every case was caught on screen and re-pasted from the repo file, and the
   final drafts were checked visually.
+
+---
+
+# Round 3 (2026-12-08): dead orders in D3
+
+Everything stays **Inactive**. Nothing was sent and no test sends were made. All 8 workflows are Inactive in the list
+(`build-shots/Flow-all-workflows-inactive-round3.jpg`).
+
+### D3 Daily 3 · P2 check-in
+- **First Run code (`p2-due.js`):**
+  - The output schema now matches the `type Output { … }` block in the file: `due` and `skip`.
+  - The code is the whole current file (34 lines).
+  - The input query is unchanged.
+  - Both new outputs show in the variable picker (`runCode.due`, `runCode.skip`).
+- **"Run code due is equal to true" → False:**
+  - New condition "Run code skip is equal to true".
+    - **True:** Add order tags `bts-p2`.
+    - **False:** nothing.
+  - Screenshot: `D3-r3-skip.jpg`.
+- **Gate (`bts-test` AND SUBSCRIBED) → False:** Add order tags `bts-p2`. Screenshot: `D3-r3-gate-false.jpg`.
+- On the canvas I dragged the two new tag steps apart, so each link line is clearly seen to come from the right branch.
+  This only moved boxes; the logic is unchanged.
+
+### D2 Daily 2 · P1 getting started
+- The gate condition has one more AND rule: "display financial status is not equal to VOIDED". The False branch still
+  adds `bts-p1`. Screenshot: `D2-r3-gate.jpg`.
