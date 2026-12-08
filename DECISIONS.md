@@ -1690,3 +1690,14 @@ Each entry: decision · why · reversibility. Newest last.
   (Shopify's own "Recover abandoned checkout" included), nothing sent. The Flow build is complete. Owner checklist §11
   updated for the daily design (which workflows to switch on for testing, keep Shopify's recovery off, payment-name
   screenshot, P2 test row). Next: inbox tests (§10) and test orders (§11).
+
+445. **Test run handed to the Mac session (8 Dec).** Owner: "Can't u test it urself". This session can't send or read
+  email or click admin, so the Mac session (Chrome) runs `review/launch/mac-test-task.md` and this session checks
+  results by API between visits. The owner typing the command is the OK for: 7 `BTS ·` workflows on during the test
+  (all gated to `bts-test`), 2 test customers (Gmail plus addresses `+btsar` / `+btsen`; full address never written to
+  the repo), about 4 test orders. Three visits: A today (switch on, customers, 20 Messaging test sends, T1 AR COD +
+  WELCOME75, T2 code limits, T3 abandon → K1, T8 EN COD Core Duo + SPF with the SPF refunded, T6 refused/cancelled,
+  inbox screenshots, UTM), B after the next 9:00 run (P1 "all" AR / "core" EN, no K2, tags, T5 duplicate check, T9
+  unsubscribe), C a day later (P2 after this session backdates T1's `bts.delivered_at` by 8 days on the test order
+  only; switch everything off; cancel/archive test orders). Owner still: type the storefront password, and look at a
+  few emails on the iPhone (Mail app, dark mode), which Chrome can't show.

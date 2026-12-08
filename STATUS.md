@@ -18,6 +18,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Emails, test run (8 Dec, DECISIONS 445):** Mac session runs `review/launch/mac-test-task.md` (visits A/B/C over 3 days); results in `review/launch/test-report.md`; I check by API after each visit and backdate T1's delivery date before visit C.
 - **Emails, build complete (8 Dec, DECISIONS 444):** all automations built and Inactive, round 3 fix checked. Next: owner inbox tests and test orders (`review/launch/owner-setup-checklist.md` §10–11), then activation on the owner's word.
 - **Emails, build round 2 (8 Dec, DECISIONS 443):** all workflows built and Inactive (W, K, F2, D0 delivery record, D1–D3 daily). One fix to make on the Mac: `review/launch/mac-build-task-3.md` (D3 tags dead orders `bts-p2`; D2 gate rules out VOIDED). Then inbox tests and test orders (owner checklist §10–11).
 - **Emails, build (7 Dec, DECISIONS 442):** built in admin and still off: EN order emails (AR re-installed), Welcome, Checkout recovery, F2. Next: Mac session runs `review/launch/mac-build-task-2.md` (K2/K3 button links, delivery-record + 3 daily workflows). Owner: Judge.me 30-day limit (one click), then inbox tests and test orders.
