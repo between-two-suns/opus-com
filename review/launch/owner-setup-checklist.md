@@ -225,15 +225,22 @@ The restock dates are already being recorded by F3 from the first delivered orde
 Use the `bts-test` customers. To test the marketing workflows, turn them **on** for the test: the `bts-test` gate means
 only test customers can receive anything. Turn them off again after.
 
+Turn on for the test (Apps → Flow → open each → **Turn on workflow**): `BTS · W Welcome`, `BTS · K Checkout recovery`,
+`BTS · Delivered · cash collected`, `BTS · Delivered · record`, `BTS · Daily 1 · restock dates`,
+`BTS · Daily 2 · P1 getting started`, `BTS · Daily 3 · P2 check-in`. **Leave Shopify's own "Recover abandoned checkout"
+off** (with it on, test 3 would get two reminders). The daily ones run at 9:00 Cairo time, so results show the next
+morning.
+
 | # | Test | Do | Expected |
 |---|---|---|---|
 | 1 | Arabic COD + welcome code | New email, from `/ar`, order EGP 800+ with WELCOME75, cash on delivery | Arabic confirmation with Arabic names and the COD note; code accepted |
 | 2 | Code limits | Same code with an existing customer; then with a Stock-Up only | Refused both times |
 | 3 | Checkout recovery stops on COD | Start a checkout, leave it 1 h → K1. Start another and finish with COD | K1 arrives for the first; nothing for the second |
-| 4 | Delivery | Fulfil order 1 → shipping email. Then mark it **Paid** | Tag `delivered` → F3 fills the dates → P1-version email the next morning |
-| 5 | No duplicates | Remove and re-add the tag `delivered` on the same order | No second P1; restock dates unchanged |
+| 4 | Delivery | Fulfil order 1 → shipping email. Then mark it **Paid** | Order gets tags `delivered` and `bts-recorded`. 📸 the order's **Payment method** name (I check it matches the workflows). Next 9:00: restock dates on the customer, P1 email for what she bought |
+| 5 | No duplicates | After that 9:00 run, remove and re-add the tag `delivered` on the same order | No second P1; restock dates unchanged |
+| 5b | Check-in | Wait 8 days after test 4 (or tell me and I suggest a shortcut) | P2 arrives at 9:00 on day 8 or 9, once |
 | 6 | Refused | New COD order, fulfil, then cancel | Cancellation email ("you weren't charged"); no P1, no review email |
-| 7 | Refund | Card or COD order, refund one item | Refund email lists that item; P2 skipped if fully refunded |
+| 7 | Refund | Card or COD order, refund one item | Refund email lists that item; P2 skipped if fully refunded (order gets `bts-p2`, no email) |
 | 8 | English | Repeat test 1 from the English site | Everything in English |
 | 9 | Unsubscribe | Click unsubscribe in a marketing email | No more marketing; order emails still arrive |
 | 10 | Tracking | Click a link in a test marketing email | The URL ends with `utm_source=bts_email…`. 📸 I check it shows in Analytics |

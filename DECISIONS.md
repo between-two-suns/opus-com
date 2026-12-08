@@ -1683,3 +1683,10 @@ Each entry: decision · why · reversibility. Newest last.
   - **Note for activation:** orders delivered while the `bts-test` gate is on get tagged `bts-p1`/`bts-p2` and never
     receive P1/P2 later, which is intended (no stale emails at launch). Shopify's default "Recover abandoned checkout"
     workflow must stay off; `BTS · K Checkout recovery` replaces it.
+
+444. **Owner's Mac build, round 3 checked (8 Dec).** `mac-build-task-3.md` done as written (report "Round 3", shots
+  `D3-r3-skip.jpg`, `D3-r3-gate-false.jpg`, `D2-r3-gate.jpg`, `Flow-all-workflows-inactive-round3.jpg`): D3 Run code has
+  `due` + `skip`; skip → tag `bts-p2`; gate False → tag `bts-p2`; D2 gate rules out VOIDED. All 8 workflows Inactive
+  (Shopify's own "Recover abandoned checkout" included), nothing sent. The Flow build is complete. Owner checklist §11
+  updated for the daily design (which workflows to switch on for testing, keep Shopify's recovery off, payment-name
+  screenshot, P2 test row). Next: inbox tests (§10) and test orders (§11).
