@@ -1663,3 +1663,23 @@ Each entry: decision · why · reversibility. Newest last.
     - Judge.me 30-day request limit: one click by the owner.
     - The COD gateway name is unconfirmed until the first COD test order.
     - Shopify's template keeps a "no other abandoned checkout in the last 24 h" filter in K; accepted, it matches the frequency rule.
+
+443. **Owner's Mac build, round 2 review (8 Dec).** The Mac session built everything in `mac-build-task-2.md`, all
+  Inactive, nothing sent (report: `review/launch/build-report.md` "Round 2"; shots in `build-shots/`).
+  - **Built:** K2/K3 re-pasted EN+AR; empty "New Workflow" deleted; `BTS · Delivered · record` (D0) and the three
+    daily 09:00 workflows (D1 restock dates, D2 P1, D3 P2). Flow offers Run code, Get order data, For each, Send
+    marketing email inside the loop, and Scheduled time, so there are no gaps.
+  - **Accepted differences:** K2/K3 rely on Shopify's own checkout section for the checkout button, as K1 does (the
+    editor can't take the checkout URL in Custom Liquid). Run code reads metafields through Flow metafield variables
+    (no aliases or `metafield()` in nested fields); Flow names `bts.last_marketing_at` `lastMarketingEmail`, so
+    `frequency-check.js` reads both names. D2 sets `bts-p1-sent`, `p1_order` and `last_marketing_at` just before the
+    send instead of after (no branch merging in Flow; safer against duplicates). The D0 COD case is a separate step
+    (no AND group inside OR); same logic.
+  - **Fixed (my design gap):** in D3, cancelled/refunded orders and gate failures were never tagged `bts-p2`, so they
+    would stay in the daily query (100, oldest first) for ever and in time crowd newer orders out. `p2-due.js` now also
+    outputs `skip` (cancelled, refunded or voided); D3 tags `bts-p2` on skip and on gate failure. D2 gate also rules
+    out VOIDED. Tests `node tools/flow/test.mjs` 42/42 (skip cases, Flow variable name). Steps:
+    `review/launch/mac-build-task-3.md`.
+  - **Note for activation:** orders delivered while the `bts-test` gate is on get tagged `bts-p1`/`bts-p2` and never
+    receive P1/P2 later, which is intended (no stale emails at launch). Shopify's default "Recover abandoned checkout"
+    workflow must stay off; `BTS · K Checkout recovery` replaces it.
