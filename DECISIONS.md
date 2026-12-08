@@ -1701,3 +1701,12 @@ Each entry: decision · why · reversibility. Newest last.
   unsubscribe), C a day later (P2 after this session backdates T1's `bts.delivered_at` by 8 days on the test order
   only; switch everything off; cancel/archive test orders). Owner still: type the storefront password, and look at a
   few emails on the iPhone (Mail app, dark mode), which Chrome can't show.
+
+446. **Short test instead of the full test (8 Dec).** Owner asked whether every test is needed; recommendation: a short
+  test of the parts that can fail silently (never-run Flow steps, the real COD payment name, Arabic language routing,
+  real-inbox rendering) and skip what is Shopify's own or already code-tested (unsubscribe, code limits, refund and
+  cancel emails, UTM, duplicates). Owner: "So should we do a full test or a short test" → short. `mac-test-task.md`
+  rewritten: 1 Arabic test customer (`+btsar`), W1, abandoned checkout → K1, one Full Ritual COD order with WELCOME75 →
+  fulfil → mark paid (tags, payment name, delivered_at), next day P1 "all", then P2 after this session backdates the
+  test order's `bts.delivered_at`; then all off and the order cancelled and archived. Owner glances at 3–4 emails on the
+  iPhone in dark mode.
