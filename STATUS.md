@@ -160,6 +160,7 @@ To revert the site: in Shopify, preview or rename that snapshot theme (or copy i
 - Reviews app not installed (slot ready)
 
 ## Known issues
+- Version 1.1 still has the old cart set-upgrade order (remove first, then add); fixed on Version 1.2 only (DECISIONS 453).
 - Shopify's existing transparent renders have wide transparent padding, so bottles render slightly smaller in cards than in the local preview.
 - iOS Safari not tested on device; hero falls back to JS on Safari < 26.
 - `/account/login` is Shopify-hosted (new customer accounts); the branded login card only shows with classic accounts.

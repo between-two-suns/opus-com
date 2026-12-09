@@ -723,22 +723,34 @@ document.addEventListener('change', (event) => {
   changeLine(Number(input.dataset.lineQty), qty, input.closest('[data-cart-root]'));
 });
 
-// Bag: upgrade a set in one tap (a duo to The Clear & Protect Trio, a three-step set to The Full Ritual): remove the line, add the bigger set.
+// Bag: upgrade a set in one tap (a duo to The Clear & Protect Trio, a three-step set to The Full Ritual).
+// Add the bigger set FIRST and remove the smaller line only once that add succeeded: if the add fails
+// (sold out, network), her bag stays exactly as it was instead of losing the set she had (DECISIONS 453).
 document.addEventListener('click', async (event) => {
   const btn = event.target.closest('[data-upgrade-line]');
   if (!btn) return;
   event.preventDefault();
+  if (btn.disabled || btn.classList.contains('is-loading')) return; // ignore double taps
   const root = btn.closest('[data-cart-root]');
   root?.classList.add('is-updating');
   btn.classList.add('is-loading');
+  btn.disabled = true;
   try {
-    await fetch(BTS.routes.cartChange + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: btn.dataset.upgradeLine, quantity: 0 }) });
     await Cart.add([{ id: Number(btn.dataset.upgradeTo), quantity: 1 }]);
+    try {
+      const removed = await Cart.request(BTS.routes.cartChange + '.js', { id: btn.dataset.upgradeLine, quantity: 0 });
+      await Cart.render(removed.sections);
+    } catch (err) {
+      // The bigger set is in; only the old line is still there. Say so plainly; she can remove it herself.
+      toast(err.message);
+    }
     announce(BTS.strings?.added || 'Added');
     if (document.body.classList.contains('template-cart')) window.location.reload();
   } catch (err) {
-    toast(err.message);
+    toast(err.message); // the add failed: nothing was removed
   } finally {
+    btn.classList.remove('is-loading');
+    btn.disabled = false;
     $$('[data-cart-root]').forEach((r) => r.classList.remove('is-updating'));
   }
 });

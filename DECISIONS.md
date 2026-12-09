@@ -1848,3 +1848,16 @@ Each entry: decision · why · reversibility. Newest last.
   - The same spacer goes into the Messaging previews (`tools/email/build.mjs`). The paste files are unaffected, because
     Messaging has its own preview-text field.
 - **Tests:** 34/34; email QA: 0 issues. Installs with the English re-paste and the Arabic registration (DECISIONS 450).
+
+## 453. Cart set upgrade: add the bigger set first (9 Dec)
+
+- **Owner: "Please fix the bts issue."** Found while writing the cross-store playbook: the one-tap upgrade in the bag
+  (duo → The Clear & Protect Trio, three-step set → The Full Ritual) removed the smaller set *before* adding the bigger
+  one. If the add failed (sold out, network), she was left with neither.
+- **Fix** (`assets/theme.js`): add the bigger set first; remove the smaller line only after the add succeeded. If the
+  add fails, nothing is removed and a toast explains why. Double taps are ignored while it works; the button comes back
+  usable afterwards.
+- **Tests** (`tools/qa/flows.js`): the existing upgrade test now also checks the bag ends with exactly one line; a new
+  test forces the add to fail (422) and checks the duo is still in the bag and the button works again. flows 416/416.
+- **Deployed to Version 1.2 only** (theme.js MD5 `03441f4def736ef3ab8c3265ec5049fb`, checksum verified). Version 1.1
+  keeps the old order on purpose (it stays untouched as the fallback). Live index MD5 unchanged.
