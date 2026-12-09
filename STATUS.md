@@ -18,6 +18,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Flow redesign (9 Dec, DECISIONS 448):** Run code isn't allowed inside loops, so the per-order code moved to the new `BTS · Delivered · process`, and Daily 1 is deleted. Mac builds it during test visit A, before the order (`review/launch/mac-flow-redesign.md`).
 - **Arabic RTL fix (9 Dec, DECISIONS 447):** Arabic paste files and order emails now carry inline direction. Mac re-pastes the 18 Arabic marketing emails after test visit A (`review/launch/mac-arabic-repaste.md`). Order emails: re-register only if the test's Arabic confirmation shows the fault.
 - **Emails, test run (8 Dec, DECISIONS 445):** Mac session runs the short test `review/launch/mac-test-task.md` (visits A/B/C over 3 days, DECISIONS 446); results in `review/launch/test-report.md`; I check by API after each visit and backdate T1's delivery date before visit C.
 - **Emails, build complete (8 Dec, DECISIONS 444):** all automations built and Inactive, round 3 fix checked. Next: owner inbox tests and test orders (`review/launch/owner-setup-checklist.md` §10–11), then activation on the owner's word.

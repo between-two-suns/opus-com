@@ -1,4 +1,5 @@
-// Shopify Flow "Run code" step for the delivered-order workflow: new estimated restock dates for this customer.
+// Shopify Flow "Run code" step in `BTS · Delivered · process` (once per order): new estimated restock dates for this
+// customer.
 // Paste this whole file into the Run code step's Code box.
 //
 // Input (paste into "Input query"):

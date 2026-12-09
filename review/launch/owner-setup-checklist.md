@@ -226,8 +226,8 @@ Use the `bts-test` customers. To test the marketing workflows, turn them **on** 
 only test customers can receive anything. Turn them off again after.
 
 Turn on for the test (Apps → Flow → open each → **Turn on workflow**): `BTS · W Welcome`, `BTS · K Checkout recovery`,
-`BTS · Delivered · cash collected`, `BTS · Delivered · record`, `BTS · Daily 1 · restock dates`,
-`BTS · Daily 2 · P1 getting started`, `BTS · Daily 3 · P2 check-in`. **Leave Shopify's own "Recover abandoned checkout"
+`BTS · Delivered · record`, `BTS · Delivered · process`, `BTS · Daily 2 · P1 getting started`,
+`BTS · Daily 3 · P2 check-in`. `BTS · Delivered · cash collected` stays **off** (9 Dec redesign). **Leave Shopify's own "Recover abandoned checkout"
 off** (with it on, test 3 would get two reminders). The daily ones run at 9:00 Cairo time, so results show the next
 morning.
 
@@ -253,10 +253,12 @@ Turn things on in this order, one per day, so a problem is easy to trace:
 
 1. Order emails: already live as soon as they're pasted. They only go to people who order.
 2. Judge.me requests at 18 days.
-3. F1/F2/F3: delivery recording, data only.
-4. Welcome: remove the `bts-test` step → **Turn on**.
+3. `BTS · Delivered · record` and `BTS · Delivered · process`: delivery recording and restock dates, data only.
+   `BTS · Delivered · cash collected` stays off.
+4. Welcome: remove the `bts-test` step → **Turn on**. Note: it only starts when someone subscribes on the site;
+   people you subscribe or import in admin don't get it (Shopify's trigger).
 5. Checkout recovery: remove the `bts-test` step → **Turn on**.
-6. F4 Getting started + Check-in: remove the `bts-test` step → **Turn on**.
+6. Daily 2 Getting started + Daily 3 Check-in: remove the `bts-test` rule from each gate → **Turn on**.
 
 Phase 2 flows get switched on only after a few weeks of Phase 1 data, and only with your OK.
 

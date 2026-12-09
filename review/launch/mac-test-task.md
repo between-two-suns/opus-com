@@ -86,18 +86,22 @@ Save. **W1** (welcome) should arrive in Arabic within a few minutes.
 
 ## Visit B: tomorrow after 9:30 Cairo time (about 10 min)
 
+Design changed on 9 Dec: see `mac-flow-redesign.md`.
+
 `git pull --rebase origin opus-build` first, and read any note the cloud session left in `test-report.md`.
 
 1. **Gmail:** expect **P1 "all"** (getting started, Full Ritual version) in Arabic, **once**. 📸 `B-P1.jpg`.
-2. **The order:** expect tags `bts-recorded`, `bts-restocked`, `bts-p1`, `bts-p1-sent`. 📸 `B-order.jpg`.
+2. **The order:**
+   - Expect tags `bts-recorded`, `bts-processed`, `bts-p1`, `bts-p1-sent` and `bts-p2-on-<a date 7 days ahead>`.
+     📸 `B-order.jpg`.
+   - **For the test only:** remove that `bts-p2-on-…` tag and add `bts-p2-on-<tomorrow's date>` (format `YYYY-MM-DD`),
+     so P2 comes tomorrow instead of in 7 days.
 3. Report as "Visit B", push, and tell the owner: "Visit B done. Tell the cloud session: test B done."
 
 ## Visit C: the morning after, after 9:30 (about 5 min)
 
-The cloud session moves the test order's delivery date back 8 days after visit B, so the check-in email comes now.
-
-1. **Gmail:** expect **P2** (check-in) in Arabic, once. 📸 `C-P2.jpg`.
-2. **Switch off** all 7 `BTS ·` workflows. 📸 `C-flow-list.jpg`: all Inactive.
+1. **Gmail:** expect **P2** (check-in) in Arabic, **once**. 📸 `C-P2.jpg`. The order now also has the tag `bts-p2`.
+2. **Switch off** all the `BTS ·` workflows that were on for the test. 📸 `C-flow-list.jpg`: all Inactive.
 3. **Clean up:**
    - Cancel the test order (restock on, notify **off**), then archive it.
    - Keep the test customer for later tests.
