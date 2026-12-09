@@ -51,7 +51,7 @@ const nowOf = (input, o) => Date.parse(input.scheduledAt || '') || Date.parse(o.
 export default function main(input) {
   const order = pickOrder(input);
   let days = FALLBACK_DAYS;
-  try { days = { ...FALLBACK_DAYS, ...JSON.parse(input.shop.useDays.value) }; } catch (e) { /* keep fallback */ }
+  try { days = { ...FALLBACK_DAYS, ...JSON.parse(input.shop.useDays.value) }; } catch { /* keep fallback */ }
   const delivered = order.deliveredAt && order.deliveredAt.value;
   const today = Date.parse(iso(delivered || nowOf(input, order)));
   const units = { c: 0, s: 0, m: 0, d: 0 };

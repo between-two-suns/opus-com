@@ -292,9 +292,24 @@ for (const loc of ['', '/ar']) {
     await openBag(page, 4000);
     ok(`${tag} bag offers the Trio upgrade`, await page.locator('#CartDrawer .cart-upgrade').isVisible());
     await page.locator('#CartDrawer [data-upgrade-line]').click();
-    await page.waitForFunction(() => !document.querySelector('#CartDrawer .cart-upgrade'), null, { timeout: 5000 }).catch(() => {});
+    // the bigger set is added first, then the old line is removed: wait for both renders (DECISIONS 453)
+    await page.waitForFunction(() => !document.querySelector('#CartDrawer .cart-upgrade') && document.querySelectorAll('#CartDrawer .cart-line').length === 1, null, { timeout: 5000 }).catch(() => {});
     const upLines = await page.$$eval('#CartDrawer .cart-line', (l) => l.map((x) => x.textContent));
     ok(`${tag} upgrade swaps duo for the Trio`, upLines.length === 1 && (await count(page)) === '1', `lines=${upLines.length} count=${await count(page)}`);
+
+    // Upgrade whose add fails (sold out / network): the duo must still be in the bag (DECISIONS 453)
+    await page.keyboard.press('Escape');
+    await page.evaluate(async () => { await fetch('/cart/clear.js', { method: 'POST' }); await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: BTS.bundles.find((x) => String(x.steps) === '2,4').id, quantity: 1 }] }) }); });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.evaluate(() => BTS.openDialog('CartDrawer'));
+    await page.waitForTimeout(500);
+    await page.route('**/cart/add.js', (r) => r.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ status: 422, message: 'Sold out', description: 'Sold out' }) }));
+    await page.locator('#CartDrawer [data-upgrade-line]').first().click();
+    await page.waitForTimeout(1200);
+    await page.unroute('**/cart/add.js');
+    const failHandles = await page.evaluate(() => fetch('/cart.js').then((r) => r.json()).then((c) => c.items.map((i) => i.handle).join(',')));
+    ok(`${tag} failed upgrade keeps the duo in the bag`, failHandles === 'clear-protect-duo', failHandles);
+    ok(`${tag} failed upgrade button is usable again`, await page.locator('#CartDrawer [data-upgrade-line]').first().isEnabled());
 
     // A three-step set in the bag: switching to The Full Ritual beats adding the missing step alone
     await page.keyboard.press('Escape');

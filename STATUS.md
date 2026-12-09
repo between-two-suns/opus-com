@@ -21,6 +21,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 - **Flow redesign (9 Dec, DECISIONS 448):** Run code isn't allowed inside loops, so the per-order code moved to the new `BTS · Delivered · process`, and Daily 1 is deleted. Mac builds it during test visit A, before the order (`review/launch/mac-flow-redesign.md`).
 - **Email audit (9 Dec, DECISIONS 450):** all 36 phase-1 emails checked at phone width under Gmail-app conditions. Fixed: welcome-code width, Arabic brand wrap, W2 dead photo links, P1 step numbers and wrapping, the stray line before the footer, "+1" in Arabic, SPF 50+ splitting, and cropped order-email thumbnails. To install: `mac-arabic-repaste.md` (34 Messaging pastes and 5 English order emails), then the cloud session registers the 5 Arabic order emails.
 - **Order confirmation sets (9 Dec, DECISIONS 451):** a set now shows as one line at its full price with its products underneath, and the totals add up (copied from test order #1001). **Launch blocker:** free-delivery rates (checklist §5) aren't set up. Test order #1001 to Cairo paid EGP 118 on 1,624, while the site and emails promise free delivery from 1,200.
+- **Test visit A passed (9 Dec, DECISIONS 454):** welcome, checkout reminder and test order #1001 all worked; COD name confirmed. All 5 Arabic order emails installed (outdated: false). Next: visit B after 9:30 on 10 Dec. Launch blocker still open: free-delivery rates (§5).
 - **Arabic RTL fix (9 Dec, DECISIONS 447):** Arabic paste files and order emails now carry inline direction. Mac re-pastes the 18 Arabic marketing emails after test visit A (`review/launch/mac-arabic-repaste.md`). Order emails: re-register only if the test's Arabic confirmation shows the fault.
 - **Emails, test run (8 Dec, DECISIONS 445):** Mac session runs the short test `review/launch/mac-test-task.md` (visits A/B/C over 3 days, DECISIONS 446); results in `review/launch/test-report.md`; I check by API after each visit and backdate T1's delivery date before visit C.
 - **Emails, build complete (8 Dec, DECISIONS 444):** all automations built and Inactive, round 3 fix checked. Next: owner inbox tests and test orders (`review/launch/owner-setup-checklist.md` §10–11), then activation on the owner's word.
@@ -160,6 +161,7 @@ To revert the site: in Shopify, preview or rename that snapshot theme (or copy i
 - Reviews app not installed (slot ready)
 
 ## Known issues
+- Version 1.1 still has the old cart set-upgrade order (remove first, then add); fixed on Version 1.2 only (DECISIONS 453).
 - Shopify's existing transparent renders have wide transparent padding, so bottles render slightly smaller in cards than in the local preview.
 - iOS Safari not tested on device; hero falls back to JS on Safari < 26.
 - `/account/login` is Shopify-hosted (new customer accounts); the branded login card only shows with classic accounts.

@@ -1848,3 +1848,37 @@ Each entry: decision · why · reversibility. Newest last.
   - The same spacer goes into the Messaging previews (`tools/email/build.mjs`). The paste files are unaffected, because
     Messaging has its own preview-text field.
 - **Tests:** 34/34; email QA: 0 issues. Installs with the English re-paste and the Arabic registration (DECISIONS 450).
+
+## 453. Cart set upgrade: add the bigger set first (9 Dec)
+
+- **Owner: "Please fix the bts issue."** Found while writing the cross-store playbook: the one-tap upgrade in the bag
+  (duo → The Clear & Protect Trio, three-step set → The Full Ritual) removed the smaller set *before* adding the bigger
+  one. If the add failed (sold out, network), she was left with neither.
+- **Fix** (`assets/theme.js`): add the bigger set first; remove the smaller line only after the add succeeded. If the
+  add fails, nothing is removed and a toast explains why. Double taps are ignored while it works; the button comes back
+  usable afterwards.
+- **Tests** (`tools/qa/flows.js`): the existing upgrade test now also checks the bag ends with exactly one line; a new
+  test forces the add to fail (422) and checks the duo is still in the bag and the button works again. flows 416/416.
+- **Deployed to Version 1.2 only** (theme.js MD5 `03441f4def736ef3ab8c3265ec5049fb`, checksum verified). Version 1.1
+  keeps the old order on purpose (it stays untouched as the fallback). Live index MD5 unchanged.
+
+## 454. Test visit A passed; Arabic order emails installed (9 Dec)
+
+- **Test A (short end-to-end test, Mac session + API checks):** passed.
+  - Arabic welcome email (W1) arrived in Arabic after a footer sign-up. Staff-made subscriptions in admin do not start
+    the welcome series (Shopify's trigger ignores them): noted for launch.
+  - Checkout reminder K1 arrived in Arabic one hour after the checkout was left.
+  - Test order #1001 (Arabic, The Full Ritual, WELCOME75, cash on delivery): fulfilled and marked paid. The API shows
+    tags `bts-processed`, `bts-recorded`; `delivered_at` and `p1_version` set; payment name
+    **"Cash on Delivery (COD)"** (the name the workflows expect); customer locale `ar-EG`, subscribed.
+- **Re-paste after audit (Mac session):** all 34 Messaging emails re-pasted and Active again; the 5 English order emails
+  saved. Each English body's sha256 equals the digest Shopify reports, so they match `notifications/*.en.liquid` exactly.
+- **Arabic order emails:** all 5 registered with `translationsRegister` (confirmation, shipping, delivered, cancelled,
+  refund); all read back `outdated: false`. They now carry the set-as-one-line display, totals that add up, whole-bottle
+  photos and the new preview lines (DECISIONS 450–452).
+- **Arabic files use visible entities** (`&#8294;`, `&#8297;`, `&nbsp;`) instead of invisible characters, so nothing
+  hidden can get lost when a body is sent through the API. Same rendering; English files unchanged.
+- **Open for the owner:** checkout still charges a flat EGP 118 in Cairo; the free-delivery rates (checklist §5) are not
+  set up, while K2 and the site promise 100 / free from 1,200. Launch blocker, owner's step.
+- **Next:** visit B after 9:30 on 10 Dec (getting-started email, Arabic, once). Before visit C, move #1001's
+  `delivered_at` back 8 days so the check-in email can be tested the following morning.

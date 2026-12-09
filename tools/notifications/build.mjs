@@ -223,7 +223,10 @@ const hardenRtl = (html) => html.split(/(<[^>]+>)/).map((part) => {
 }).join('');
 fs.mkdirSync(OUT, { recursive: true });
 const NAMES = { confirmation: 'order-confirmation', shipping: 'shipping-confirmation', delivered: 'delivered', cancelled: 'order-cancelled', refund: 'refund' };
-for (const kind of Object.keys(NAMES)) for (const lang of ['en', 'ar']) fs.writeFileSync(path.join(OUT, `${NAMES[kind]}.${lang}.liquid`), lang === 'ar' ? hardenRtl(prices(isolate(email(kind, lang)), lang)) : prices(email(kind, lang), lang));
+// Arabic files are installed through the API (translationsRegister), so invisible characters become visible entities:
+// same rendering, nothing hidden to get wrong when the body is sent (DECISIONS 454).
+const visible = (html) => html.replaceAll('\u2066', '&#8294;').replaceAll('\u2069', '&#8297;').replaceAll('\u00a0', '&nbsp;');
+for (const kind of Object.keys(NAMES)) for (const lang of ['en', 'ar']) fs.writeFileSync(path.join(OUT, `${NAMES[kind]}.${lang}.liquid`), lang === 'ar' ? visible(hardenRtl(prices(isolate(email(kind, lang)), lang))) : prices(email(kind, lang), lang));
 console.log('wrote', fs.readdirSync(OUT).filter((f) => f.endsWith('.liquid')).length, 'templates to', OUT);
 
 // --preview: render each template with a sample order (Liquid + Shopify's notification filters, stubbed)

@@ -220,3 +220,60 @@ Everything stays **Inactive**. Nothing was sent and no test sends were made. All
 ### D2 Daily 2 · P1 getting started
 - The gate condition has one more AND rule: "display financial status is not equal to VOIDED". The False branch still
   adds `bts-p1`. Screenshot: `D2-r3-gate.jpg`.
+
+---
+
+# Flow redesign (2026-12-09, visit A, before the test order)
+
+Done from `review/launch/mac-flow-redesign.md`. Flow only; nothing else changed. Every send stays gated to `bts-test`.
+No test sends were made. Setting an email "active" in the editor sends nothing; Flow refuses to turn a workflow on while
+any of its emails is still a draft.
+
+| Step | What was done | Screenshot |
+|---|---|---|
+| 1. F2 `BTS · Delivered · cash collected` | Turned **off**. It stays off at launch. | `R5-flow-list.jpg` |
+| 2. New `BTS · Delivered · process` | Trigger Order updated (tags only). Condition: tags include `bts-recorded`, no `bts-processed`, cancelled at does not exist. True: add `bts-processed` → Run code `p1-version.js` (input `order`) → Update order metafield `bts.p1_version` → Run code `restock-dates.js` (input `order`) → the "only if not empty" customer `bts.due_c/s/m/d` updates. **On** since 12:38. | `R5-process.jpg` |
+| 3. `BTS · Daily 1 · restock dates` | It was never on. **Deleted** after step 2 worked on the test order. | `R5-flow-list.jpg` |
+| 4. `BTS · Daily 2 · P1 getting started` | Rebuilt without code: 09:00 Cairo → `tag:bts-recorded AND -tag:bts-p1` (created at asc, 100) → loop → 5-rule gate (`bts-test`, SUBSCRIBED, not cancelled, ≠ REFUNDED, ≠ VOIDED). False: `bts-p1`. True: `bts-p1` → version exists and ≠ `none` → tags `bts-p1-sent` + `bts-p2-on-{{ scheduledAt \| date_plus: "7 days" \| date: "%Y-%m-%d" }}` → `bts.p1_order` → locale split → 20 version checks → 20 P1 emails. All 20 emails set active. **On** since 13:40. | `R5-D2.jpg` |
+| 5. `BTS · Daily 3 · P2 check-in` | Rebuilt without code: 09:00 Cairo → the advanced query from the task, pasted exactly (Flow accepted the Liquid, no error) → loop → same 5-rule gate. False: `bts-p2`. True: `bts-p2` → locale split → P2 AR / EN. Both emails set active. **On** since 13:52. | `R5-D3.jpg` |
+
+**Workflow list now:** W, K, record, process, Daily 2, Daily 3 **Active**. F2 and Shopify's own "Recover abandoned
+checkout" **Inactive**. Daily 1 gone.
+
+**Repo change:** `tools/flow/restock-dates.js` line 54 now has `catch {` instead of `catch (e) {`. Flow's code checker
+refused the unused `e`. Nothing else in the code changed.
+
+**Checked on the test order (#1001, A4):** after Mark as paid, within two minutes the order had tags `bts-recorded` and
+`bts-processed`, `bts.delivered_at` was filled, and **Getting-started email version = `all`** (The Full Ritual). The
+customer got `due_d` 2027-01-06, `due_s` and `due_m` 2027-01-13, `due_c` 2027-02-07: delivery day + 28 / 35 / 35 / 60
+days, which matches the shop's `use_days`. The order field **"Counted for restock dates"** (`bts.restock_counted`) stays
+empty. The redesign doesn't use it, so it can be deleted, or kept as a spare.
+
+**Canvas note:** in Daily 2, a drag meant to pan the canvas moved the Arabic "core" send box a little. Only its position
+changed; its link and email are the same.
+
+---
+
+# Re-paste after audit (2026-12-09, after visit A)
+
+Done from `review/launch/mac-arabic-repaste.md`. Each file was copied fresh to the clipboard just before its paste and
+checked byte for byte against the repo file. After each paste I checked the header comment (right file, right language)
+and the last line number in the editor (= file lines + 1). Subjects, preview text and the Flow workflows were not
+touched. Each email was opened through Edit → Continue (a draft of the live email), pasted, then set back to active, so
+active emails stayed active.
+
+| Where | What | State |
+|---|---|---|
+| W Welcome | W1–W4 AR, W1/W2/W4 EN (W3 EN skipped, file unchanged) | All **Active**. The Arabic now reads from the right. |
+| K Checkout recovery | K1–K3 AR and EN | Pasted the whole file, then deleted Shopify's own "Abandoned checkout" section. The editor accepted the Liquid in all six. All **Active**. |
+| Daily 2 · P1 | all 20 (P1, P1s/c/m/d, P1-core/cpduo/trio/night/mix, AR and EN) | All **Active**. The five "routine" emails share one subject, so each one was identified by its header comment before the paste. |
+| Daily 3 · P2 | P2 AR (P2 EN skipped, file unchanged) | **Active**. |
+| Order notifications | Order confirmation, Shipping confirmation, Delivered (the tracking-number one), Order canceled, Order refund: English "Email body (HTML)" only | Saved. Shopify accepted all five. Subjects and the Arabic versions untouched. |
+
+34 Messaging pastes + 5 notification bodies in total.
+
+- Screenshot: `build-shots/AR-repaste-W1.jpg` (Arabic W1 in the editor after the paste, reading right to left).
+- One test send of the Arabic W1 went to the `+btsar` test address (step 4). No other sends.
+- **Copy mismatch found:** the K2 (pay on arrival) emails, EN and AR, say delivery in Cairo and Giza is 100. The test
+  order (#1001) was charged 118 at checkout. Either the email text or the shipping rate is wrong. Nothing was changed.
+- **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
