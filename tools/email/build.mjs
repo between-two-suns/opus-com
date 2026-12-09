@@ -110,7 +110,7 @@ export function render(email, lang, raw = false) {
   const html = `<!doctype html>
 <html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${email.copy[lang].subject}</title><style>{{FONTS}} @media (max-width:620px){.bts-fluid{max-width:100%!important;margin:0 0 20px!important}}</style></head>
-<body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.copy[lang].preview}</div>
+<body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.copy[lang].preview}${'&#847;&zwnj;&nbsp;'.repeat(60)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#ffffff"><tr><td align="center">
 <table role="presentation" class="bts-wrap" width="600" cellpadding="0" cellspacing="0" dir="${t.dir}" style="border-collapse:collapse;width:100%;max-width:600px;text-align:${t.align}">
 ${bar()}${header()}
