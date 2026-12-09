@@ -1,3 +1,4 @@
+// NOT USED since 9 Dec (DECISIONS 448): Flow forbids Run code inside For each. Kept with its tests for reference.
 // Shopify Flow "Run code" step for the daily workflow's check-in branch: is this order's P2 due today?
 // Paste this whole file into the Run code step's Code box.
 //

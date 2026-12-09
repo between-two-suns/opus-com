@@ -1,4 +1,6 @@
-// Shopify Flow "Run code" step for the delivered-order workflow: picks which P1 (getting started) email to send.
+// Shopify Flow "Run code" step in `BTS · Delivered · process` (once per order; Flow forbids Run code inside For each):
+// picks which P1 (getting started) email to send. The workflow saves the result in the order field bts.p1_version and
+// the daily P1 workflow sends by that field.
 // Paste this whole file into the Run code step's Code box.
 //
 // Input (paste into "Input query"):

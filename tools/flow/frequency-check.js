@@ -1,3 +1,4 @@
+// NOT USED since 9 Dec (DECISIONS 448): Flow forbids Run code inside For each. Kept with its tests for reference.
 // Shopify Flow "Run code" step: may this customer get a marketing email now? (Approved cap: 1 per 24 hours.)
 // Use it right before every "Send marketing email" except checkout recovery. After sending, the workflow sets the
 // customer field bts.last_marketing_at to {{ "now" | date: "%Y-%m-%dT%H:%M:%S%z" }}.

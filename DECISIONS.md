@@ -1729,3 +1729,25 @@ Each entry: decision · why · reversibility. Newest last.
     confirmation shows the same fault on the iPhone, re-register the five (body_html; digests read 9 Dec).
   - **Not ours:** Shopify's Messaging footer (address, "No longer want to receive these emails? Unsubscribe") stays in
     English.
+
+448. **Flow redesign: no code inside loops (9 Dec).** Test visit A found that Flow refuses to turn on the daily
+  workflows: Run code (also Wait and Get data) can't follow "Repeat for each item" (Shopify help, For each loop). Round 2
+  had saved them without that check. Also found: the Welcome trigger ignores subscriptions made by staff in admin; only
+  site sign-ups get W (the test customer re-subscribed through the footer form and W1 arrived in seconds).
+  - **New design** (`review/launch/mac-flow-redesign.md`):
+    - `BTS · Delivered · record` stays as is.
+    - New `BTS · Delivered · process`:
+      - Trigger "Order updated" on tags; runs when `bts-recorded` is present and `bts-processed` absent.
+      - Adds `bts-processed` first, then runs p1-version.js and saves it to the new order field `bts.p1_version`
+        (definition created by API).
+      - Then runs restock-dates.js and updates the customer due dates (D1's tree moves here). D1 is deleted.
+    - Daily 2: gate, then sends by `bts.p1_version`. When it sends, it adds the tag
+      `bts-p2-on-{{ scheduledAt | date_plus: "7 days" | date: "%Y-%m-%d" }}`.
+    - Daily 3 searches `(tag:bts-p2-on-<today> OR <yesterday>) AND -tag:bts-p2`, then gate, then P2. Cancelled,
+      refunded and voided orders are dropped by the gate and tagged done.
+    - F2 `cash collected` is off for good: record already handles cash orders, and two workflows reacting to one
+      payment could count a delivery twice.
+  - **Dropped:** the 24-hour frequency check (it needed code in the loop). In phase 1, W2–W4 stop after a purchase and
+    P1/P2 are 7 days apart, so the only possible overlap is a buyer who abandons another checkout on her P1 day (K1).
+    Accepted as rare. `p2-due.js` and `frequency-check.js` are kept but unused.
+  - **Test:** visit B swaps the order's `bts-p2-on-…` tag to the next day's date, so P2 can be checked a day later.
