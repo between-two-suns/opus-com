@@ -1751,3 +1751,15 @@ Each entry: decision · why · reversibility. Newest last.
     P1/P2 are 7 days apart, so the only possible overlap is a buyer who abandons another checkout on her P1 day (K1).
     Accepted as rare. `p2-due.js` and `frequency-check.js` are kept but unused.
   - **Test:** visit B swaps the order's `bts-p2-on-…` tag to the next day's date, so P2 can be checked a day later.
+
+449. **Checkout recovery draws its own products (9 Dec).** K1 Arabic arrived on time (1 h after the abandoned checkout).
+  Owner: "The design looks weird the product is cut and the full stops are wrong!". The full stops are the known RTL
+  fault (447). The rest came from Shopify's own checkout section: English "Complete your order", "E£399.00", a cropped
+  bottle, left-aligned.
+  - **Fix:** Shopify Messaging's Custom Liquid can read `abandoned_checkout.url` and `abandoned_checkout.line_items`
+    (first five: image_url, product_title, variant_title, quantity; Shopify help "Customizing Shopify Messaging campaigns
+    using Liquid"). The K paste files (EN + AR) now render the product rows in our design. Photos are 72 px wide with
+    natural height, so they're never cut. Quantity is shown; there are no line prices (none documented). The buttons
+    link to `{{ abandoned_checkout.url }}`, and Shopify's section gets deleted.
+  - **Check:** rendered with sample data (liquidjs) and `dir` stripped: `review/emails/k-new/`.
+  - Re-paste of K1–K3 in both languages added to `mac-arabic-repaste.md`.

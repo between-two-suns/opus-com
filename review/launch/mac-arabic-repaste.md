@@ -1,4 +1,4 @@
-# Mac task: re-paste the 18 Arabic marketing emails (right-to-left fix)
+# Mac task: re-paste the 18 Arabic marketing emails (right-to-left fix), plus English K1–K3
 
 **Do this after visit A of `mac-test-task.md` is finished and pushed.** Don't interrupt the test.
 
@@ -32,11 +32,13 @@ Same as before:
    | P1 core, cpduo, trio, night, mix | `P1-core.ar.txt`, `P1-cpduo.ar.txt`, `P1-trio.ar.txt`, `P1-night.ar.txt`, `P1-mix.ar.txt` |
    | P2 | `P2.ar.txt` |
 
-   - **K1, K2, K3:** treat them as in round 2. Leave out the `#checkout` button block, and keep Shopify's own checkout
-     section under the Custom Liquid.
-   - **K1, K2, K3, Arabic only:** in Shopify's checkout section, change the button text from "Complete your order" to
-     **كمّلي طلبك**. If the section has an alignment setting, set it to **right**. The price format ("E£399.00") is
-     the store's setting; leave it. The K1 test on the owner's iPhone showed the English button.
+   - **K1, K2, K3, both languages (6 emails, so English too):** the new files draw the products and the button
+     themselves, from Shopify's checkout data (`abandoned_checkout.line_items` / `.url`).
+     - Paste the **whole** file, button lines included.
+     - Then **delete Shopify's own checkout section** from the email. On the owner's iPhone it showed an English button,
+       a cropped bottle and a left-aligned layout.
+     - Preview with a sample checkout if the editor offers one. It should look like `review/emails/k-new/K1-ar.png`.
+     - If the editor rejects the Liquid, screenshot the message, put Shopify's section back and tell the cloud session.
    - **Clipboard:** copy each file fresh, just before pasting it. In round 2 other text on the clipboard got pasted by
      mistake.
    - Check each draft on screen after pasting. The Arabic should read from the right, and "Between Two Suns" in a title
