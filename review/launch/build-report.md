@@ -251,3 +251,27 @@ empty. The redesign doesn't use it, so it can be deleted, or kept as a spare.
 
 **Canvas note:** in Daily 2, a drag meant to pan the canvas moved the Arabic "core" send box a little. Only its position
 changed; its link and email are the same.
+
+---
+
+# Re-paste after audit (2026-12-09, after visit A) — stopped partway
+
+Done from `review/launch/mac-arabic-repaste.md`. Each file was copied fresh to the clipboard just before its paste and
+checked byte for byte against the repo file. After each paste I checked the header comment (right file, right language)
+and the last line number in the editor (= file lines + 1). Subjects, preview text and the Flow workflows were not
+touched.
+
+| Automation | Emails | State |
+|---|---|---|
+| W Welcome | W1–W4 AR, W1/W2/W4 EN (W3 EN skipped, file unchanged) | Pasted, checked, all **Active**. The Arabic now reads from the right. |
+| K Checkout recovery | K1–K3 AR and EN | Pasted the whole file, then deleted Shopify's own "Abandoned checkout" section. The editor accepted the Liquid in all six. All **Active**. |
+| Daily 2 · P1 | P1 "all four" EN | Pasted and checked (14 lines), but **left as a Draft**: the click on "Set to active" was blocked on my side, so it needs the owner. |
+| Daily 2 · P1 | the other 19 P1 emails | **Not done yet.** |
+| Daily 3 · P2 | P2 AR (P2 EN skipped, file unchanged) | **Not done yet.** |
+| Order notifications | the 5 English bodies | **Not done yet.** |
+
+- Screenshot: `build-shots/AR-repaste-W1.jpg` (Arabic W1 in the editor after the paste, reading right to left).
+- One test send of the Arabic W1 went to the `+btsar` test address (step 4). No other sends.
+- **Copy mismatch found:** the K2 (pay on arrival) emails, EN and AR, say delivery in Cairo and Giza is 100. The test
+  order (#1001) was charged 118 at checkout. Either the email text or the shipping rate is wrong. Nothing was changed.
+- All sends stay gated to `bts-test`, so the P1 draft can't reach a real customer.
