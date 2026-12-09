@@ -34,6 +34,9 @@ Same as before:
 
    - **K1, K2, K3:** treat them as in round 2. Leave out the `#checkout` button block, and keep Shopify's own checkout
      section under the Custom Liquid.
+   - **K1, K2, K3, Arabic only:** in Shopify's checkout section, change the button text from "Complete your order" to
+     **كمّلي طلبك**. If the section has an alignment setting, set it to **right**. The price format ("E£399.00") is
+     the store's setting; leave it. The K1 test on the owner's iPhone showed the English button.
    - **Clipboard:** copy each file fresh, just before pasting it. In round 2 other text on the clipboard got pasted by
      mistake.
    - Check each draft on screen after pasting. The Arabic should read from the right, and "Between Two Suns" in a title
