@@ -96,7 +96,7 @@ const items = (t, kind) => {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
     ${loop}
     <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
+      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${qty}</span></td>
       ${price}
     </tr>
@@ -112,12 +112,12 @@ const refundItems = (t) => `{% assign bts_any = false %}{% for line in line_item
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
     {% if refund_line_items.size > 0 %}{% for line in refund_line_items %}
     <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.line_item.image %}<img src="{{ line.line_item | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
+      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.line_item.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line.line_item | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line.line_item')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.quantity }}</span></td>
     </tr>
     {% endfor %}{% else %}{% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
     <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:12px;background:${C.paper};object-fit:cover">{% endif %}</td>
+      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
     </tr>
     {% endif %}{% endfor %}{% endif %}
