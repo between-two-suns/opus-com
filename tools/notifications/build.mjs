@@ -87,7 +87,7 @@ const AR_NAMES = { 'daily-reset-cleanser': 'غسول ديلي ريست', 'clarit
 const nm = (t, v) => (t.dir !== 'rtl' ? `{{ ${v}.title | replace: 'SPF 50+', 'SPF 50+' }}`
   : `{% case ${v}.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ ${v}.title | replace: 'SPF 50+', 'SPF 50+' }}{% endcase %}`);
 // Line items: order confirmation loops the order's lines; shipping/delivered loop what was in this fulfillment.
-const thumb = (v) => `{% if ${v} %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ ${v} | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}`;
+const thumb = (v) => `{% if ${v} %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="60" height="80" align="center" valign="middle" style="width:60px;height:80px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ ${v} | img_url: '160x160' }}" height="68" alt="" style="display:inline-block;height:68px;width:auto;max-width:52px;border:0"></td></tr></table>{% endif %}`;
 const nameCell = (t, inner) => `<td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}">${inner}</td>`;
 const priceCell = (t, v) => `<td valign="middle" style="padding:12px 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink};text-align:${t.dir === 'rtl' ? 'left' : 'right'};white-space:nowrap">{{ ${v} | money }}</td>`;
 const qtyLine = (t, q) => `<br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${q}</span>`;
@@ -96,7 +96,7 @@ const qtyLine = (t, q) => `<br><span style="font-size:13px;color:${C.muted}">${t
 // rows add up to the subtotal and the discount shows once, in the totals (DECISIONS 451). Shipping/delivered list
 // what was in this fulfillment (the products in the box), without prices.
 const items = (t, kind) => {
-  const rowOpen = `<tr style="border-bottom:1px solid ${C.line}"><td width="64" valign="middle" style="padding:12px 0;width:64px">`;
+  const rowOpen = `<tr style="border-bottom:1px solid ${C.line}"><td width="72" valign="middle" style="padding:12px 0;width:72px">`;
   if (kind === 'confirmation') return `
 <tr><td style="padding:28px 24px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
@@ -126,12 +126,12 @@ const refundItems = (t) => `{% assign bts_any = false %}{% for line in line_item
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
     {% if refund_line_items.size > 0 %}{% for line in refund_line_items %}
     <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.line_item.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line.line_item | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
+      <td width="72" valign="middle" style="padding:12px 0;width:72px">{% if line.line_item.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="60" height="80" align="center" valign="middle" style="width:60px;height:80px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line.line_item | img_url: '160x160' }}" height="68" alt="" style="display:inline-block;height:68px;width:auto;max-width:52px;border:0"></td></tr></table>{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line.line_item')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.quantity }}</span></td>
     </tr>
     {% endfor %}{% else %}{% for line in line_items_including_zero_quantity %}{% if line.refunded_quantity > 0 %}
     <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
+      <td width="72" valign="middle" style="padding:12px 0;width:72px">{% if line.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="60" height="80" align="center" valign="middle" style="width:60px;height:80px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line | img_url: '160x160' }}" height="68" alt="" style="display:inline-block;height:68px;width:auto;max-width:52px;border:0"></td></tr></table>{% endif %}</td>
       <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.refundedQty}: {{ line.refunded_quantity }}</span></td>
     </tr>
     {% endif %}{% endfor %}{% endif %}

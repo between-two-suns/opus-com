@@ -1829,3 +1829,8 @@ Each entry: decision · why · reversibility. Newest last.
   up yet (owner checklist §5, waiting for the courier's prices), while the site and emails already say "free delivery
   in Cairo & Giza from EGP 1,200". This must be done before launch, or the emails promise something checkout doesn't
   do.
+- **Follow-up (same day, owner: "The products are cut also"):** the order #1001 email on the iPhone still had the
+  *installed* version, where `compact_cropped` cuts the top and bottom of the bottle. The fix from DECISIONS 450 (fit,
+  not crop) shows the whole bottle. The tiles are now also taller (60 × 80 px, photo 68 px high, from `160x160`) so the
+  bottle reads at phone size; this applies to every order email. It arrives with the English re-paste and the Arabic
+  registration.
