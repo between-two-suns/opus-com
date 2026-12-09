@@ -18,6 +18,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Arabic RTL fix (9 Dec, DECISIONS 447):** Arabic paste files and order emails now carry inline direction. Mac re-pastes the 18 Arabic marketing emails after test visit A (`review/launch/mac-arabic-repaste.md`). Order emails: re-register only if the test's Arabic confirmation shows the fault.
 - **Emails, test run (8 Dec, DECISIONS 445):** Mac session runs the short test `review/launch/mac-test-task.md` (visits A/B/C over 3 days, DECISIONS 446); results in `review/launch/test-report.md`; I check by API after each visit and backdate T1's delivery date before visit C.
 - **Emails, build complete (8 Dec, DECISIONS 444):** all automations built and Inactive, round 3 fix checked. Next: owner inbox tests and test orders (`review/launch/owner-setup-checklist.md` §10–11), then activation on the owner's word.
 - **Emails, build round 2 (8 Dec, DECISIONS 443):** all workflows built and Inactive (W, K, F2, D0 delivery record, D1–D3 daily). One fix to make on the Mac: `review/launch/mac-build-task-3.md` (D3 tags dead orders `bts-p2`; D2 gate rules out VOIDED). Then inbox tests and test orders (owner checklist §10–11).

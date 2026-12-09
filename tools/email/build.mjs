@@ -72,7 +72,7 @@ const M = {
   // quiet reassurance: small coloured dots, hairlines, no card
   reassure: (t, m) => `<tr><td style="padding:24px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}">${m.rows.map((r, i) => `<tr><td style="padding:13px 0;border-bottom:1px solid ${C.line};font-family:${t.font};font-size:15px;line-height:1.5;color:${C.ink}"><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:${[C.s1, C.s2, C.s3, C.s4][i % 4]};vertical-align:middle"></span>&nbsp;&nbsp;<strong>${r[0]}</strong>${r[1] ? ` <span style="color:${C.muted};white-space:nowrap">· ${r[1]}</span>` : ''}</td></tr>`).join('')}</table></td></tr>`,
   faq: (t, m) => `<tr><td style="padding:${m.pad ?? 20}px ${PAD}px 0">${m.items.map((q, i) => `<div style="padding:18px 0;${i ? `border-top:1px solid ${C.line}` : ''}"><p style="margin:0;font-family:${t.font};font-size:17px;line-height:1.4;font-weight:800;color:${C.ink}">${q[0]}</p><p style="margin:6px 0 0;font-family:${t.font};font-size:15px;line-height:${t.lh};color:${C.muted}">${q[1]}</p></div>`).join('')}</td></tr>`,
-  rating: (t, m) => `<tr><td align="center" style="padding:28px ${PAD}px 0;text-align:center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" style="border-collapse:collapse" dir="ltr"><tr>${[1, 2, 3, 4, 5].map((n) => `<td style="padding:0 2px"><a href="${m.href || '#'}" title="${n}" style="display:inline-block;width:44px;height:48px;line-height:48px;text-align:center;font-family:Arial,sans-serif;font-size:40px;color:#E8A33D;text-decoration:none">&#9733;</a></td>`).join('')}</tr></table><p style="margin:12px 0 0;font-family:${t.font};font-size:15px;color:${C.muted}">${m.note}</p></td></tr>`,
+  rating: (t, m) => `<tr><td align="center" style="padding:28px ${PAD}px 0;text-align:center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" style="border-collapse:collapse" dir="ltr"><tr>${[1, 2, 3, 4, 5].map((n) => `<td style="direction:ltr;padding:0 2px"><a href="${m.href || '#'}" title="${n}" style="display:inline-block;width:44px;height:48px;line-height:48px;text-align:center;font-family:Arial,sans-serif;font-size:40px;color:#E8A33D;text-decoration:none">&#9733;</a></td>`).join('')}</tr></table><p style="margin:12px 0 0;font-family:${t.font};font-size:15px;color:${C.muted}">${m.note}</p></td></tr>`,
   // D · featured set: one larger photo with name, price, saving and a full button
   feature: (t, m) => `<tr><td style="padding:${m.pad ?? 24}px ${PAD}px 0"><a href="${m.href || '#'}" style="text-decoration:none"><img src="${img(m.src)}" width="544" alt="${m.alt || m.name}" style="display:block;width:100%;max-width:544px;height:auto;border-radius:18px;border:0"></a>${m.tag ? `<p style="margin:16px 0 0;font-family:${t.font};font-size:12px;font-weight:700;letter-spacing:${t.track};text-transform:${t.caps};color:${C.muted}">${m.tag}</p>` : ''}<p style="margin:${m.tag ? 4 : 16}px 0 0;font-family:${t.display};font-size:${t.dir === 'rtl' ? 24 : 30}px;line-height:${t.dir === 'rtl' ? 1.45 : 1.05};font-weight:${t.dir === 'rtl' ? 800 : 700};text-transform:${t.caps};color:${C.ink}">${m.name}</p>${m.line ? para(t, m.line, { size: 15, color: C.muted, m: '6px 0 0' }) : ''}<p style="margin:10px 0 0;font-family:${t.font};font-size:18px;font-weight:800;color:${C.ink}">${m.price}${m.save ? `&nbsp;&nbsp;<span style="font-size:14px;font-weight:700;color:${C.ok}">${m.save}</span>` : ''}</p>${m.button ? button(t, m.button, m.href, { m: '16px 0 0' }) : ''}</td></tr>`,
   // D · compact rows: small photo, name, price + saving, small solid button (44px touch height)
@@ -83,7 +83,23 @@ const M = {
   footer: (t, m) => `<tr><td style="padding:32px ${PAD}px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${C.line}"><tr><td style="padding-top:18px;font-family:${t.font};font-size:14px;line-height:1.7;color:${C.muted}">${m.help ? `<span style="color:${C.ink}">${[].concat(m.help).join('<br>')}</span><br><br>` : ''}<strong style="color:${C.ink}">${m.tagline}</strong><br><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Between Two Suns</span> · <span style="white-space:nowrap">${m.made}</span></td></tr></table></td></tr>`,
 };
 
-export function render(email, lang) {
+// Arabic: some mail apps (Gmail's iPhone app among them) or Shopify's editor drop dir="rtl", which left Arabic text
+// right-aligned but laid out left to right (brand name on the wrong side, full stops at the wrong end). So every block
+// also carries direction in its inline style, and the brand name is an unbreakable left-to-right island.
+const BRAND_AR = '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;white-space:nowrap">Between Two Suns</span>';
+export function hardenRtl(html) {
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (!part.startsWith('<')) return part.replaceAll('\u2066Between Two Suns\u2069', BRAND_AR);
+    const m = part.match(/^<(p|td|th|h1|h2|h3|div|table)\b/);
+    if (!m || /style="[^"]*direction:/.test(part)) return part;
+    const ltr = /\sdir="ltr"/.test(part);
+    let out = /\sdir="/.test(part) ? part : part.replace(/^<(\w+)/, '<$1 dir="rtl"');
+    out = /\sstyle="/.test(out) ? out.replace(/\sstyle="/, ` style="direction:${ltr ? 'ltr' : 'rtl'};`) : out.replace(/^<(\w+)/, `<$1 style="direction:${ltr ? 'ltr' : 'rtl'}"`);
+    return out;
+  }).join('');
+}
+
+export function render(email, lang, raw = false) {
   const t = T[lang];
   const mods = email.modules(lang, COPY[lang]);
   if (['head', 'text'].includes(mods[0].type)) mods[0] = { ...mods[0], pad: 10 }; // text-led emails: headline sits close to the logo
@@ -91,7 +107,7 @@ export function render(email, lang) {
     if (!M[m.type]) throw new Error(`${email.id}: unknown module ${m.type}`);
     return M[m.type](t, m);
   }).join('\n');
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${email.copy[lang].subject}</title><style>{{FONTS}} @media (max-width:620px){.bts-fluid{max-width:100%!important;margin:0 0 20px!important}}</style></head>
 <body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.copy[lang].preview}</div>
@@ -101,6 +117,7 @@ ${bar()}${header()}
 ${rows}
 ${bar(4)}
 </table></td></tr></table></body></html>`.replaceAll('{{CHECKOUT}}', '#checkout');
+  return lang === 'ar' && !raw ? hardenRtl(html) : html;
 }
 
 // ---------- outputs ----------
@@ -125,7 +142,7 @@ console.log('built', built.length, 'previews in', path.relative(ROOT, OUT));
   for (const f of fs.readdirSync(PASTE)) fs.unlinkSync(path.join(PASTE, f));
   const fontsLink = '<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Antonio:wght@700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@media (max-width:620px){.bts-fluid{max-width:100%!important;margin:0 0 20px!important}}</style>';
   for (const e of EMAILS) for (const lang of ['en', 'ar']) {
-    const html = render(e, lang).replaceAll('{{SITE}}', '{{ shop.url }}');
+    const html = render(e, lang, true).replaceAll('{{SITE}}', '{{ shop.url }}');
     let body = html.slice(html.indexOf('<table role="presentation" class="bts-wrap"'), html.lastIndexOf('</table></td></tr></table>')) + '</table>';
     // analytics (approved naming): bts_email / email / <id>_v1 / <lang>; discount links carry it inside redirect=
     const utm = `utm_source=bts_email&utm_medium=email&utm_campaign=${e.id.toLowerCase()}_v1&utm_content=${lang}`;
@@ -134,7 +151,8 @@ console.log('built', built.length, 'previews in', path.relative(ROOT, OUT));
       return `href="${u}${u.includes('?') ? '&amp;' : '?'}${utm.replaceAll('&', '&amp;')}"`;
     });
     body = body.replace(header(), '').replace('style="border-collapse:collapse;width:100%;max-width:600px', 'style="margin:0 auto;border-collapse:collapse;width:100%;max-width:600px');
-    const out = `{% comment %} Between Two Suns · ${e.id} ${e.name} · ${lang.toUpperCase()} · paste into a Custom Liquid section. Subject: ${e.copy[lang].subject} · Preview text: ${e.copy[lang].preview}${e.id.startsWith('K') ? ' · Links marked #checkout: set them to the checkout link in the editor; if the editor cannot, delete that line and keep Shopify’s own checkout section' : ''} · Generated by tools/email/build.mjs (edit there). {% endcomment %}\n${fontsLink}\n<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}">\n${body}\n</div>\n`;
+    if (lang === 'ar') body = hardenRtl(body);
+    const out = `{% comment %} Between Two Suns · ${e.id} ${e.name} · ${lang.toUpperCase()} · paste into a Custom Liquid section. Subject: ${e.copy[lang].subject} · Preview text: ${e.copy[lang].preview}${e.id.startsWith('K') ? ' · Links marked #checkout: set them to the checkout link in the editor; if the editor cannot, delete that line and keep Shopify’s own checkout section' : ''} · Generated by tools/email/build.mjs (edit there). {% endcomment %}\n${fontsLink}\n<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}"${lang === 'ar' ? ' style="direction:rtl"' : ''}>\n${body}\n</div>\n`;
     fs.writeFileSync(path.join(PASTE, `${e.id}.${lang}.txt`), [...out].map((ch) => (ch.codePointAt(0) < 128 ? ch : `&#${ch.codePointAt(0)};`)).join(''));
   }
   console.log('paste files in', path.relative(ROOT, PASTE));

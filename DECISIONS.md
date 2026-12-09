@@ -1710,3 +1710,22 @@ Each entry: decision · why · reversibility. Newest last.
   fulfil → mark paid (tags, payment name, delivered_at), next day P1 "all", then P2 after this session backdates the
   test order's `bts.delivered_at`; then all off and the order cancelled and archived. Owner glances at 3–4 emails on the
   iPhone in dark mode.
+
+447. **Arabic emails: right-to-left survives mail apps (9 Dec).** Test visit A, W1 Arabic on the owner's iPhone (Gmail
+  app, dark mode): it arrived, in Arabic, and the photo, code, button and footer were fine. But the text was laid out
+  left to right inside right-aligned blocks: the title read "Between / أهلاً بيكي في / Two Suns", and full stops sat at
+  the wrong end. Cause: the paste files set direction only with `dir="rtl"`, which was dropped on the way (most likely
+  by Shopify Messaging's editor). A simulation that strips every `dir` attribute reproduced it (old W1: 22 blocks wrong).
+  - **Fix:** `tools/email/build.mjs` `hardenRtl()` gives every Arabic block an inline `direction:rtl` (and
+    `direction:ltr` where `dir="ltr"`, e.g. codes and numbers). The brand name becomes an unbreakable LTR span. It runs
+    after the header is cut from the paste body, so the logo row and centring stay as they were.
+  - **Check:** with every `dir` stripped, all 18 phase-1 Arabic emails have 0 blocks laid out wrong and the brand never
+    splits. English paste files are unchanged, apart from the RV rating cells (`direction:ltr`; RV is Judge.me's, not
+    pasted).
+  - **Re-paste:** the Mac session re-pastes the 18 Arabic emails after visit A (`review/launch/mac-arabic-repaste.md`),
+    then sends one W1 test for the owner's iPhone.
+  - **Order emails:** `tools/notifications/build.mjs` hardened the same way (30/30 tests; 0 wrong blocks with `dir`
+    stripped). They are not re-registered in Shopify yet; they don't pass through Messaging. If the test's Arabic order
+    confirmation shows the same fault on the iPhone, re-register the five (body_html; digests read 9 Dec).
+  - **Not ours:** Shopify's Messaging footer (address, "No longer want to receive these emails? Unsubscribe") stays in
+    English.
