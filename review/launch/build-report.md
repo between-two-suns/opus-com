@@ -254,24 +254,26 @@ changed; its link and email are the same.
 
 ---
 
-# Re-paste after audit (2026-12-09, after visit A) — stopped partway
+# Re-paste after audit (2026-12-09, after visit A)
 
 Done from `review/launch/mac-arabic-repaste.md`. Each file was copied fresh to the clipboard just before its paste and
 checked byte for byte against the repo file. After each paste I checked the header comment (right file, right language)
 and the last line number in the editor (= file lines + 1). Subjects, preview text and the Flow workflows were not
-touched.
+touched. Each email was opened through Edit → Continue (a draft of the live email), pasted, then set back to active, so
+active emails stayed active.
 
-| Automation | Emails | State |
+| Where | What | State |
 |---|---|---|
-| W Welcome | W1–W4 AR, W1/W2/W4 EN (W3 EN skipped, file unchanged) | Pasted, checked, all **Active**. The Arabic now reads from the right. |
+| W Welcome | W1–W4 AR, W1/W2/W4 EN (W3 EN skipped, file unchanged) | All **Active**. The Arabic now reads from the right. |
 | K Checkout recovery | K1–K3 AR and EN | Pasted the whole file, then deleted Shopify's own "Abandoned checkout" section. The editor accepted the Liquid in all six. All **Active**. |
-| Daily 2 · P1 | P1 "all four" EN | Pasted and checked (14 lines), but **left as a Draft**: the click on "Set to active" was blocked on my side, so it needs the owner. |
-| Daily 2 · P1 | the other 19 P1 emails | **Not done yet.** |
-| Daily 3 · P2 | P2 AR (P2 EN skipped, file unchanged) | **Not done yet.** |
-| Order notifications | the 5 English bodies | **Not done yet.** |
+| Daily 2 · P1 | all 20 (P1, P1s/c/m/d, P1-core/cpduo/trio/night/mix, AR and EN) | All **Active**. The five "routine" emails share one subject, so each one was identified by its header comment before the paste. |
+| Daily 3 · P2 | P2 AR (P2 EN skipped, file unchanged) | **Active**. |
+| Order notifications | Order confirmation, Shipping confirmation, Delivered (the tracking-number one), Order canceled, Order refund: English "Email body (HTML)" only | Saved. Shopify accepted all five. Subjects and the Arabic versions untouched. |
+
+34 Messaging pastes + 5 notification bodies in total.
 
 - Screenshot: `build-shots/AR-repaste-W1.jpg` (Arabic W1 in the editor after the paste, reading right to left).
 - One test send of the Arabic W1 went to the `+btsar` test address (step 4). No other sends.
 - **Copy mismatch found:** the K2 (pay on arrival) emails, EN and AR, say delivery in Cairo and Giza is 100. The test
   order (#1001) was charged 118 at checkout. Either the email text or the shipping rate is wrong. Nothing was changed.
-- All sends stay gated to `bts-test`, so the P1 draft can't reach a real customer.
+- **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
