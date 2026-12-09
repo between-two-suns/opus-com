@@ -197,9 +197,18 @@ const amount = (v) => `{{ ${v} | money_without_currency | remove: '.00' }}`;
 const prices = (html, lang) => html.replace(/(−?)\{\{ ([a-z_.]+) \| money \}\}/g, (m, minus, v) => lang === 'ar'
   ? `<span dir="rtl" style="unicode-bidi:isolate">${minus ? '<span dir="ltr">−</span>' : ''}${amount(v)} ج.م</span>`
   : `${minus}EGP ${amount(v)}`);
+// Arabic: dir="rtl" alone can be dropped on the way to the inbox (seen in Gmail's iPhone app, 9 Dec), which leaves the
+// text right-aligned but laid out left to right. Every block also carries direction in its inline style.
+const hardenRtl = (html) => html.split(/(<[^>]+>)/).map((part) => {
+  const m = part.match(/^<(p|td|th|h1|h2|h3|div|table)\b/);
+  if (!m || /style="[^"]*direction:/.test(part)) return part;
+  const ltr = /\sdir="ltr"/.test(part);
+  const out = /\sdir="/.test(part) ? part : part.replace(/^<(\w+)/, '<$1 dir="rtl"');
+  return /\sstyle="/.test(out) ? out.replace(/\sstyle="/, ` style="direction:${ltr ? 'ltr' : 'rtl'};`) : out.replace(/^<(\w+)/, `<$1 style="direction:${ltr ? 'ltr' : 'rtl'}"`);
+}).join('');
 fs.mkdirSync(OUT, { recursive: true });
 const NAMES = { confirmation: 'order-confirmation', shipping: 'shipping-confirmation', delivered: 'delivered', cancelled: 'order-cancelled', refund: 'refund' };
-for (const kind of Object.keys(NAMES)) for (const lang of ['en', 'ar']) fs.writeFileSync(path.join(OUT, `${NAMES[kind]}.${lang}.liquid`), prices(lang === 'ar' ? isolate(email(kind, lang)) : email(kind, lang), lang));
+for (const kind of Object.keys(NAMES)) for (const lang of ['en', 'ar']) fs.writeFileSync(path.join(OUT, `${NAMES[kind]}.${lang}.liquid`), lang === 'ar' ? hardenRtl(prices(isolate(email(kind, lang)), lang)) : prices(email(kind, lang), lang));
 console.log('wrote', fs.readdirSync(OUT).filter((f) => f.endsWith('.liquid')).length, 'templates to', OUT);
 
 // --preview: render each template with a sample order (Liquid + Shopify's notification filters, stubbed)
