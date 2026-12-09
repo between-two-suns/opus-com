@@ -23,11 +23,11 @@ const T = {
     routineH: 'How to start', am: 'Morning', pm: 'Evening',
     amSteps: 'Cleanse → Treat → Moisturize → Protect', pmSteps: 'Cleanse → Treat → Moisturize', spf: 'Sunscreen is the last step, every morning.',
     help: 'Questions? Just reply to this email, or write to {{ shop.email }}.',
-    confirmation: { pre: "We've got your order and we're getting it ready.", title: "We've got your order",
+    confirmation: { pre: "We'll email you again as soon as it ships.", title: "We've got your order",
       text: "Thanks{% if customer.first_name %}, {{ customer.first_name }}{% endif %}. We're getting your order ready and we'll email you as soon as it ships." },
-    shipping: { pre: 'Your order is on its way.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
-    delivered: { pre: 'Your order has arrived.', title: "It's arrived", text: 'Your order {{ order_name }} has been delivered.' },
-    cancelled: { pre: 'Your order has been cancelled.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
+    shipping: { pre: 'Track it any time from the button inside.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
+    delivered: { pre: 'Plus the order to use your products in.', title: "It's arrived", text: 'Your order {{ order_name }} has been delivered.' },
+    cancelled: { pre: 'The details are inside.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
     refund: { pre: 'An update on your refund.', title: '{% if bts_pending %}Refund in progress{% else %}Refund issued{% endif %}', text: '{% if bts_pending %}Your refund of {{ amount | money }} for order {{ order_name }} is being processed by your payment provider.{% else %}A refund of {{ amount | money }} for order {{ order_name }} has been issued.{% endif %}' },
     shop: 'View your order', helpFirst: 'If you have any questions about your order, reply to this email and we’ll help.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Qty',
     payPartial: 'Part of your payment has been refunded. We’ll email you as soon as any remaining refund is issued.',
@@ -48,11 +48,11 @@ const T = {
     routineH: 'ترتيب الروتين', am: 'الصبح', pm: 'بالليل',
     amSteps: 'تنظيف ← عناية ← ترطيب ← حماية', pmSteps: 'تنظيف ← عناية ← ترطيب', spf: 'واقي الشمس آخر خطوة كل صبح.',
     help: 'عندك سؤال؟ ردّي على الإيميل ده ويوصلنا على طول، أو ابعتيلنا على {{ shop.email }}.',
-    confirmation: { pre: 'استلمنا طلبك وبنجهّزه دلوقتي.', title: 'استلمنا طلبك',
+    confirmation: { pre: 'هنبعتلك إيميل تاني أول ما يتشحن.', title: 'استلمنا طلبك',
       text: 'شكرًا{% if customer.first_name %} يا {{ customer.first_name }}{% endif %}. بنجهّز طلبك دلوقتي، وهنبعتلك إيميل أول ما يتشحن.' },
-    shipping: { pre: 'طلبك في الطريق.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
-    delivered: { pre: 'طلبك وصلك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك.' },
-    cancelled: { pre: 'تم إلغاء طلبك.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك رقم {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
+    shipping: { pre: 'تقدري تتابعيه من الزرار جوه في أي وقت.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
+    delivered: { pre: 'ومعاه ترتيب استخدام منتجاتك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك.' },
+    cancelled: { pre: 'التفاصيل جوه الإيميل.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك رقم {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
     refund: { pre: 'تحديث بخصوص استرداد المبلغ.', title: '{% if bts_pending %}جاري رد المبلغ{% else %}تم استرداد المبلغ{% endif %}', text: '{% if bts_pending %}جهة الدفع بتنفّذ دلوقتي رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% else %}تم رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% endif %}' },
     shop: 'شوفي تفاصيل الطلب', helpFirst: 'لو عندك أي استفسار بخصوص طلبك، ردّي على الإيميل ده وهنساعدك.', items: 'منتجات الطلب', refunded: 'المنتجات اللي تم رد قيمتها', refundedQty: 'الكمية',
     payNone: 'مفيش أي مبلغ اتدفع على الطلب ده، فمش مطلوب منك تدفعي حاجة.',
@@ -183,7 +183,7 @@ function email(kind, lang) {
 <style>:root{color-scheme:light only;supported-color-schemes:light only} @media (max-width:620px){ .bts-wrap{width:100%!important} .bts-title{font-size:44px!important} }</style>
 </head>
 <body style="margin:0;padding:0;background:#ffffff">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${k.pre}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${k.pre}${'&#847;&zwnj;&nbsp;'.repeat(60)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#ffffff"><tr><td align="center" style="padding:0">
 <table role="presentation" class="bts-wrap" width="600" cellpadding="0" cellspacing="0" dir="${t.dir}" style="border-collapse:collapse;width:600px;max-width:600px;text-align:${t.align}">
 <tr><td>${bar}</td></tr>

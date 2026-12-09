@@ -1834,3 +1834,17 @@ Each entry: decision · why · reversibility. Newest last.
   not crop) shows the whole bottle. The tiles are now also taller (60 × 80 px, photo 68 px high, from `160x160`) so the
   bottle reads at phone size; this applies to every order email. It arrives with the English re-paste and the Arabic
   registration.
+
+## 452. Order emails: the inbox preview line no longer repeats the subject (9 Dec)
+
+- **Owner ("I received the email twice"):** they were two different emails, the confirmation (2:08) and the shipping
+  confirmation (2:09), because the test order was fulfilled a minute after it was placed. But the inbox preview line
+  repeated the subject ("طلبك في الطريق. طلبك في الطريق طلبك #1001…"), which made them read like copies.
+- **Fix** (`tools/notifications/build.mjs`):
+  - Each hidden preheader now adds information instead of restating the subject. For example, confirmation "هنبعتلك
+    إيميل تاني أول ما يتشحن." / "We'll email you again as soon as it ships.", and shipping "تقدري تتابعيه من الزرار
+    جوه في أي وقت." Refund is unchanged.
+  - The preheader is followed by invisible spacer characters, so mail apps don't pull the heading into the preview.
+  - The same spacer goes into the Messaging previews (`tools/email/build.mjs`). The paste files are unaffected, because
+    Messaging has its own preview-text field.
+- **Tests:** 34/34; email QA: 0 issues. Installs with the English re-paste and the Arabic registration (DECISIONS 450).

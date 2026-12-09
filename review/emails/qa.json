@@ -605,59 +605,59 @@
  "links": [
   {
    "href": "/ar/products/clarity-serum",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/pages/routines",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/clarity-serum",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/pages/routines",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/daily-reset-cleanser",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/daily-reset-cleanser",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/daily-defense-sunscreen-spf-50",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/daily-defense-sunscreen-spf-50",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/daily-barrier-moisturizing-cream",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/daily-barrier-moisturizing-cream",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/cart",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/cart",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/spf-stock-up",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/spf-stock-up",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/discount/WELCOME75?redirect=/ar/collections/all",
@@ -669,51 +669,51 @@
   },
   {
    "href": "/ar/pages/about",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/pages/about",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/the-clear-protect-trio",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/the-core-duo",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/clear-protect-duo",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/products/the-full-ritual",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/ar/pages/sets",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/the-clear-protect-trio",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/the-core-duo",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/clear-protect-duo",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/products/the-full-ritual",
-   "status": "preview server not running"
+   "status": "200"
   },
   {
    "href": "/pages/sets",
-   "status": "preview server not running"
+   "status": "200"
   }
  ]
 }
