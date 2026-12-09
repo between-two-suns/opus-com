@@ -1763,3 +1763,45 @@ Each entry: decision · why · reversibility. Newest last.
     link to `{{ abandoned_checkout.url }}`, and Shopify's section gets deleted.
   - **Check:** rendered with sample data (liquidjs) and `dir` stripped: `review/emails/k-new/`.
   - Re-paste of K1–K3 in both languages added to `mac-arabic-repaste.md`.
+
+## 450. Email audit at phone width after the owner's "amateur mistakes" feedback (9 Dec)
+
+- **Why:** the owner's iPhone showed the Arabic right-to-left fault and the cropped checkout bottle. They asked for a
+  check that nothing else like it is left.
+- **How:** every phase-1 email (W1–W4, K1–K3, P1 × 12 variants, P2; EN + AR = 36) rendered with liquidjs and sample
+  data, the way the Gmail app treats them (`dir`, `<style>` and `<link>` removed), at 320 and 390 px. Checked for:
+  - sideways scroll
+  - Arabic blocks laid out left to right
+  - squashed, stretched or failed images
+  - empty or `#` links
+  - text under 12 px
+  - Liquid errors
+  - size against the 50 KB section limit and Gmail's 102 KB clip
+  - risky claim words
+  
+  The screenshots were also read by eye. `tools/email/qa.mjs` (with fonts and `dir`) was run too.
+- **Found and fixed** (`tools/email/build.mjs`):
+  - **Welcome code:** 38 px with wide spacing made W1/W4 344 px wide on a 320 px phone. Now 32 px.
+  - **Arabic W1 headline:** "Between Two Suns" was locked on one line (360 px at 320). The brand still reads left to
+    right but can now wrap.
+  - **W2:** two story photos linked to `#`. Photos without a destination are no longer links. An empty price line was
+    removed.
+  - **P1 morning/evening lists:** step numbers were 11 px and are now 12 px in a 22 px circle. Wrapped product names ran
+    under the circles; they now sit in a two-column row, so wrapped lines align with the text.
+  - **Delivery/COD rows:** the last row's line plus the footer's line looked like an empty row; the last line is
+    dropped. The description moved under the title, so a wrapped line no longer starts with "·".
+  - **K "+N more" row:** a `dir` span was stripped, so "+1" showed as "1+" in Arabic. It now uses Unicode isolates. The
+    wording is "ومنتجات تانية في سلتك / More in your cart".
+  - **"SPF 50+":** never splits across lines.
+- **Order emails** (`tools/notifications/build.mjs`): product thumbnails used Shopify's `compact_cropped` (a square
+  crop, which cut the bottles). They are now `96x96` (fit, not crop), centred in the 56 px tile. This applies to all
+  five templates, EN + AR. 30/30 tests pass.
+- **Kept on purpose:** K3 says "we can't guarantee every product will suit everyone". That's an honest disclaimer, not a
+  claim.
+- **Result:** the audit finds 0 issues except that sentence. qa.mjs: 0 issues over 60 previews × 2 widths.
+- **Install:**
+  - `mac-arabic-repaste.md` is now "re-paste after audit": 34 Messaging pastes (both languages) and the 5 English order
+    email bodies.
+  - The cloud session then registers the 5 Arabic order emails via `translationsRegister`, because the digests change
+    when the English is saved.
+  - The test order in visit A still gets the previously installed versions.
