@@ -1805,3 +1805,27 @@ Each entry: decision · why · reversibility. Newest last.
   - The cloud session then registers the 5 Arabic order emails via `translationsRegister`, because the digests change
     when the English is saved.
   - The test order in visit A still gets the previously installed versions.
+
+## 451. Order confirmation: sets shown as one line, totals that add up (9 Dec, from the real test order #1001)
+
+- **Seen on the owner's iPhone:** test order #1001 was The Full Ritual with WELCOME75, cash on delivery and EGP 118
+  shipping. The Arabic confirmation listed the set as its 4 products at odd prices (351.01, 439, 395, 438.99). Those are
+  Shopify's bundle split after the discount. It then showed Subtotal 1,624, Discount −75, Shipping 118, Total 1,742,
+  which doesn't add up for a reader: the subtotal was already after the discount.
+- **Fix** (`tools/notifications/build.mjs`; affects confirmation and cancellation, EN + AR):
+  - Each set (`line_item_groups`, documented for order notifications) is one row: the set's photo and name (Arabic from
+    the product handle, else `display_title`), its full price, and its products listed underneath, one per line.
+  - The set's price is the sum of its components' `original_line_price`, so 1,699.
+  - Lines in a set are found by id, by collecting the components' ids. `line.groups` is avoided because its exact
+    shape isn't documented.
+  - Single products show their price before discounts.
+  - Subtotal = the sum of `original_line_price` (1,699). Discount = that minus `subtotal_price` (75). Shipping and total
+    are as before, so 1,699 − 75 + 118 = 1,742.
+  - "SPF 50+" no longer splits.
+- **Tests:** 34/34, with two new cases copied from order #1001 (set + discount + shipping; singles only).
+- **Install:** same route as DECISIONS 450. The Mac re-paste covers the 5 English bodies, then the cloud session
+  registers the Arabic ones.
+- **Also seen in the test:** the checkout charged EGP 118 on a 1,624 order to Cairo. The free-delivery rates aren't set
+  up yet (owner checklist §5, waiting for the courier's prices), while the site and emails already say "free delivery
+  in Cairo & Giza from EGP 1,200". This must be done before launch, or the emails promise something checkout doesn't
+  do.
