@@ -31,6 +31,19 @@ const S = [
   ['cancel · refunded already', 'order-cancelled', { financial_status: 'refunded', cancel_reason: 'other' }, { en: ['Your payment has been refunded'], ar: ['تم رد المبلغ'] }, {}],
   ['cancel · partly refunded', 'order-cancelled', { financial_status: 'partially_refunded', cancel_reason: 'other' }, { en: ['Part of your payment has been refunded'], ar: ['تم رد جزء من المبلغ'] }, {}],
   ['cancel · card authorised only', 'order-cancelled', { financial_status: 'authorized', cancel_reason: 'declined' }, { en: ['payment hold on your card will be released'], ar: ['المبلغ المحجوز'] }, {}],
+  // ── order confirmation with a set (real test order #1001, 9 Dec: The Full Ritual + WELCOME75 + EGP 118) ──
+  ['confirmation · set shown as one row, discount once, totals add up', 'order-confirmation', (() => {
+    const comp = (id, title, handle, orig, fin) => ({ id, title, quantity: 1, original_line_price: orig, final_line_price: fin, image: `${handle}.jpg`, product: { handle } });
+    const cs = [comp(1, 'Daily Reset Cleanser', 'daily-reset-cleanser', 36723, 35101), comp(2, 'Clarity Serum', 'clarity-serum', 45927, 43900),
+      comp(3, 'Daily Barrier Moisturizing Cream', 'daily-barrier-moisturizing-cream', 41324, 39500), comp(4, 'Daily Defense Sunscreen SPF 50+', 'daily-defense-sunscreen-spf-50', 45926, 43899)];
+    return { subtotal_line_items: cs, line_item_groups: [{ display_title: 'The Full Ritual', image: 'ritual.jpg', variant: { product: { handle: 'the-full-ritual' } }, components: cs }],
+      subtotal_price: 162400, total_discounts: 7500, shipping_price: 11800, total_price: 174200, transactions: [{ gateway: 'Cash on Delivery (COD)' }] };
+  })(),
+    { en: ['The Full Ritual', 'Daily Reset Cleanser Clarity Serum', 'EGP 1,699', 'Subtotal EGP 1,699', 'Discount −EGP 75', 'Shipping EGP 118', 'Total EGP 1,742'],
+      ar: ['الروتين الكامل', 'غسول ديلي ريست سيروم كلاريتي', 'المجموع 1,699 ج.م', '75 ج.م', 'الشحن 118 ج.م', 'الإجمالي 1,742 ج.م'] },
+    { en: ['351.01', '438.99', 'EGP 1,624', 'EGP 367'], ar: ['351.01', '438.99', '1,624', '367'] }],
+  ['confirmation · single products, no set', 'order-confirmation', { subtotal_line_items: [{ ...serum, id: 7, original_line_price: 99800 }, { ...spf, id: 8, original_line_price: 49900 }], line_item_groups: [], subtotal_price: 149700, shipping_price: 0, total_price: 149700 },
+    { en: ['Clarity Serum', 'Qty: 2', 'EGP 998', 'EGP 499', 'Subtotal EGP 1,497', 'Free'], ar: ['الكمية: 2', '998 ج.م', 'مجاني'] }, { en: ['Discount'], ar: ['الخصم'] }],
   // ── refunds ──
   ['refund · card, issued, one of two items', 'refund', { amount: 49900, transactions: [{ kind: 'refund', status: 'success', gateway: 'paymob' }], refund_line_items: [{ line_item: spf, quantity: 1 }], line_items_including_zero_quantity: [{ ...serum, refunded_quantity: 0 }, { ...spf, refunded_quantity: 1 }] },
     { en: ['Refund issued', 'A refund of EGP 499 for order #1042 has been issued', 'original payment method', 'Refunded items', 'Daily Defense', 'Qty: 1'], ar: ['تم استرداد المبلغ', 'تم رد مبلغ', '499 ج.م', 'نفس طريقة الدفع', 'المنتجات اللي تم رد قيمتها', '<span dir="ltr">#1042</span>'] }, { en: ['Clarity Serum', 'partial', 'being processed'], ar: ['سيروم كلاريتي', 'جاري'] }],

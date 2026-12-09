@@ -82,24 +82,38 @@ const routine = (t, strong) => `
 
 // Arabic product names (store's approved Arabic titles), chosen by product handle; any other product keeps its order title.
 const AR_NAMES = { 'daily-reset-cleanser': 'غسول ديلي ريست', 'clarity-serum': 'سيروم كلاريتي', 'daily-barrier-moisturizing-cream': 'كريم ديلي باريير المرطّب',
-  'daily-defense-sunscreen-spf-50': 'واقي الشمس ديلي ديفنس ⁦SPF 50+⁩', 'the-full-ritual': 'الروتين الكامل', 'the-clear-protect-trio': 'ثلاثي الصفاء والحماية',
+  'daily-defense-sunscreen-spf-50': 'واقي الشمس ديلي ديفنس ⁦SPF 50+⁩', 'the-full-ritual': 'الروتين الكامل', 'the-clear-protect-trio': 'ثلاثي الصفاء والحماية',
   'the-night-ritual': 'روتين الليل', 'clear-protect-duo': 'ثنائي الصفاء والحماية', 'the-core-duo': 'الثنائي الأساسي', 'spf-stock-up': 'عبوتين واقي شمس', 'serum-stock-up': 'عبوتين سيروم' };
-const nm = (t, v) => (t.dir !== 'rtl' ? `{{ ${v}.title }}`
-  : `{% case ${v}.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ ${v}.title }}{% endcase %}`);
+const nm = (t, v) => (t.dir !== 'rtl' ? `{{ ${v}.title | replace: 'SPF 50+', 'SPF 50+' }}`
+  : `{% case ${v}.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ ${v}.title | replace: 'SPF 50+', 'SPF 50+' }}{% endcase %}`);
 // Line items: order confirmation loops the order's lines; shipping/delivered loop what was in this fulfillment.
+const thumb = (v) => `{% if ${v} %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ ${v} | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}`;
+const nameCell = (t, inner) => `<td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}">${inner}</td>`;
+const priceCell = (t, v) => `<td valign="middle" style="padding:12px 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink};text-align:${t.dir === 'rtl' ? 'left' : 'right'};white-space:nowrap">{{ ${v} | money }}</td>`;
+const qtyLine = (t, q) => `<br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${q}</span>`;
+// Line items. Order confirmation: single products, then each set (Shopify bundle) as ONE row with the set's name,
+// photo and full price, and its products listed under it. Prices are before discounts (original_line_price), so the
+// rows add up to the subtotal and the discount shows once, in the totals (DECISIONS 451). Shipping/delivered list
+// what was in this fulfillment (the products in the box), without prices.
 const items = (t, kind) => {
-  const loop = kind === 'confirmation' ? '{% for line in subtotal_line_items %}' : '{% for f in fulfillment.fulfillment_line_items %}{% assign line = f.line_item %}{% assign qty = f.quantity %}';
-  const qty = kind === 'confirmation' ? '{{ line.quantity }}' : '{{ qty }}';
-  const price = kind === 'confirmation' ? `<td valign="middle" style="padding:12px 0;font-family:${t.font};font-size:15px;font-weight:700;color:${C.ink};text-align:${t.dir === 'rtl' ? 'left' : 'right'};white-space:nowrap">{{ line.final_line_price | money }}</td>` : '';
+  const rowOpen = `<tr style="border-bottom:1px solid ${C.line}"><td width="64" valign="middle" style="padding:12px 0;width:64px">`;
+  if (kind === 'confirmation') return `
+<tr><td style="padding:28px 24px 0">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+    {% for group in line_item_groups %}{% assign bts_gp = 0 %}{% for c in group.components %}{% assign bts_cp = c.original_line_price | default: c.final_line_price %}{% assign bts_gp = bts_gp | plus: bts_cp %}{% endfor %}
+    ${rowOpen}${thumb('group.image')}</td>${nameCell(t, `<strong>${t.dir === 'rtl' ? `{% case group.variant.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ group.display_title }}{% endcase %}` : '{{ group.display_title }}'}</strong><br><span style="font-size:13px;color:${C.muted}">{% for c in group.components %}${nm(t, 'c')}{% if c.quantity > 1 %} ×{{ c.quantity }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span>`)}${priceCell(t, 'bts_gp')}</tr>
+    {% endfor %}
+    {% assign bts_in_set = ',' %}{% for group in line_item_groups %}{% for c in group.components %}{% assign bts_in_set = bts_in_set | append: c.id | append: ',' %}{% endfor %}{% endfor %}
+    {% for line in subtotal_line_items %}{% assign bts_key = ',' | append: line.id | append: ',' %}{% unless line_item_groups.size > 0 and bts_in_set contains bts_key %}{% assign bts_lp = line.original_line_price | default: line.final_line_price %}
+    ${rowOpen}${thumb('line.image').replace("{{ line.image | img_url", "{{ line | img_url")}</td>${nameCell(t, `<strong>${nm(t, 'line')}</strong>${qtyLine(t, '{{ line.quantity }}')}`)}${priceCell(t, 'bts_lp')}</tr>
+    {% endunless %}{% endfor %}
+  </table>
+</td></tr>`;
   return `
 <tr><td style="padding:28px 24px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-    ${loop}
-    <tr style="border-bottom:1px solid ${C.line}">
-      <td width="64" valign="middle" style="padding:12px 0;width:64px">{% if line.image %}<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td width="56" height="56" align="center" valign="middle" style="width:56px;height:56px;border-radius:12px;background:${C.paper};text-align:center"><img src="{{ line | img_url: '96x96' }}" height="48" alt="" style="display:inline-block;height:48px;width:auto;max-width:48px;border:0"></td></tr></table>{% endif %}</td>
-      <td valign="middle" style="padding:${t.dir === 'rtl' ? '12px 12px 12px 0' : '12px 0 12px 12px'};font-family:${t.font};font-size:15px;line-height:1.4;color:${C.ink}"><strong>${nm(t, 'line')}</strong><br><span style="font-size:13px;color:${C.muted}">${t.qty}: ${qty}</span></td>
-      ${price}
-    </tr>
+    {% for f in fulfillment.fulfillment_line_items %}{% assign line = f.line_item %}
+    ${rowOpen}${thumb('line.image').replace("{{ line.image | img_url", "{{ line | img_url")}</td>${nameCell(t, `<strong>${nm(t, 'line')}</strong>${qtyLine(t, '{{ f.quantity }}')}`)}</tr>
     {% endfor %}
   </table>
 </td></tr>`;
@@ -128,8 +142,9 @@ const row = (t, label, value, bold) => `<tr><td style="padding:4px 0;font-family
 const totals = (t) => `
 <tr><td style="padding:16px 24px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-    ${row(t, t.subtotal, '{{ subtotal_price | money }}')}
-    {% if total_discounts > 0 %}${row(t, t.discount, `<span style="color:${C.ok}">−{{ total_discounts | money }}</span>`)}{% endif %}
+    {% assign bts_orig = 0 %}{% for line in subtotal_line_items %}{% assign bts_lp = line.original_line_price | default: line.final_line_price %}{% assign bts_orig = bts_orig | plus: bts_lp %}{% endfor %}{% assign bts_disc = bts_orig | minus: subtotal_price %}
+    ${row(t, t.subtotal, '{{ bts_orig | money }}')}
+    {% if bts_disc > 0 %}${row(t, t.discount, `<span style="color:${C.ok}">−{{ bts_disc | money }}</span>`)}{% endif %}
     ${row(t, t.shipLabel, `{% if shipping_price == 0 %}<span style="color:${C.ok}">${t.free}</span>{% else %}{{ shipping_price | money }}{% endif %}`)}
     <tr><td colspan="2" style="padding-top:8px;border-top:1px solid ${C.line};font-size:0;line-height:0">&nbsp;</td></tr>
     ${row(t, t.total, '{{ total_price | money }}', true)}
@@ -221,14 +236,16 @@ if (process.argv.includes('--preview')) {
   const PV = path.join(HERE, 'preview'); fs.mkdirSync(PV, { recursive: true });
   // sample photos come from the local preview server (node preview/server.js)
   const IMG = process.env.IMG_BASE || 'http://localhost:4321/img';
-  const lines = [
-    { title: 'The Full Ritual', product: { handle: 'the-full-ritual' }, quantity: 1, final_line_price: 169900, image: `${IMG}/bts-the-full-ritual.jpg?width=160` },
-    { title: 'Clarity Serum', product: { handle: 'clarity-serum' }, quantity: 1, final_line_price: 49900, image: `${IMG}/bts-clarity-serum-studio.jpg?width=160` },
-  ];
+  // like the real test order #1001: a set (Shopify bundle → its 4 products as lines, grouped) plus a single product
+  const P = (id, title, handle, orig, fin, img) => ({ id, title, product: { handle }, quantity: 1, original_line_price: orig, final_line_price: fin, image: `${IMG}/${img}?width=160` });
+  const set = [P(1, 'Daily Reset Cleanser', 'daily-reset-cleanser', 36723, 35101, 'bts-daily-reset-cleanser-front.png'), P(2, 'Clarity Serum', 'clarity-serum', 45927, 43900, 'bts-clarity-serum-front.png'),
+    P(3, 'Daily Barrier Moisturizing Cream', 'daily-barrier-moisturizing-cream', 41324, 39500, 'bts-daily-barrier-moisturizing-cream-front.png'), P(4, 'Daily Defense Sunscreen SPF 50+', 'daily-defense-sunscreen-spf-50', 45926, 43899, 'bts-daily-defense-sunscreen-spf-50-front.png')];
+  const lines = [...set, P(5, 'Clarity Serum', 'clarity-serum', 49900, 49900, 'bts-clarity-serum-front.png')];
+  const groups = [{ display_title: 'The Full Ritual', image: `${IMG}/bts-the-full-ritual.jpg?width=160`, variant: { product: { handle: 'the-full-ritual' } }, components: set }];
   const data = {
     shop: { name: 'Between Two Suns', email: 'hello@betweentwosuns.co', url: 'https://betweentwosuns.co', email_logo_url: process.env.LOGO || '' },
     customer: { first_name: 'Nour' }, order_name: '#1042', order_status_url: '#',
-    subtotal_line_items: lines, subtotal_price: 219800, total_discounts: 7500, shipping_price: 0, total_price: 212300,
+    subtotal_line_items: lines, line_item_groups: groups, subtotal_price: 212300, total_discounts: 7500, shipping_price: 0, total_price: 212300,
     transactions: [{ gateway: 'Cash on Delivery (COD)' }], financial_status: 'pending',
     shipping_address: { name: 'Nour Hassan', address1: '12 Street 90', address2: 'Apartment 4', city: 'New Cairo', province: 'Cairo' },
     fulfillment: { fulfillment_line_items: lines.map((l) => ({ line_item: l, quantity: l.quantity })), tracking_urls: ['#'] },
