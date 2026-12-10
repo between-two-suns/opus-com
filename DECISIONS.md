@@ -1896,3 +1896,20 @@ Each entry: decision · why · reversibility. Newest last.
 - **Still Shopify's:** the Messaging footer address shows "C" for the governorate (owner: Settings → Store details).
 - **Next:** after "test B done", change #1001's tag `bts-p2-on-2026-12-17` to tomorrow's date so the check-in email is
   sent at 9:00 and visit C can check it.
+
+## 456. Hero supporting line on phones; Arabic "fresh" = منتعشة (10 Dec)
+
+- **Owner:** yes to the hero line on phones (after a demo, from the external design review) and "yes with منتعشة".
+- **Phones (≤760px):** one short line under the headline, the first clause of the approved line:
+  "Four steps that keep your skin fresh all day." / «أربع خطوات تخلّي بشرتك منتعشة طول اليوم.» (new key
+  `sections.hero_panels.subcopy_phone`). The full line was demoed first and rejected: it crushed the packs (15px tall at 320).
+- **Room for it:** short phones (height ≤760px) hide the eyebrow; buttons get tighter below 400px and again below 360px.
+  Pack height vs before: 320×568 105→141, 375×667 178→214, 390/430 unchanged. This also fixes the buttons running
+  edge to edge at 375 and off-screen at 320 (old bug). Laptop/tablet layout unchanged.
+- **Arabic word:** «فريش» was the only use on the site; now «منتعشة» to match the tagline «بشرة منتعشة. دايمًا.» (laptop line
+  too, same key `sections.hero_panels.subcopy`). Copy master updated.
+- **QA:** theme-check 0; flows 416/416; layout-sweep clean; finish 0 failures; spacing 190/196 EN and AR, the same six
+  About/Creators results with and without this change (old checker expectations for the "Every sun sets" layout), none on home.
+- **Deployed to Version 1.2 only:** locales/en.default.json, locales/ar.json, sections/hero-orbs.liquid; checksums match.
+  Live index MD5 unchanged; Version 1.1 untouched. Not checked on the real store page (no storefront password in this session).
+

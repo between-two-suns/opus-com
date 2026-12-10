@@ -29,8 +29,14 @@
     assign eyebrow = 'sections.hero_panels.eyebrow' | t
   endunless
   assign sub = section.settings.text | default: false
+  assign sub_phone = false
   unless sub
     assign sub = 'sections.hero_panels.subcopy' | t
+    # phones get the first clause only: the full line pushes the packs off a phone screen (DECISIONS 456)
+    assign sub_phone = 'sections.hero_panels.subcopy_phone' | t
+    if sub_phone contains 'ranslation missing'
+      assign sub_phone = false
+    endif
   endunless
   assign btn1 = section.settings.button_1 | default: false
   unless btn1
@@ -125,6 +131,7 @@
 .hh-lab b { font-family: var(--font-display); font-size: 13px; letter-spacing: .04em; margin-inline-end: 6px; color: var(--c-ink); }
 .hh-foot { position: relative; z-index: 3; margin-top: clamp(16px, 3vh, 32px); display: flex; gap: 10px; justify-content: center; }
 .hh-sub { display: none; }
+.hh-sub__short { display: none; }
 /* desktop: a poster grid — caption bottom left, the line-up in front of the headline, actions bottom right */
 @media (min-width: 990px) and (min-aspect-ratio: 1/1) {
   .hh-stage .hh-row { margin-top: clamp(6px, 1.2vh, 14px); }
@@ -159,7 +166,16 @@
   .hh-stage .hh-row { gap: 6px; margin-top: auto; padding-top: clamp(12px, 2.4vh, 22px); max-height: calc((100vw - 52px) / 1.12 + 24px); }
   .hh-lab { display: none; } .hh-b { padding-bottom: 12px; height: calc(var(--h) * (100% - 12px) + 12px); } .hh-b a { height: 100%; }
   .hh-btn { padding: 14px 18px; font-size: 12px; letter-spacing: .1em; gap: 8px; }
+  /* phones: one short line under the headline (DECISIONS 456) */
+  .hh-sub { display: block; position: relative; z-index: 3; margin: clamp(10px, 1.8vh, 16px) auto 0; max-width: 36ch; padding-inline: 6vw; text-align: center; font-size: 14px; line-height: 1.45; color: rgb(28 30 48 / .8); }
+  .hh-sub__long { display: none; } .hh-sub__short { display: inline; }
+  .hh-foot { margin-top: clamp(12px, 2vh, 20px); }
 }
+/* short phones (iPhone SE and similar): drop the eyebrow so the packs keep their size */
+@media (max-width: 760px) and (max-height: 760px) { .hh-eyebrow { display: none; } .hh-title { margin-top: 0; } }
+/* narrow phones: the two buttons keep clear of the screen edges */
+@media (max-width: 399px) { .hh-foot { gap: 8px; padding-inline: 12px; } .hh-btn { padding: 13px 14px; letter-spacing: .06em; } }
+@media (max-width: 359px) { .hh-foot { gap: 6px; padding-inline: 8px; } .hh-btn { padding: 12px 11px; font-size: 11px; letter-spacing: .03em; gap: 6px; } }
 @media (min-width: 700px) and (max-aspect-ratio: 4/5) { .hh-stage { --fs: 11.4vw; } }
 /* mid-size screens: a tighter label keeps the line-up from growing into the caption and the buttons */
 @media (min-width: 761px) and (max-width: 1279px) { .hh-lab { font-size: 11px; letter-spacing: .08em; } .hh-lab b { font-size: 12px; margin-inline-end: 4px; } }
@@ -169,7 +185,7 @@
 :lang(ar) .hh-title .hh-w { overflow: visible; padding: 0; margin: 0; }
 :lang(ar) .hh-title .hh-w > span { animation-name: hh-fade; }
 @keyframes hh-fade { from { transform: translateY(.14em); } }
-@media (max-width: 760px) { :lang(ar) .hh-title { font-size: 12vw; max-width: none; white-space: nowrap; } :lang(ar) .hh-title br.hh-d { display: inline; } }
+@media (max-width: 760px) { :lang(ar) .hh-sub { margin-top: clamp(14px, 2.2vh, 20px); font-size: 15px; } :lang(ar) .hh-title { font-size: 12vw; max-width: none; white-space: nowrap; } :lang(ar) .hh-title br.hh-d { display: inline; } }
 :lang(ar) .hh-eyebrow, :lang(ar) .hh-lab, :lang(ar) .hh-btn { letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hh-title .hh-w > span, .hh-b img, .hh-b::before, .ho-o, .ho-p, .ho-spin, .ho-g { animation: none; }
@@ -196,7 +212,7 @@
         {%- for w in w2 -%}{% unless forloop.first %}{{ ' ' }}{% endunless %}<span class="hh-w"><span style="--i: {{ forloop.index0 | plus: w1.size }}">{{ w }}</span></span>{%- endfor -%}
       </h1>
     </div>
-    <p class="hh-sub">{{ sub }}</p>
+    <p class="hh-sub">{% if sub_phone %}<span class="hh-sub__long">{{ sub }}</span><span class="hh-sub__short">{{ sub_phone }}</span>{% else %}{{ sub }}{% endif %}</p>
     <div class="hh-foot">
       <a class="hh-btn hh-btn--main" href="{{ btn1_url }}">{{ btn1 }} {% render 'icon', name: 'arrow', class: 'icon--sm' %}</a>
       <a class="hh-btn hh-btn--ghost" href="{{ btn2_url }}">{{ btn2 }}</a>

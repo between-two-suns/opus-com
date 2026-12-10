@@ -230,6 +230,11 @@ Tagline: fresh skin. always.
 
 Hero concept: Made for the space between.
 
+Hero supporting line (DECISIONS 456). Laptop: "Four steps that keep your skin fresh all day: less oil, a more even-looking
+tone, moisture that never feels heavy, and an SPF you'll actually wear." / «أربع خطوات تخلّي بشرتك منتعشة طول اليوم: …».
+Phone (first clause only): "Four steps that keep your skin fresh all day." / «أربع خطوات تخلّي بشرتك منتعشة طول اليوم.»
+"Fresh" in Arabic is always منتعشة (as in the tagline), never «فريش».
+
 Brand story: From the first sun to the second.
 
 Routine steps: Cleanse · Treat · Moisturize · Protect

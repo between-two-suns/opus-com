@@ -277,3 +277,24 @@ active emails stayed active.
 - **Copy mismatch found:** the K2 (pay on arrival) emails, EN and AR, say delivery in Cairo and Giza is 100. The test
   order (#1001) was charged 118 at checkout. Either the email text or the shipping rate is wrong. Nothing was changed.
 - **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
+
+# Whole-bottle re-paste (2026-12-10, after visit B)
+
+Done from `review/launch/mac-repaste-bottles.md`. 22 pastes: W2 and the 10 P1 emails, English and Arabic.
+
+| Where | Emails | State |
+|---|---|---|
+| W Welcome | W2 EN, W2 AR | Both **Active** again |
+| Daily 2 · P1 | P1 (all), P1s, P1c, P1m, P1d, P1-core, P1-cpduo, P1-trio, P1-night, P1-mix, EN and AR | All 20 **Active** again |
+
+- Each email was opened through Edit → Continue (a draft of the live email). Each file was copied fresh, checked byte
+  for byte against the repo file, pasted over the whole Custom Liquid section, then set back to active. All 22 were
+  Active before and are Active after.
+- The header comment was checked before each paste (the five "routine" emails share one subject). After each paste, the
+  last line number was checked (= file lines + 1).
+- In each preview, the product rows show whole bottles on a light coloured tile, and the Arabic ones read right to left.
+- Screenshot: `test-shots/bottles-P1-ar-rows.jpg` (Arabic P1 "all", the four product rows in the editor preview).
+- Subjects, preview text and the Flow workflows were not touched. **No sends.**
+- **Clipboard note:** the first W2 Arabic paste put the wrong text in (something else on the Mac replaced the clipboard
+  between the copy and the paste). The email was a draft at that moment, so nothing could send. I re-copied and pasted
+  again, checked it, then set it active. After that, each file was copied only once the editor was open.

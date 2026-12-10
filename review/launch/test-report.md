@@ -108,3 +108,18 @@ Order **#1001**, placed 14:07 from staging `/ar` (The Full Ritual, 1,699 ج.م).
 ### Small copy notes seen on staging Version 1.1 (not part of the email test)
 - Footer newsletter success message "تم الاشتراك. تابع بريدك الإلكتروني." is masculine (تابعي), and the button says
   "اشترك" (اشتركي). Check whether Version 1.2 already fixes these.
+
+## Visit B: 2026-12-10 (Cairo time, checked at 11:15)
+
+| Check | Expected | Seen | Screenshot | Result |
+|---|---|---|---|---|
+| P1 email | P1 "all" in Arabic, once | **One** email, arrived **09:00**, subject "إزاي تبدئي روتينك الكامل", preview "الصبح وبالليل، بالترتيب الصح.", sent to the `+btsar` address. Right to left, logo and both bathroom photos load. Content is the Full Ritual: morning 4 steps (cleanser, Clarity serum, Daily Barrier cream, Daily Defense SPF 50+), night 3 steps, one "how to use" block per product, reply line, "بشرة منتعشة. دايمًا." sign-off. No Liquid errors or empty blocks | `B-P1.jpg` | Pass |
+| Inbox count | – | 5 conversations to `+btsar` in total: P1 (today), W1 (2 messages, 9 Dec), shipping, order confirmation, K1. Nothing sent twice | – | Pass |
+| Order #1001 tags | `bts-recorded`, `bts-processed`, `bts-p1`, `bts-p1-sent`, `bts-p2-on-<7 days ahead>` | `bts-p1`, `bts-p1-sent`, `bts-p2-on-2026-12-17`, `bts-processed`, `bts-recorded` | `B-order.jpg` | Pass |
+| Test-only change | Move P2 to tomorrow | Removed `bts-p2-on-2026-12-17`, added `bts-p2-on-2026-12-11`. After a reload the order shows the new tag and not the old one | – | Done |
+
+### Visit B summary
+- **Works:** Daily 2 sent the right P1 version (`all`) in Arabic, once, at 09:00, then tagged the order `bts-p1-sent` and
+  scheduled P2 for 7 days later (17 Dec).
+- Visit C (P2) is due after 9:30 on 11 Dec. Nothing else was changed.
+- Shopify's footer under P1 is still English ("No longer want to receive these emails? Unsubscribe"), the same as W1/K1.
