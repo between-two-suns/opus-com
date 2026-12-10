@@ -1882,3 +1882,17 @@ Each entry: decision · why · reversibility. Newest last.
   set up, while K2 and the site promise 100 / free from 1,200. Launch blocker, owner's step.
 - **Next:** visit B after 9:30 on 10 Dec (getting-started email, Arabic, once). Before visit C, move #1001's
   `delivered_at` back 8 days so the check-in email can be tested the following morning.
+
+## 455. Test visit B: getting-started email arrived; its product photos now show whole bottles (10 Dec)
+
+- **Visit B (API + owner's iPhone):** the 9:00 Cairo workflow ran at 07:00Z. Order #1001 got `bts-p1`, `bts-p1-sent`
+  and `bts-p2-on-2026-12-17`. The Arabic getting-started email ("إزاي تبدئي روتينك الكامل") arrived at 9:00 in Gmail,
+  right to left, full stops correct.
+- **Fix:** the "How to use each product" rows (W2 and all 10 P1 versions) used square crops of the studio photos, which
+  cut the bottom off every bottle. They now use the whole-bottle pack shots (`bts-*-front.png`, same files as the order
+  emails) in a 60×80 tile tinted by step. Previews: `review/emails/k-new/P1-rows-ar.png`, `P1-rows-en.png`. Email QA:
+  0 issues over 60 previews.
+- **To install:** 22 pastes by the Mac session, `review/launch/mac-repaste-bottles.md` (after visit B).
+- **Still Shopify's:** the Messaging footer address shows "C" for the governorate (owner: Settings → Store details).
+- **Next:** after "test B done", change #1001's tag `bts-p2-on-2026-12-17` to tomorrow's date so the check-in email is
+  sent at 9:00 and visit C can check it.

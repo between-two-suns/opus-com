@@ -20,6 +20,8 @@ const U = (lang, p) => `{{SITE}}${lang === 'ar' ? '/ar' : ''}${p}`;
 
 const H = { c: 'daily-reset-cleanser', s: 'clarity-serum', m: 'daily-barrier-moisturizing-cream', d: 'daily-defense-sunscreen-spf-50' };
 const SLOT = { c: 'cleanser', s: 'serum', m: 'cream', d: 'sunscreen' };
+// Whole-bottle pack shots (same files as the order emails), so no bottle is ever cropped (DECISIONS 455).
+const FRONT = { c: 'bts-daily-reset-cleanser-front.png', s: 'bts-clarity-serum-front.png', m: 'bts-daily-barrier-moisturizing-cream-front.png', d: 'bts-daily-defense-sunscreen-spf-50-front.png' };
 const STEPN = { c: 1, s: 2, m: 3, d: 4 };
 
 export const COPY = {
@@ -60,7 +62,7 @@ const tx = (lang, en, ar) => (lang === 'en' ? en : ar);
 const BTS = (lang) => (lang === 'ar' ? '⁦Between Two Suns⁩' : 'Between Two Suns'); // isolated so it never flips or splits in Arabic
 const short = (n) => n.replace(' SPF 50+', '').replace(' ⁦SPF 50+⁩', ''); // names inside lists and buttons
 const list = (lang, xs) => (xs.length < 2 ? xs.join('') : tx(lang, `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`, `${xs.slice(0, -1).join('، ')} و${xs.at(-1)}`));
-const stepRows = (c, keys, line = 'how', thumbs) => keys.map((k) => ({ step: STEPN[k], label: c.step['s' + STEPN[k]], name: c.name[k], line: c[line](k), thumb: thumbs ? E(`${SLOT[k]}-studio`) : undefined }));
+const stepRows = (c, keys, line = 'how', thumbs) => keys.map((k) => ({ step: STEPN[k], label: c.step['s' + STEPN[k]], name: c.name[k], line: c[line](k), thumb: thumbs ? FRONT[k] : undefined }));
 
 // product spotlight (B family): one per product, each with its own content (owner: B1 is the benchmark).
 // Round 4 (owner's brief, 3 Dec): benefit headline instead of "Still deciding on …", product name as the eyebrow,
