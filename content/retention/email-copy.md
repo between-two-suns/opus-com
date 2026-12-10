@@ -47,19 +47,19 @@ Welcome flow · day 2. Stops if she orders.
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Fresh, clean skin. Comfortable after every wash. | بشرة نضيفة ومنتعشة، ومرتاحة بعد كل غسلة. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Controls oil, hydrates and evens out your skin tone. | بيتحكم في الدهون، ويرطّب، ويوحّد لون بشرتك. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[2].label | Moisturize | ترطيب |
 | steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | steps · rows[2].line | Hydrates, supports your skin barrier and feels light. | بيرطّب، وبيدعم حاجز بشرتك، وخفيف على البشرة. |
-| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[2].thumb | bts-daily-barrier-moisturizing-cream-front.png | bts-daily-barrier-moisturizing-cream-front.png |
 | steps · rows[3].label | Protect | حماية |
 | steps · rows[3].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[3].line | Lightweight, fast-absorbing SPF with an invisible finish. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. |
-| steps · rows[3].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[3].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | Use all four, or start with the step your skin needs most. | استخدمي الأربعة، أو ابدئي بالخطوة اللي بشرتك محتاجاها أكتر. |
 | text · button | Read our story | اعرفي حكايتنا |
 
@@ -499,19 +499,19 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[2].label | Moisturize | ترطيب |
 | steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | steps · rows[2].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
-| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[2].thumb | bts-daily-barrier-moisturizing-cream-front.png | bts-daily-barrier-moisturizing-cream-front.png |
 | steps · rows[3].label | Protect | حماية |
 | steps · rows[3].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[3].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
-| steps · rows[3].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[3].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1s · Getting started · Clarity Serum (or Serum Stock-Up)
@@ -545,7 +545,7 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Treat | عناية |
 | steps · rows[0].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[0].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[0].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[0].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1c · Getting started · Daily Reset Cleanser
@@ -579,7 +579,7 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1m · Getting started · Daily Barrier Moisturizing Cream
@@ -613,7 +613,7 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Moisturize | ترطيب |
 | steps · rows[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | steps · rows[0].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
-| steps · rows[0].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[0].thumb | bts-daily-barrier-moisturizing-cream-front.png | bts-daily-barrier-moisturizing-cream-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1d · Getting started · Daily Defense Sunscreen (or SPF Stock-Up)
@@ -648,7 +648,7 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Protect | حماية |
 | steps · rows[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[0].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
-| steps · rows[0].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[0].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1-core · Getting started · cleanser + serum (The Core Duo)
@@ -680,11 +680,11 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1-cpduo · Getting started · serum + sunscreen (Clear & Protect Duo)
@@ -717,11 +717,11 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Treat | عناية |
 | steps · rows[0].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[0].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[0].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[0].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[1].label | Protect | حماية |
 | steps · rows[1].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[1].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
-| steps · rows[1].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[1].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1-trio · Getting started · cleanser + serum + sunscreen (Clear & Protect Trio)
@@ -752,15 +752,15 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[2].label | Protect | حماية |
 | steps · rows[2].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[2].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
-| steps · rows[2].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[2].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1-night · Getting started · cleanser + serum + cream (The Night Ritual)
@@ -790,15 +790,15 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[2].label | Moisturize | ترطيب |
 | steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | steps · rows[2].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
-| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[2].thumb | bts-daily-barrier-moisturizing-cream-front.png | bts-daily-barrier-moisturizing-cream-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
 
 ## P1-mix · Getting started · any other mix (no highlighting)
@@ -827,17 +827,17 @@ The morning after verified delivery (about 9:00 Cairo). Never on fulfilment alon
 | steps · rows[0].label | Cleanse | تنظيف |
 | steps · rows[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | steps · rows[0].line | Apply 1–2 pumps to wet skin, morning and night. Gently massage over the face, then rinse. Follow with serum. | حطّي ⁦1–2⁩ ضغطة على بشرة مبلولة، الصبح وبالليل. دلّكيه على وشك واشطفيه كويس. وبعده استخدمي السيروم. |
-| steps · rows[0].thumb | bts-email-cleanser-studio.jpg | bts-email-cleanser-studio.jpg |
+| steps · rows[0].thumb | bts-daily-reset-cleanser-front.png | bts-daily-reset-cleanser-front.png |
 | steps · rows[1].label | Treat | عناية |
 | steps · rows[1].name | Clarity Serum | سيروم كلاريتي |
 | steps · rows[1].line | Apply a few drops to cleansed face and neck, morning and night. Gently smooth until absorbed. Follow with moisturizer. | حطّي كام نقطة على وشك ورقبتك بعد ما تنظّفي بشرتك وتنشّفيها، الصبح وبالليل. وزّعيه بلطف لحد ما يتشرّب. وبعده حطّي المرطّب. |
-| steps · rows[1].thumb | bts-email-serum-studio.jpg | bts-email-serum-studio.jpg |
+| steps · rows[1].thumb | bts-clarity-serum-front.png | bts-clarity-serum-front.png |
 | steps · rows[2].label | Moisturize | ترطيب |
 | steps · rows[2].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | steps · rows[2].line | Apply 1–2 pumps to clean, dry skin, morning and night. Use after serum. Follow with sunscreen in the morning. | حطّي ⁦1–2⁩ ضغطة على بشرة نضيفة وناشفة، الصبح وبالليل. استخدميه بعد السيروم. وفي الصبح، حطّي بعده واقي الشمس. |
-| steps · rows[2].thumb | bts-email-cream-studio.jpg | bts-email-cream-studio.jpg |
+| steps · rows[2].thumb | bts-daily-barrier-moisturizing-cream-front.png | bts-daily-barrier-moisturizing-cream-front.png |
 | steps · rows[3].label | Protect | حماية |
 | steps · rows[3].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | steps · rows[3].line | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
-| steps · rows[3].thumb | bts-email-sunscreen-studio.jpg | bts-email-sunscreen-studio.jpg |
+| steps · rows[3].thumb | bts-daily-defense-sunscreen-spf-50-front.png | bts-daily-defense-sunscreen-spf-50-front.png |
 | text · p | New to a product? Introduce one at a time, and patch test first if your skin is sensitive. | أول مرة تستخدمي المنتج؟ ابدئي بمنتج واحد كل مرة، وجرّبيه الأول لو بشرتك حساسة. |
