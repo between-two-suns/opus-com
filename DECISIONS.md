@@ -1913,3 +1913,17 @@ Each entry: decision · why · reversibility. Newest last.
 - **Deployed to Version 1.2 only:** locales/en.default.json, locales/ar.json, sections/hero-orbs.liquid; checksums match.
   Live index MD5 unchanged; Version 1.1 untouched. Not checked on the real store page (no storefront password in this session).
 
+## 457. Check-in email (P2) arrived; two copy fixes (11 Dec)
+
+- **Test:** P2 arrived at 09:00 on 11 Dec, once, in Arabic, to +btsar (order #1001 tagged `bts-p2`; customer bts-test,
+  subscribed, ar-EG). Right to left, photo whole, full stops right.
+- **Owner's iPhone showed two mistakes, both mine:**
+  - Headline "Ten days in." / «عدّى عشر أيام.» didn't match the timing: Flow sends P2 about 8 days after delivery
+    (7 days after P1). Now "A week in." / «عدّى أسبوع.».
+  - The reply invitation appeared twice (lead + footer). Lead ends at "reply to this email."; P2's footer keeps only
+    "A real person reads every message." / «في حد مننا بيقرا كل رسالة.».
+  - Quote line keeps "every morning" / «كل صبح» together (no-break space).
+- **Also seen:** the staff "New order" alert shows tax as "GST 14%" (Shopify's name; prices include 14% tax). Customer
+  emails show no tax line. Owner to ask the accountant about VAT registration; tax settings are the owner's.
+- Rebuilt; email QA 60 previews × 2 widths, 0 issues. Re-paste: `review/launch/mac-repaste-p2.md` (2 pastes, no sends).
+

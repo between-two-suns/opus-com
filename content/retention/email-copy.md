@@ -89,14 +89,14 @@ Welcome flow · day 9. Only if still no order.
 
 ## P2 · Check-in
 
-Day 7 after verified delivery (testing assumption, owner 3 Dec).
+About 8 days after verified delivery, 7 days after P1 (Flow, DECISIONS 448/457).
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | How’s your skin feeling? | بشرتك عاملة إيه؟ |
 | Preview | A quick check-in, and help if you need it. | سؤال سريع، ومساعدة لو محتاجاها. |
-| head · title | Ten days in. | عدّى عشر أيام. |
-| head · lead | How is your routine going? If anything is unclear — the order, the amount, how it feels — reply to this email. We read every message, and we answer. | روتينك ماشي إزاي؟ لو في أي حاجة مش واضحة — الترتيب، أو الكمية، أو إحساسها على بشرتك — ردّي على الإيميل ده. بنقرا كل رسالة وبنرد. |
+| head · title | A week in. | عدّى أسبوع. |
+| head · lead | How is your routine going? If anything is unclear — the order, the amount, how it feels — reply to this email. | روتينك ماشي إزاي؟ لو في أي حاجة مش واضحة — الترتيب، أو الكمية، أو إحساسها على بشرتك — ردّي على الإيميل ده. |
 | quote · eyebrow | One habit worth keeping | عادة تستاهل تفضل معاكي |
 | quote · title | Sunscreen, last, every morning. | واقي الشمس، آخر خطوة، كل صبح. |
 | quote · text | Reapply every 2 hours. | وجدّديه كل ساعتين. |

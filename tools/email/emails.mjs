@@ -190,13 +190,13 @@ export const EMAILS = [
     ],
   },
   {
-    id: 'P2', name: 'Check-in', family: 'A editorial', when: 'Day 7 after verified delivery (testing assumption, owner 3 Dec).',
+    id: 'P2', name: 'Check-in', family: 'A editorial', when: 'About 8 days after verified delivery, 7 days after P1 (Flow, DECISIONS 448/457).',
     copy: { en: { subject: 'How’s your skin feeling?', preview: 'A quick check-in, and help if you need it.' }, ar: { subject: 'بشرتك عاملة إيه؟', preview: 'سؤال سريع، ومساعدة لو محتاجاها.' } },
     modules: (lang, c) => [
       { type: 'photo', src: E('checkin-hero'), inset: true, pad: 8, alt: '' },
-      { type: 'head', pad: 24, title: tx(lang, 'Ten days in.', 'عدّى عشر أيام.'), size: 40, lead: tx(lang, 'How is your routine going? If anything is unclear — the order, the amount, how it feels — reply to this email. We read every message, and we answer.', 'روتينك ماشي إزاي؟ لو في أي حاجة مش واضحة — الترتيب، أو الكمية، أو إحساسها على بشرتك — ردّي على الإيميل ده. بنقرا كل رسالة وبنرد.') },
-      { type: 'quote', color: '#FFA37B', eyebrow: tx(lang, 'One habit worth keeping', 'عادة تستاهل تفضل معاكي'), title: tx(lang, 'Sunscreen, last, every morning.', 'واقي الشمس، آخر خطوة، كل صبح.'), text: tx(lang, 'Reapply every 2 hours.', 'وجدّديه كل ساعتين.') },
-      ...foot(c),
+      { type: 'head', pad: 24, title: tx(lang, 'A week in.', 'عدّى أسبوع.'), size: 40, lead: tx(lang, 'How is your routine going? If anything is unclear — the order, the amount, how it feels — reply to this email.', 'روتينك ماشي إزاي؟ لو في أي حاجة مش واضحة — الترتيب، أو الكمية، أو إحساسها على بشرتك — ردّي على الإيميل ده.') },
+      { type: 'quote', color: '#FFA37B', eyebrow: tx(lang, 'One habit worth keeping', 'عادة تستاهل تفضل معاكي'), title: tx(lang, 'Sunscreen, last, every\u00a0morning.', 'واقي الشمس، آخر خطوة، كل\u00a0صبح.'), text: tx(lang, 'Reapply every 2 hours.', 'وجدّديه كل ساعتين.') },
+      ...foot({ ...c, help: c.help.slice(1) }), // the lead already asks her to reply
     ],
   },
   {
