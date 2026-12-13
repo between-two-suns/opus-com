@@ -298,3 +298,12 @@ Done from `review/launch/mac-repaste-bottles.md`. 22 pastes: W2 and the 10 P1 em
 - **Clipboard note:** the first W2 Arabic paste put the wrong text in (something else on the Mac replaced the clipboard
   between the copy and the paste). The email was a draft at that moment, so nothing could send. I re-copied and pasted
   again, checked it, then set it active. After that, each file was copied only once the editor was open.
+
+# P2 re-paste (2026-12-13, after visit C)
+
+Done from `review/launch/mac-repaste-p2.md`. 2 pastes: P2 English and Arabic (Daily 3 · P2 check-in). Each file was
+copied fresh and checked byte for byte, then pasted over the whole Custom Liquid section. The header comment and the last
+line (13 = 12 lines + 1) were checked. The preview shows the headline "A week in." / «عدّى أسبوع.» and one help line in the
+footer ("A real person reads every message." / «في حد مننا بيقرا كل رسالة.»). Both emails were Active before and are
+Active again. The Daily 3 automation itself stays Inactive (switched off at the end of the test, visit C). Subjects,
+preview text and Flow untouched. No sends.
