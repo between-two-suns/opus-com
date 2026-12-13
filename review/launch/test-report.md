@@ -123,3 +123,23 @@ Order **#1001**, placed 14:07 from staging `/ar` (The Full Ritual, 1,699 ج.م).
   scheduled P2 for 7 days later (17 Dec).
 - Visit C (P2) is due after 9:30 on 11 Dec. Nothing else was changed.
 - Shopify's footer under P1 is still English ("No longer want to receive these emails? Unsubscribe"), the same as W1/K1.
+
+## Visit C: 2026-12-13 (Cairo time, checked at 11:40; the visit was due on 11 Dec)
+
+| Check | Expected | Seen | Screenshot | Result |
+|---|---|---|---|---|
+| P2 email | P2 (check-in) in Arabic, once | **One** email, arrived **Fri 11 Dec, 09:00**, subject "بشرتك عاملة إيه؟", to the `+btsar` address. Right to left, photos load, sunscreen habit block, reply line, sign-off. It still has the old heading "عدّى عشر أيام." (DECISIONS 457 changes it to "A week in"; `mac-repaste-p2.md` is not done yet) | `C-P2.jpg` | Pass |
+| Inbox count | – | 6 conversations to `+btsar`: P2, P1, W1 (2 messages), shipping, order confirmation, K1. Nothing sent twice | – | Pass |
+| Order #1001 tags | adds `bts-p2` | `bts-p1`, `bts-p1-sent`, `bts-p2`, `bts-p2-on-2026-12-11`, `bts-processed`, `bts-recorded` | – | Pass |
+| Switch off | all `BTS ·` workflows Inactive | Turned off the 6 that were Active (Daily 3, Daily 2, Delivered · process, Delivered · record, K, W). After a reload all 7 `BTS ·` workflows and Shopify's "Recover abandoned checkout" show **Inactive** | `C-flow-list.jpg` | Done |
+| Cancel the test order | Cancel (restock on, notify off), then archive | Shopify does not offer "Cancel order" on a paid, fulfilled order. On the owner's OK, **refunded instead**: 4 items + shipping, E£1,742.00 to Cash on Delivery (a record only, no money moved), **restock on** (timeline: "You restocked 4 items at 1 location"), **notification off** (no refund email in the timeline). Staff-only reason: "Test order (email test, visit C clean-up)". The order now shows Refunded · Fulfilled · **Archived**, net payment E£0.00 | – | Done |
+| Test customer | kept | Kept | – | Done |
+
+### Visit C summary
+- **Works:** Daily 3 sent the Arabic check-in email once, on the date the order's `bts-p2-on-…` tag set, then tagged the
+  order `bts-p2`. With visits A and B, the whole chain worked end to end: W1, K1, order emails, record → process,
+  P1, P2.
+- **Off:** all `BTS ·` workflows are Inactive again. Shopify's own "Recover abandoned checkout" was never turned on.
+- **Clean-up:** the test order was refunded in full with restock and no notification (a fulfilled order cannot be
+  cancelled), and it stays archived. The test customer is kept.
+- **Still to do (separate task):** `mac-repaste-p2.md`, so the check-in email gets the new "A week in" heading.
