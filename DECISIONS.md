@@ -1940,3 +1940,28 @@ Each entry: decision · why · reversibility. Newest last.
   confirmation, shipping, getting-started, check-in. Activation waits for the owner's go-ahead after launch blockers
   (delivery rates, ICI claims, VAT question).
 
+
+## 459. Full email check: K1, K2 and four order emails fixed (13 Dec)
+
+- **Owner:** "Can you double check all the email and make sure none of them have these weird things that we fixed in
+  the other ones since we didn't review them." Checked all 60 marketing previews and 10 order-email previews (EN + AR)
+  for repeated lines, cropped or squashed photos, wrong timing words, bare prices, broken links, wrong language and
+  sideways scroll.
+- **Fixed:**
+  - K1 repeated itself (subject, preview, headline, text) and asked her to reply twice. New headline "Still thinking it
+    over?" / «لسه بتفكّري؟», lead "Take your time. Whenever you're ready, your checkout is here." / «خدي وقتك. وقت ما
+    تكوني جاهزة، طلبك هنا.», new preview text.
+  - K2 and W4 FAQ: prices filled in with currency (`money()` in `tools/email/emails.mjs`): "EGP 100" / «100 ج.م».
+    W4's paste file didn't change (its FAQ has no price).
+  - Order confirmation + cancelled: set photo kept its shape (was squashed into 52×68).
+  - Shipping + delivered: same product merged into one row with the quantity added (a set listed serum twice).
+  - Delivered: second line no longer repeats «طلبك وصل»; it now introduces the list.
+  - Sunscreen spotlight (B1d, phase 2, not installed): lead and "How it feels" said the same sentence; lead now says
+    when to use it.
+- **Checked and fine:** Arabic delivery ranges show as "3–1" on screen, which reads right to left as 1 to 3 (same as
+  the website). P1's morning and night lists repeat steps on purpose. K3's "can't guarantee" line is intended.
+- **Phase 2 (built, not installed), fix before installing:** RV and S1 still have placeholder links; B1m, C1 and RV
+  preview lines repeat body text.
+- Tests: notifications 34/34; email QA 60 previews × 2 widths, 0 issues, 28 links OK.
+- Re-paste: `review/launch/mac-repaste-audit.md` (K1 + K2 EN/AR, 4 English order bodies, no sends). Then this session
+  re-registers the 4 Arabic order emails.

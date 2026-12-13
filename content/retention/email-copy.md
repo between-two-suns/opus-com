@@ -219,10 +219,10 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Your order is ready when you are | كمّلي طلبك وقت ما تحبي |
-| Preview | Pick up where you left off, whenever you like. | ترجعي تكمّلي طلبك وقت ما تكوني جاهزة. |
+| Preview | The products you picked are still in your checkout. | المنتجات اللي اخترتيها لسه في طلبك. |
 | head · eyebrow | Your checkout | إتمام الطلب |
-| head · title | Pick up where you left off. | كمّلي طلبك وقت ما تحبي. |
-| head · lead | Still thinking it over? You can return to your checkout whenever you’re ready. If you need a hand, just reply to this email. | لسه بتفكّري؟ تقدري ترجعي تكمّلي طلبك وقت ما تكوني جاهزة. ولو محتاجة مساعدة، ردّي على الإيميل ده. |
+| head · title | Still thinking it over? | لسه بتفكّري؟ |
+| head · lead | Take your time. Whenever you’re ready, your checkout is here. | خدي وقتك. وقت ما تكوني جاهزة، طلبك هنا. |
 | head · button | Complete your order | كمّلي طلبك |
 | lines · items[0].name | The Full Ritual | الروتين الكامل |
 | lines · items[0].qty | Qty 1 | الكمية: 1 |
@@ -248,7 +248,7 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | lines · items[0].qty | Qty 1 | الكمية: 1 |
 | lines · items[0].price | EGP 1,699 | 1,699 ج.م |
 | faq · items[0][0] | How much is delivery? | التوصيل بكام؟ |
-| faq · items[0][1] | Delivery in Cairo and Giza is 100, and free on orders of 1,200 or more (after discounts). | التوصيل للقاهرة والجيزة بـ 100، ومجاني للطلبات من 1,200 أو أكتر (بعد الخصم). |
+| faq · items[0][1] | Delivery in Cairo and Giza is EGP 100, and free on orders of EGP 1,200 or more (after discounts). | التوصيل للقاهرة والجيزة بـ 100 ج.م، ومجاني للطلبات من 1,200 ج.م أو أكتر (بعد الخصم). |
 | faq · items[1][0] | How long does delivery take? | التوصيل بياخد قد إيه؟ |
 | faq · items[1][1] | Cairo and Giza: 1–3 business days. Other governorates: 3–5 business days, counted from when you place your order. Business days are Sunday to Thursday, excluding public holidays. Delivery times are estimated and may vary. | القاهرة والجيزة: 1–3 أيام عمل. باقي المحافظات: 3–5 أيام عمل، من وقت ما تطلبي. أيام العمل من الأحد للخميس ماعدا الإجازات الرسمية. مواعيد التوصيل تقديرية وممكن تختلف. |
 
@@ -430,7 +430,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | Preview | Daily Defense Sunscreen SPF 50+: how it feels, and how to use it. | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩: إحساسه على البشرة، وطريقة استخدامه. |
 | spotlight · eyebrow | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | spotlight · title | High protection. Light on skin. | حماية عالية، خفيفة على بشرتك. |
-| spotlight · lead | Lightweight, fast-absorbing SPF with an invisible finish. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. |
+| spotlight · lead | The last step every morning, to protect your skin from the sun. | آخر خطوة كل صبح، عشان تحمي بشرتك من الشمس. |
 | spotlight · stats[0][0] | SPF 50+ | SPF 50+ |
 | spotlight · stats[0][1] | Broad-spectrum | حماية واسعة الطيف |
 | spotlight · stats[1][0] | UVA + UVB | UVA + UVB |
@@ -440,7 +440,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | spotlight · chips[2] | Non-greasy | غير دهني |
 | spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
-| faq · items[0][1] | Lightweight and fast-absorbing, with an invisible finish. The last step every morning. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. آخر خطوة كل صبح. |
+| faq · items[0][1] | Lightweight and fast-absorbing, with an invisible finish. | خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. |
 | faq · items[1][0] | How to use it | طريقة الاستخدام |
 | faq · items[1][1] | Smooth it evenly over your face and neck every morning, as the last step in your routine. Reapply every 2 hours to keep your protection going. | وزّعي كمية كافية على وشك ورقبتك كل صبح، كآخر خطوة في روتينك. وجدّديه كل ساعتين عشان حمايتك تفضل مستمرة. |
 | text · p | Not sure where it fits in your routine? Answer three quick questions to find your starting point. | مش عارفة مكانه في روتينك؟ جاوبي على ⁦3⁩ أسئلة سريعة واكتشفي أنسب نقطة بداية ليكي. |

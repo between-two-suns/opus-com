@@ -26,7 +26,7 @@ const T = {
     confirmation: { pre: "We'll email you again as soon as it ships.", title: "We've got your order",
       text: "Thanks{% if customer.first_name %}, {{ customer.first_name }}{% endif %}. We're getting your order ready and we'll email you as soon as it ships." },
     shipping: { pre: 'Track it any time from the button inside.', title: 'Your order is on its way', text: 'Your order {{ order_name }} has left us. Track it any time below.' },
-    delivered: { pre: 'Plus the order to use your products in.', title: "It's arrived", text: 'Your order {{ order_name }} has been delivered.' },
+    delivered: { pre: 'Plus the order to use your products in.', title: "It's arrived", text: 'Order {{ order_name }} has been delivered. Here’s the order to use your products in.' },
     cancelled: { pre: 'The details are inside.', title: 'Order cancelled', text: "Order {{ order_name }} has been cancelled{% if cancel_reason == 'customer' %}, as you asked{% endif %}." },
     refund: { pre: 'An update on your refund.', title: '{% if bts_pending %}Refund in progress{% else %}Refund issued{% endif %}', text: '{% if bts_pending %}Your refund of {{ amount | money }} for order {{ order_name }} is being processed by your payment provider.{% else %}A refund of {{ amount | money }} for order {{ order_name }} has been issued.{% endif %}' },
     shop: 'View your order', helpFirst: 'If you have any questions about your order, reply to this email and we’ll help.', items: 'Items in this order', refunded: 'Refunded items', refundedQty: 'Qty',
@@ -51,7 +51,7 @@ const T = {
     confirmation: { pre: 'هنبعتلك إيميل تاني أول ما يتشحن.', title: 'استلمنا طلبك',
       text: 'شكرًا{% if customer.first_name %} يا {{ customer.first_name }}{% endif %}. بنجهّز طلبك دلوقتي، وهنبعتلك إيميل أول ما يتشحن.' },
     shipping: { pre: 'تقدري تتابعيه من الزرار جوه في أي وقت.', title: 'طلبك في الطريق', text: 'طلبك {{ order_name }} خرج من عندنا. تقدري تتابعيه من هنا في أي وقت.' },
-    delivered: { pre: 'ومعاه ترتيب استخدام منتجاتك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} وصلك.' },
+    delivered: { pre: 'ومعاه ترتيب استخدام منتجاتك.', title: 'طلبك وصل', text: 'طلبك {{ order_name }} اتسلّم. وده ترتيب استخدام منتجاتك.' },
     cancelled: { pre: 'التفاصيل جوه الإيميل.', title: 'تم إلغاء الطلب', text: "تم إلغاء طلبك رقم {{ order_name }}{% if cancel_reason == 'customer' %} بناءً على طلبك{% endif %}." },
     refund: { pre: 'تحديث بخصوص استرداد المبلغ.', title: '{% if bts_pending %}جاري رد المبلغ{% else %}تم استرداد المبلغ{% endif %}', text: '{% if bts_pending %}جهة الدفع بتنفّذ دلوقتي رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% else %}تم رد مبلغ {{ amount | money }} عن طلبك رقم {{ order_name }}.{% endif %}' },
     shop: 'شوفي تفاصيل الطلب', helpFirst: 'لو عندك أي استفسار بخصوص طلبك، ردّي على الإيميل ده وهنساعدك.', items: 'منتجات الطلب', refunded: 'المنتجات اللي تم رد قيمتها', refundedQty: 'الكمية',
@@ -101,7 +101,7 @@ const items = (t, kind) => {
 <tr><td style="padding:28px 24px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
     {% for group in line_item_groups %}{% assign bts_gp = 0 %}{% for c in group.components %}{% assign bts_cp = c.original_line_price | default: c.final_line_price %}{% assign bts_gp = bts_gp | plus: bts_cp %}{% endfor %}
-    ${rowOpen}${thumb('group.image')}</td>${nameCell(t, `<strong>${t.dir === 'rtl' ? `{% case group.variant.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ group.display_title }}{% endcase %}` : '{{ group.display_title }}'}</strong><br><span style="font-size:13px;color:${C.muted}">{% for c in group.components %}${nm(t, 'c')}{% if c.quantity > 1 %} ×{{ c.quantity }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span>`)}${priceCell(t, 'bts_gp')}</tr>
+    ${rowOpen}${thumb('group.image').replace('height="68" alt="" style="display:inline-block;height:68px;width:auto;max-width:52px', 'width="52" alt="" style="display:inline-block;width:52px;height:auto;max-height:68px')}</td>${nameCell(t, `<strong>${t.dir === 'rtl' ? `{% case group.variant.product.handle %}${Object.entries(AR_NAMES).map(([h, n]) => `{% when '${h}' %}${n}`).join('')}{% else %}{{ group.display_title }}{% endcase %}` : '{{ group.display_title }}'}</strong><br><span style="font-size:13px;color:${C.muted}">{% for c in group.components %}${nm(t, 'c')}{% if c.quantity > 1 %} ×{{ c.quantity }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span>`)}${priceCell(t, 'bts_gp')}</tr>
     {% endfor %}
     {% assign bts_in_set = ',' %}{% for group in line_item_groups %}{% for c in group.components %}{% assign bts_in_set = bts_in_set | append: c.id | append: ',' %}{% endfor %}{% endfor %}
     {% for line in subtotal_line_items %}{% assign bts_key = ',' | append: line.id | append: ',' %}{% unless line_item_groups.size > 0 and bts_in_set contains bts_key %}{% assign bts_lp = line.original_line_price | default: line.final_line_price %}
@@ -112,9 +112,9 @@ const items = (t, kind) => {
   return `
 <tr><td style="padding:28px 24px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-    {% for f in fulfillment.fulfillment_line_items %}{% assign line = f.line_item %}
-    ${rowOpen}${thumb('line.image').replace("{{ line.image | img_url", "{{ line | img_url")}</td>${nameCell(t, `<strong>${nm(t, 'line')}</strong>${qtyLine(t, '{{ f.quantity }}')}`)}</tr>
-    {% endfor %}
+    {% assign bts_seen = ',' %}{% for f in fulfillment.fulfillment_line_items %}{% assign line = f.line_item %}{% assign bts_k = ',' | append: line.variant_id | append: ',' %}{% unless bts_seen contains bts_k %}{% assign bts_seen = bts_seen | append: line.variant_id | append: ',' %}{% assign bts_q = 0 %}{% for f2 in fulfillment.fulfillment_line_items %}{% if f2.line_item.variant_id == line.variant_id %}{% assign bts_q = bts_q | plus: f2.quantity %}{% endif %}{% endfor %}
+    ${rowOpen}${thumb('line.image').replace("{{ line.image | img_url", "{{ line | img_url")}</td>${nameCell(t, `<strong>${nm(t, 'line')}</strong>${qtyLine(t, '{{ bts_q }}')}`)}</tr>
+    {% endunless %}{% endfor %}
   </table>
 </td></tr>`;
 };
@@ -240,7 +240,7 @@ if (process.argv.includes('--preview')) {
   // sample photos come from the local preview server (node preview/server.js)
   const IMG = process.env.IMG_BASE || 'http://localhost:4321/img';
   // like the real test order #1001: a set (Shopify bundle → its 4 products as lines, grouped) plus a single product
-  const P = (id, title, handle, orig, fin, img) => ({ id, title, product: { handle }, quantity: 1, original_line_price: orig, final_line_price: fin, image: `${IMG}/${img}?width=160` });
+  const P = (id, title, handle, orig, fin, img) => ({ id, title, product: { handle }, variant_id: 4000 + handle.length, quantity: 1, original_line_price: orig, final_line_price: fin, image: `${IMG}/${img}?width=160` });
   const set = [P(1, 'Daily Reset Cleanser', 'daily-reset-cleanser', 36723, 35101, 'bts-daily-reset-cleanser-front.png'), P(2, 'Clarity Serum', 'clarity-serum', 45927, 43900, 'bts-clarity-serum-front.png'),
     P(3, 'Daily Barrier Moisturizing Cream', 'daily-barrier-moisturizing-cream', 41324, 39500, 'bts-daily-barrier-moisturizing-cream-front.png'), P(4, 'Daily Defense Sunscreen SPF 50+', 'daily-defense-sunscreen-spf-50', 45926, 43899, 'bts-daily-defense-sunscreen-spf-50-front.png')];
   const lines = [...set, P(5, 'Clarity Serum', 'clarity-serum', 49900, 49900, 'bts-clarity-serum-front.png')];
