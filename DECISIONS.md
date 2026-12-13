@@ -1927,3 +1927,16 @@ Each entry: decision · why · reversibility. Newest last.
   emails show no tax line. Owner to ask the accountant about VAT registration; tax settings are the owner's.
 - Rebuilt; email QA 60 previews × 2 widths, 0 issues. Re-paste: `review/launch/mac-repaste-p2.md` (2 pastes, no sends).
 
+## 458. Email test complete: visit C passed, test order refunded, P2 re-pasted (13 Dec)
+
+- **Visit C (Mac session, `review/launch/test-report.md`):** P2 had arrived once at 09:00 on 11 Dec; #1001 tagged
+  `bts-p2`; all 7 BTS workflows and Shopify's "Recover abandoned checkout" are **Inactive**. Test customer kept.
+- **Test order #1001:** paid and fulfilled, so it couldn't be cancelled. Owner chose refund with restock, notify on:
+  refunded 1,742 at 09:46Z, status REFUNDED, closed (checked via API). No money moved (cash on delivery). The Arabic
+  refund email went to +btsar; owner to send a phone screenshot.
+- **P2 re-pasted (EN + AR):** "A week in." / «عدّى أسبوع.», one help line in the footer; both emails Active, the Flow
+  automation off. Nothing sent.
+- **Result:** every email in the chain worked end to end on a real order: welcome, checkout reminder, order
+  confirmation, shipping, getting-started, check-in. Activation waits for the owner's go-ahead after launch blockers
+  (delivery rates, ICI claims, VAT question).
+
