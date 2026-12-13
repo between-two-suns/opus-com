@@ -1965,3 +1965,6 @@ Each entry: decision · why · reversibility. Newest last.
 - Tests: notifications 34/34; email QA 60 previews × 2 widths, 0 issues, 28 links OK.
 - Re-paste: `review/launch/mac-repaste-audit.md` (K1 + K2 EN/AR, 4 English order bodies, no sends). Then this session
   re-registers the 4 Arabic order emails.
+- **Done (13 Dec):** Mac re-pasted K1/K2 (EN + AR, Active again) and the 4 English order bodies; each English body's
+  sha256 matches Shopify's digest. The 4 Arabic bodies were registered with translationsRegister; all 5 order emails
+  show Arabic `outdated: false`. Nothing was sent.
