@@ -39,11 +39,11 @@
   <div class="offer-wrap"><article class="offer {{ class }}" data-handle="{{ bp.handle }}" style="--g: {{ grad | strip }};" aria-labelledby="Offer-{{ bp.id }}-{{ class | handleize }}">
     <a class="offer__visual" href="{{ bp.url }}" tabindex="-1" aria-hidden="true">
       {%- render 'set-visual', product: bp, sizes: '(min-width: 990px) 220px, 120px' -%}
-      {%- if ships_free -%}<span class="ship-badge offer__ship">{% render 'icon', name: 'truck', class: 'icon--sm' %}{{ 'bundles.ships_free' | t }}</span>{%- endif -%}
     </a>
     <div class="offer__head">
       <p class="offer__eyebrow">{{ eyebrow }}</p>
       <h3 class="offer__name" id="Offer-{{ bp.id }}-{{ class | handleize }}"><a href="{{ bp.url }}">{{ name | escape }}</a></h3>
+      {%- if ships_free -%}<span class="ship-badge offer__ship">{% render 'icon', name: 'truck', class: 'icon--sm' %}{{ 'bundles.ships_free' | t }}</span>{%- endif -%}
     </div>
       <ul class="offer__items" role="list">
         {%- for st in uniq -%}

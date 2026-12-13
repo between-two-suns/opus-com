@@ -1,0 +1,3 @@
+{%- comment -%} Previous / next for a swipe row, for mouse users on tablets and laptops (DECISIONS 461). Wrap the row and these in .rail-wrap. {%- endcomment -%}
+<button type="button" class="rail-arrow rail-arrow--prev" data-rail-step="-1" aria-label="{{ 'general.rail_prev' | t }}" hidden>{% render 'icon', name: 'chevron-left' %}</button>
+<button type="button" class="rail-arrow rail-arrow--next" data-rail-step="1" aria-label="{{ 'general.rail_next' | t }}" hidden>{% render 'icon', name: 'chevron-right' %}</button>

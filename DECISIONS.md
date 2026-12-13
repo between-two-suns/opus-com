@@ -1980,3 +1980,20 @@ Each entry: decision · why · reversibility. Newest last.
 - Other gaps: placeholders (creators, payment logos, Scan link: launch list), photography/video, length and repeated FAQ,
   tablet hero has no supporting line, small polish (filters incl. "City & pollution", laptop sets rail, cut badge, drawer
   badge overlap, finder heading size), product-page tap speed.
+
+## 461. Fixes from the award review, on Version 1.2 (13 Dec)
+
+- **Owner:** "Fix 1, 4 the cutoff fresh skin always, 5, 6 the sets rows - the free in Cairo - bag icon - quiz results".
+- **Routine scroll trap (laptop/tablet):** `dayline.js` `settle()` now glides to the next stop in the direction the
+  visitor scrolled (it used to snap back to the nearer stop, so small wheel steps never got past step 1). Tested: 1, 3
+  and 5 wheel notches forward, wheel back up, tablet and phone swipes all move one step at a time.
+- **Footer "fresh skin. always":** smaller minimum size (EN 32px, AR 28px / 8.4vw) so it fits 320–1440 in both languages.
+- **Tablet hero:** the short line under the headline (as on phones) now shows on tablets and near-square screens.
+- **Sets rows (collection, search, set pages):** previous/next arrows for mouse users (new `snippets/rail-arrows.liquid`,
+  `general.rail_prev/next`), hidden at each end, on touch screens and on phones; RTL aware.
+- **"Free in Cairo & Giza" badge:** moved from over the small picture to under the set name; wraps instead of cutting.
+- **Bag catch animation:** smaller mark and ring so it stays inside the header.
+- **Quiz result:** a custom mix shows "Your routine" / «روتينك» at the same size as a set name (was a long 90px line).
+- QA: theme-check 0; flows 416/416; spacing EN/AR 190/196 (6 older About/Creators items, unchanged); finish 0 failures;
+  layout sweep clean. Deployed 13 files to Version 1.2 (168818671874), all checksums match; live index MD5 unchanged.
+  Before/after sheet: `review/audit-1213/fixes-before-after.jpg`.

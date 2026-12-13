@@ -200,8 +200,9 @@ const init = async (root) => {
     const sum = chosen.reduce((t, s) => t + (P[s]?.price || 0), 0);
     const total = set ? set.price : sum;
     const txt = (sel, t) => root.querySelectorAll(sel).forEach((x) => { x.textContent = t; });
-    root.querySelector('[data-rf-name]').textContent = set ? set.name : S.result;
-    root.querySelector('[data-rf-eyebrow]').hidden = !set;
+    // a ready-made set shows its name; any other mix is "Your routine", so the heading keeps one size (DECISIONS 461)
+    root.querySelector('[data-rf-name]').textContent = set ? set.name : (S.custom || S.result);
+    root.querySelector('[data-rf-eyebrow]').hidden = !set && !S.custom;
     txt('[data-rf-total]', chosen.length ? fmt(total) : '');
     txt('[data-rf-was]', set && sum > set.price ? fmt(sum) : '');
     txt('[data-rf-save]', set && sum > set.price ? S.save.replace('__A__', fmt(sum - set.price)) : '');
