@@ -285,6 +285,7 @@ html.rf-open .dock { display: none; }
       "s": {
         "progress": {{ 'skin_check.progress' | t: n: '__N__', total: '__T__' | json }},
         "result": {{ 'skin_check.result_title' | t | json }},
+        "custom": {{ 'cart.routine_progress' | t | json }},
         "when_am": {{ 'skin_check.when_am' | t | json }},
         "when_both": {{ 'skin_check.when_both' | t | json }},
         "add_set": {{ 'skin_check.add_set' | t: set: '__S__' | json }},

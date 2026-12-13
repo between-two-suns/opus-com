@@ -34,7 +34,9 @@
     "whatsapp": "Ask us on WhatsApp",
     "whatsapp_text": "Hi Between Two Suns, I have a question about my routine.",
     "view": "View",
-    "details": "Details"
+    "details": "Details",
+    "rail_prev": "Previous",
+    "rail_next": "Next"
   },
   "announcement": {
     "default_1": "Climate-adapted skincare",

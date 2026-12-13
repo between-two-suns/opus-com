@@ -374,7 +374,7 @@ function catchInBag(bag, tint, mark = true) {
   ring.setAttribute('aria-hidden', 'true');
   ring.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;${tint ? `--ring:${tint}` : ''}`;
   document.body.appendChild(ring);
-  ring.animate([{ transform: 'translate(-50%, -50%) scale(.4)', opacity: 0.9 }, { transform: 'translate(-50%, -50%) scale(2.6)', opacity: 0 }],
+  ring.animate([{ transform: 'translate(-50%, -50%) scale(.4)', opacity: 0.9 }, { transform: 'translate(-50%, -50%) scale(1.8)', opacity: 0 }],
     { duration: 700, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = () => ring.remove();
   if (mark) closeMark(r);
 }
@@ -437,7 +437,7 @@ function closeMark(rect) {
   mark.className = 'bag-mark';
   mark.setAttribute('aria-hidden', 'true');
   mark.appendChild(tpl.content.cloneNode(true));
-  mark.style.transform = `translate(${rect.left + rect.width / 2 - 23}px, ${rect.top + rect.height / 2 - 25}px)`;
+  mark.style.transform = `translate(${rect.left + rect.width / 2 - 17}px, ${rect.top + rect.height / 2 - 18.5}px)`; // sized to the bag icon, so the catch stays inside the header (DECISIONS 461)
   document.body.appendChild(mark);
   const [right, left] = mark.querySelectorAll('path');
   const opts = { duration: 620, easing: 'cubic-bezier(.3, 1.3, .5, 1)', fill: 'forwards' };
@@ -963,3 +963,30 @@ window.addEventListener('pagereveal', (e) => {
     const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'document'; l.href = a.href; document.head.appendChild(l);
   })));
 }
+
+/* ---------- Swipe rows: previous / next arrows (DECISIONS 461) ----------
+   One card per click, in reading direction (Arabic scrolls the other way). Each arrow hides at its end of the row. */
+$$('.rail-wrap').forEach((wrap) => {
+  const rail = $('.sets-rail', wrap);
+  const [prev, next] = $$('[data-rail-step]', wrap);
+  if (!rail || !prev || !next) return;
+  const rtl = getComputedStyle(rail).direction === 'rtl';
+  const update = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const x = Math.abs(rail.scrollLeft);
+    prev.hidden = max <= 2 || x <= 2;
+    next.hidden = max <= 2 || x >= max - 2;
+    const img = rail.querySelector('.bundle__stage');
+    if (img) wrap.style.setProperty('--rail-img', img.offsetHeight + 'px');
+  };
+  [prev, next].forEach((b) => b.addEventListener('click', () => {
+    const card = rail.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 14) : rail.clientWidth * 0.8;
+    rail.scrollBy({ left: Number(b.dataset.railStep) * step * (rtl ? -1 : 1), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }));
+  rail.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(update).observe(rail);
+  update();
+});
+

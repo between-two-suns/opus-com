@@ -68,7 +68,7 @@
               </div>
               <a class="link-arrow" href="{{ root }}/pages/sets">{% if section.settings.t_collection_sets_builder != blank %}{{ section.settings.t_collection_sets_builder }}{% else %}{{ 'collection.sets_builder' | t }}{% endif %} {% render 'icon', name: 'arrow', class: 'icon--sm icon--flip' %}</a>
             </div>
-            <ul class="sets-rail" role="list">{{ sets_html }}</ul>
+            <div class="rail-wrap"><ul class="sets-rail" role="list">{{ sets_html }}</ul>{% render 'rail-arrows' %}</div>
           </section>
         {%- endif -%}
 

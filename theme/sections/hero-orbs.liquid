@@ -187,6 +187,12 @@
 @keyframes hh-fade { from { transform: translateY(.14em); } }
 @media (max-width: 760px) { :lang(ar) .hh-sub { margin-top: clamp(14px, 2.2vh, 20px); font-size: 15px; } :lang(ar) .hh-title { font-size: 12vw; max-width: none; white-space: nowrap; } :lang(ar) .hh-title br.hh-d { display: inline; } }
 :lang(ar) .hh-eyebrow, :lang(ar) .hh-lab, :lang(ar) .hh-btn { letter-spacing: 0; }
+/* Tablets and near-square screens (DECISIONS 461): the short line under the headline, as on phones, centred above the buttons. */
+@media (min-width: 761px) and (max-width: 989px), (min-width: 990px) and (max-aspect-ratio: 999/1000), (min-width: 990px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/4) {
+  .hh-sub { display: block; position: relative; inset: auto; z-index: 3; margin: clamp(12px, 1.8vh, 20px) auto 0; max-width: 56ch; padding-inline: 6vw; text-align: center; font-size: 17px; line-height: 1.45; color: rgb(28 30 48 / .8); opacity: var(--f, 1); }
+  .hh-sub__long { display: none; } .hh-sub__short { display: inline; }
+  .hh-foot { margin-top: clamp(14px, 2.2vh, 24px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .hh-title .hh-w > span, .hh-b img, .hh-b::before, .ho-o, .ho-p, .ho-spin, .ho-g { animation: none; }
   .ho-g { display: none; }

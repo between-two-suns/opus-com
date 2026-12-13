@@ -34,7 +34,9 @@
     "whatsapp": "اسألنا على واتساب",
     "whatsapp_text": "مرحباً Between Two Suns، لديّ سؤال عن روتيني.",
     "view": "شوفي",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "rail_prev": "السابق",
+    "rail_next": "التالي"
   },
   "announcement": {
     "default_1": "عناية ببشرتك تناسب جوّنا",

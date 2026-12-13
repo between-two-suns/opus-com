@@ -50,6 +50,7 @@ class DayLine extends HTMLElement {
     window.addEventListener('resize', this.onScroll, { passive: true });
     if ('onscrollend' in window) window.addEventListener('scrollend', this.onEnd);
     this.pos = this.target();
+    this.restY = window.scrollY;
     this.tick();
   }
 
@@ -104,15 +105,26 @@ class DayLine extends HTMLElement {
     if (!('onscrollend' in window)) { clearTimeout(this.endTimer); this.endTimer = setTimeout(this.onEnd, 160); }
   }
 
-  // Stopped between two products? Glide to the nearer one.
+  // Stopped between two products? Glide on to the next one in the direction she was scrolling
+  // (so a mouse wheel or trackpad never gets pulled back to the step it just left).
+  // Arriving from outside the routine, or no clear direction: glide to the nearer one.
   settle() {
     const { r, run } = this.run();
+    const y = window.scrollY;
+    const fromY = this.restY ?? y;
+    this.restY = y;
     if (run <= 0 || r.top > 1 || r.bottom < window.innerHeight - 1) return;
     const p = -r.top / run;
+    const pFrom = p + (fromY - y) / run;
     const stops = this.n === 4 ? STOPS : this.steps.map((_, i) => i / (this.n - 1));
     let k = 0;
     stops.forEach((s, i) => { if (Math.abs(s - p) < Math.abs(stops[k] - p)) k = i; });
-    if (Math.abs(stops[k] - p) * run > 24) this.go(k);
+    if (Math.abs(stops[k] - p) * run <= 24) return;
+    const moved = y - fromY;
+    const inside = pFrom >= -0.01 && pFrom <= 1.01;
+    if (inside && moved > 2) k = stops.findIndex((s) => s > p);
+    else if (inside && moved < -2) k = stops.length - 1 - [...stops].reverse().findIndex((s) => s < p);
+    this.go(k);
   }
 
   go(index, instant) {

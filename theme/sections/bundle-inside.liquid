@@ -146,11 +146,11 @@
         </div>
         <a class="link-arrow" href="{{ routes.root_url | append: '/pages/sets' | replace: '//', '/' }}">{{ 'sections.bundles.see_all' | t }} {% render 'icon', name: 'arrow', class: 'icon--sm icon--flip' %}</a>
       </div>
-      <ul class="sets-rail" role="list">
+      <div class="rail-wrap"><ul class="sets-rail" role="list">
         {%- for h in others -%}
           {%- if h != product.handle and all_products[h].id -%}{%- render 'bundle-card', product: all_products[h], heading_tag: 'h3' -%}{%- endif -%}
         {%- endfor -%}
-      </ul>
+      </ul>{% render 'rail-arrows' %}</div>
     </div>
   </div>
 </section>
