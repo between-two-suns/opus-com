@@ -1968,3 +1968,15 @@ Each entry: decision · why · reversibility. Newest last.
 - **Done (13 Dec):** Mac re-pasted K1/K2 (EN + AR, Active again) and the 4 English order bodies; each English body's
   sha256 matches Shopify's digest. The 4 Arabic bodies were registered with translationsRegister; all 5 order emails
   show Arabic `outdated: false`. Nothing was sent.
+
+## 460. Award-level review of Version 1.2 (13 Dec)
+
+- **Owner (13 Dec):** review design, interaction and conversion as a top design firm entering an award; all pages, phone,
+  tablet and laptop; give a rating and what holds it from 10. Review only, no site changes.
+- **Result:** overall 8 as an award entry. Report and key sheets in `review/audit-1213/`.
+- **New critical finding:** on laptop and tablet the home four-step routine traps mouse-wheel/trackpad scrolling at step 1
+  (`dayline.js` `settle()` snaps back unless one burst passes ~half the way to the next stop). Phone is fine. Fix proposed
+  (settle in the direction of travel), demo first.
+- Other gaps: placeholders (creators, payment logos, Scan link: launch list), photography/video, length and repeated FAQ,
+  tablet hero has no supporting line, small polish (filters incl. "City & pollution", laptop sets rail, cut badge, drawer
+  badge overlap, finder heading size), product-page tap speed.
