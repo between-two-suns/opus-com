@@ -13,7 +13,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = { en: JSON.parse(fs.readFileSync(path.join(ROOT, 'theme/locales/en.default.json'))), ar: JSON.parse(fs.readFileSync(path.join(ROOT, 'theme/locales/ar.json'))) };
 const PACK = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/products.json'))).products.map((p) => [p.handle, p]));
 const faq = (lang, k) => L[lang].faq.items[k];
-const fill = (s) => s.replace('{{ main }}', '1–3').replace('{{ other }}', '3–5').replace(/\{\{ amount \}\}/g, '1,200').replace('{{ fee }}', '100');
+const money = (lang, n) => (lang === 'ar' ? `${n} ج.م` : `EGP ${n}`); // never a bare number for a price (DECISIONS 459)
+const fill = (s, lang) => s.replace('{{ main }}', '1–3').replace('{{ other }}', '3–5').replace(/\{\{ amount \}\}/g, money(lang, '1,200')).replace('{{ fee }}', money(lang, '100'));
 const iso = (s) => s.replace(/(\d+(?:–\d+)?%?)/g, '⁦$1⁩'); // keep numbers, ranges and % the right way round in Arabic
 const E = (slot) => `bts-email-${slot}.jpg`;
 const U = (lang, p) => `{{SITE}}${lang === 'ar' ? '/ar' : ''}${p}`;
@@ -74,7 +75,9 @@ const BENEFIT = {
   d: ['High protection. Light on skin.', 'حماية عالية، خفيفة على بشرتك.'],
 };
 // lead under the headline: the site's product line, except the cleanser, whose line repeats the new headline
-const LEAD = { c: ['A gel cleanser that washes off oil and the day, and keeps your skin hydrated.', 'جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك.'] };
+const LEAD = { c: ['A gel cleanser that washes off oil and the day, and keeps your skin hydrated.', 'جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك.'],
+  // sunscreen: the site line is the same as "How it feels" below, so the lead says when to use it instead (DECISIONS 459)
+  d: ['The last step every morning, to protect your skin from the sun.', 'آخر خطوة كل صبح، عشان تحمي بشرتك من الشمس.'] };
 const SPOT = {
   s: (lang, c) => ({ stats: [['5%', tx(lang, 'Niacinamide', 'نياسيناميد')], ['3%', tx(lang, 'Tranexamic Acid', 'ترانيكساميك أسيد')]],
     feel: tx(lang, 'A lightweight serum, with Hyaluronic Acid for hydration without the heavy feel.', 'سيروم خفيف، فيه هيالورونيك أسيد للترطيب من غير إحساس تقيل.') }),
@@ -82,7 +85,7 @@ const SPOT = {
   c: (lang, c) => ({ chips: c.badges('c').map((b) => (b === 'لا يجرّد البشرة' ? 'من غير إحساس بالجفاف أو الشد' : b)), feel: tx(lang, 'A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling.', 'غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس بالجفاف أو الشد.') }),
   m: (lang, c) => ({ chips: c.badges('m'), feel: tx(lang, 'A lightweight cream with Ceramides, Niacinamide and Zinc PCA: hydration without the extra weight.', 'كريم خفيف فيه سيراميدات ونياسيناميد وزنك PCA: ترطيب من غير إحساس تقيل.') }),
   d: (lang, c) => ({ stats: [['SPF 50+', tx(lang, 'Broad-spectrum', 'حماية واسعة الطيف')], ['UVA + UVB', tx(lang, 'Filters', 'فلاتر')]], chips: c.badges('d'),
-    feel: tx(lang, 'Lightweight and fast-absorbing, with an invisible finish. The last step every morning.', 'خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك. آخر خطوة كل صبح.') }),
+    feel: tx(lang, 'Lightweight and fast-absorbing, with an invisible finish.', 'خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك.') }),
 };
 const spotlight = (k, id) => ({
   id, name: `Browse recovery · product spotlight (${({ c: 'cleanser', s: 'serum', m: 'moisturizer', d: 'sunscreen' })[k]})`, family: 'B product',
@@ -184,7 +187,7 @@ export const EMAILS = [
     copy: { en: { subject: 'Good questions, straight answers', preview: 'Skin type, delivery, paying on arrival and more.' }, ar: { subject: 'أسئلة مهمة، وإجابات واضحة', preview: 'نوع البشرة، والتوصيل، والدفع عند الاستلام، وأكتر.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, eyebrow: tx(lang, 'Before you choose', 'قبل ما تختاري'), rule: '#D7A6DA', title: tx(lang, 'Good questions. Straight answers.', 'أسئلة مهمة. وإجابات واضحة.'), size: 40 },
-      { type: 'faq', items: ['skin_type', 'all_four', 'delivery_time', 'cod', 'made'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a)]) },
+      { type: 'faq', items: ['skin_type', 'all_four', 'delivery_time', 'cod', 'made'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a, lang)]) },
       { type: 'offer', label: tx(lang, 'Your welcome offer', 'هديتنا ليكي'), code: 'WELCOME75', terms: tx(lang, 'EGP 75 off your first order of EGP 800 or more.', 'خصم 75 ج.م على أول طلب ليكي من 800 ج.م أو أكتر.'), button: c.shop, href: U(lang, `/discount/WELCOME75?redirect=${lang === 'ar' ? '/ar' : ''}/collections/all`) },
       ...foot(c),
     ],
@@ -267,10 +270,10 @@ export const EMAILS = [
   },
   {
     id: 'K1', name: 'Checkout recovery 1', family: 'D commerce', when: '1 hour after an unfinished checkout. Stops when she orders. Products and the checkout link come from Shopify’s dynamic checkout section.',
-    copy: { en: { subject: 'Your order is ready when you are', preview: 'Pick up where you left off, whenever you like.' }, ar: { subject: 'كمّلي طلبك وقت ما تحبي', preview: 'ترجعي تكمّلي طلبك وقت ما تكوني جاهزة.' } },
+    copy: { en: { subject: 'Your order is ready when you are', preview: 'The products you picked are still in your checkout.' }, ar: { subject: 'كمّلي طلبك وقت ما تحبي', preview: 'المنتجات اللي اخترتيها لسه في طلبك.' } },
     modules: (lang, c) => [
-      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your checkout', 'إتمام الطلب'), title: tx(lang, 'Pick up where you left off.', 'كمّلي طلبك وقت ما تحبي.'), size: 38,
-        lead: tx(lang, 'Still thinking it over? You can return to your checkout whenever you’re ready. If you need a hand, just reply to this email.', 'لسه بتفكّري؟ تقدري ترجعي تكمّلي طلبك وقت ما تكوني جاهزة. ولو محتاجة مساعدة، ردّي على الإيميل ده.'), button: c.checkout, href: '{{CHECKOUT}}' },
+      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your checkout', 'إتمام الطلب'), title: tx(lang, 'Still thinking it over?', 'لسه بتفكّري؟'), size: 38,
+        lead: tx(lang, 'Take your time. Whenever you’re ready, your checkout is here.', 'خدي وقتك. وقت ما تكوني جاهزة، طلبك هنا.'), button: c.checkout, href: '{{CHECKOUT}}' },
       { type: 'lines', items: [{ src: E('set-full-ritual'), name: c.sets.full, qty: c.qty, price: c.price.full }] },
       { type: 'reassure', rows: c.reassure },
       { type: 'text', p: '', link: tx(lang, 'Return to your checkout', 'ارجعي لطلبك'), linkHref: '{{CHECKOUT}}' },
@@ -283,7 +286,7 @@ export const EMAILS = [
     modules: (lang, c) => [
       { type: 'head', pad: 28, title: tx(lang, 'No card needed.', 'مش محتاجة كارت.'), size: 38, lead: tx(lang, 'Choose cash on delivery at checkout and pay when your order reaches you, with no extra charge.', 'اختاري الدفع عند الاستلام وقت إتمام الطلب، وادفعي لما الطلب يوصلك، من غير أي رسوم إضافية.'), button: c.checkout, href: '{{CHECKOUT}}' },
       { type: 'lines', items: [{ src: E('set-full-ritual'), name: c.sets.full, qty: c.qty, price: c.price.full }] },
-      { type: 'faq', items: ['delivery_cost', 'delivery_time'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a)]) },
+      { type: 'faq', items: ['delivery_cost', 'delivery_time'].map((k) => [faq(lang, k).q, fill(faq(lang, k).a, lang)]) },
       ...foot(c),
     ],
   },
