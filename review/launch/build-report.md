@@ -307,3 +307,28 @@ line (13 = 12 lines + 1) were checked. The preview shows the headline "A week in
 footer ("A real person reads every message." / «في حد مننا بيقرا كل رسالة.»). Both emails were Active before and are
 Active again. The Daily 3 automation itself stays Inactive (switched off at the end of the test, visit C). Subjects,
 preview text and Flow untouched. No sends.
+
+# Re-paste after full email check (2026-12-13)
+
+Done from `review/launch/mac-repaste-audit.md` (DECISIONS 459). Each file was copied fresh and checked byte for byte
+just before its paste. No sends. Flow workflows untouched.
+
+| Where | What | Check on screen | State |
+|---|---|---|---|
+| K1 EN | Custom Liquid replaced; **preview text** set to "The products you picked are still in your checkout." | Headline "Still thinking it over?"; one reply line; 14 lines | **Active** again |
+| K1 AR | Custom Liquid replaced; **preview text** set to «المنتجات اللي اخترتيها لسه في طلبك.» | Headline «لسه بتفكّري؟», reads from the right; one reply line; 14 lines | **Active** again |
+| K2 EN | Custom Liquid replaced | FAQ: "Delivery in Cairo and Giza is EGP 100, and free on orders of EGP 1,200 or more"; 13 lines | **Active** again |
+| K2 AR | Custom Liquid replaced | FAQ: «100 ج.م» and «1,200 ج.م», reads from the right; 13 lines | **Active** again |
+| Order confirmation (EN) | Email body (HTML) replaced | Header "confirmation · English", ends at line 58 `</html>` | Saved |
+| Shipping confirmation (EN) | Email body (HTML) replaced | Header "shipping · English", ends at line 43 `</html>` | Saved |
+| Delivered (EN) | Email body (HTML) replaced | Header "delivered · English", ends at line 43 `</html>` | Saved |
+| Order canceled (EN) | Email body (HTML) replaced | Header "cancelled · English", ends at line 39 `</html>` | Saved |
+
+- K1 and K2 subjects unchanged; K2 preview text unchanged. K3 not touched. All 6 K emails show Active; the K
+  automation itself stays Inactive (switched off after the test).
+- Order refund and all Arabic notification versions not touched. Subjects unchanged.
+- The Chrome connection dropped once during the shipping-confirmation paste. Afterwards the file was copied and pasted
+  again, checked, then saved.
+- In Shopify's sample preview data for K1/K2, the "Clear & Protect Duo" line has no photo; that comes from the sample
+  checkout, not from our code.
+- **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
