@@ -96,7 +96,7 @@
       <span>
         {%- render 'price', product: product, variant: variant, class: 'card__price' -%}
         {%- if product.metafields.bts.size != blank -%}
-          <span class="card__size u-ltr"> · {{ product.metafields.bts.size }}</span>
+          <span class="card__size"> · <span class="u-ltr">{{ product.metafields.bts.size }}</span></span>
         {%- endif -%}
       </span>
     </div>

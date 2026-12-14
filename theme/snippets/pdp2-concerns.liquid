@@ -2,7 +2,8 @@
   Product page demo (v2): "Who it's for", the concerns each step answers, in the skin check's own words
   (skin_check.chips.*) and following its matching rules (assets/skin-check.js), so the page and the check agree.
   Params: step, or steps (a set's steps, e.g. "1,2,3,4": every concern its products answer, once each, without
-  "daily cleansing", which isn't a concern). Renders the chips list, or nothing for steps without a mapping.
+  "daily cleansing", which isn't a concern). Renders the chips list, or nothing for steps without a mapping. The serum shows "Dark spots & uneven tone" only,
+  not also "Uneven tone" (they read as the same chip twice; DECISIONS 463).
 {%- endcomment -%}
 {%- liquid
   if steps != blank
@@ -13,7 +14,7 @@
         when '1'
           assign keys = keys | append: ',oil'
         when '2'
-          assign keys = keys | append: ',tone,marks,oil,dehydration'
+          assign keys = keys | append: ',marks,oil,dehydration'
         when '3'
           assign keys = keys | append: ',barrier,dehydration,oil'
         when '4'
@@ -26,7 +27,7 @@
       when 1
         assign keys = 'oil,cleanse'
       when 2
-        assign keys = 'tone,marks,oil,dehydration'
+        assign keys = 'marks,oil,dehydration'
       when 3
         assign keys = 'barrier,dehydration,oil'
       when 4
