@@ -41,35 +41,6 @@
       </div>
     {%- endfor -%}
   </section>
-<template id="DeliveryDates" data-main="{{ settings.delivery_days_main | escape }}" data-other="{{ settings.delivery_days_other | escape }}" data-tpl="{{ 'pdp2.delivery_dates' | t: main: '__M__', other: '__O__' }}"></template>
-<script>
-  /* Set pages (DECISIONS 276–277): "1–3 business days" as dates. Egypt's working week is Sunday–Thursday; day 1 is the next
-     working day after today (Cairo time). Public holidays are not known here, so they are not skipped. */
-  (() => {
-    const cfg = document.getElementById('DeliveryDates')?.dataset;
-    const els = document.querySelectorAll('[data-delivery-line]');
-    if (!cfg || !els.length) return;
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    const base = new Date(today + 'T12:00:00Z');
-    const work = (d) => d.getUTCDay() !== 5 && d.getUTCDay() !== 6;
-    const after = (n) => { const d = new Date(base); let k = 0; while (k < n) { d.setUTCDate(d.getUTCDate() + 1); if (work(d)) k++; } return d; };
-    const ar = document.documentElement.lang === 'ar';
-    const lang = ar ? 'ar-EG-u-nu-latn' : 'en-GB';
-    const part = (d, o) => new Intl.DateTimeFormat(lang, { ...o, timeZone: 'UTC' }).format(d);
-    // "Tue 3 Nov"; a range in one month says the month once: "Tue 3 – Thu 5 Nov"
-    const day = (d, month) => [part(d, { weekday: 'short' }), part(d, { day: 'numeric' }), month ? part(d, { month: 'short' }) : ''].filter(Boolean).join('\u00a0');
-    const range = (r) => {
-      const [a, b] = String(r).split(/[–-]/).map((x) => parseInt(x, 10));
-      if (isNaN(a) || isNaN(b)) return null;
-      const x = after(a), y = after(b);
-      return day(x, x.getUTCMonth() !== y.getUTCMonth()) + '\u00a0–\u00a0' + day(y, true); // each range stays on one line
-    };
-    els.forEach((el) => {
-      const m = range(cfg.main), o = range(cfg.other);
-      if (m && o) el.textContent = cfg.tpl.replace('__M__', m).replace('__O__', o);
-    });
-  })();
-</script>
 {%- endif -%}
 
 {% schema %}

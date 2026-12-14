@@ -1323,6 +1323,9 @@ main:has(> .shopify-section:last-child .eb) { padding-block-end: 0; }
 .jdgm-widget, .jdgm-widget *:not([class*='icon']):not(.jdgm-star) { font-family: var(--font-sans) !important; }  /* not on star glyphs: they are an icon font */
 .jdgm-star, .jdgm-star.jdgm--on, .jdgm-star.jdgm--half, .jdgm-star.jdgm--off { color: var(--c-ink) !important; }
 .jdgm-prev-badge__text { color: var(--c-muted); font-size: 14px; }
+.reviews-badge__count { color: var(--c-muted); font-size: 14px; }
+:lang(ar) .reviews-badge:has(.reviews-badge__count) .jdgm-prev-badge__text { display: none; }
+.reviews-badge:has(.reviews-badge__count) { display: flex; align-items: center; gap: 8px; }
 .product-reviews .jdgm-rev-widg { padding: 0 !important; border: 0 !important; }
 .product-reviews .jdgm-rev-widg__title { display: none; }
 .product-reviews .jdgm-write-rev-link, .product-reviews .jdgm-ask-question-btn { display: inline-flex !important; align-items: center; min-height: 48px; padding: 0 22px !important; border-radius: 999px !important; background: var(--c-ink) !important; color: #fff !important; border: 0 !important; font-weight: 650 !important; text-decoration: none !important; }
