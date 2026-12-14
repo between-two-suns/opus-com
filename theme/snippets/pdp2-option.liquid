@@ -76,7 +76,8 @@
       assign oname = op.title
       assign obadge = ''
       if op.metafields.bts.size != blank
-        assign osub = 'pdp2.single_sub' | t: size: op.metafields.bts.size.value
+        assign osize = op.metafields.bts.size.value | prepend: '⁦' | append: '⁩'
+        assign osub = 'pdp2.single_sub' | t: size: osize
       else
         assign osub = 'pdp2.single_sub_plain' | t
       endif

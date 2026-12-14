@@ -2024,3 +2024,29 @@ Each entry: decision · why · reversibility. Newest last.
   - No Stock-Up swap in the bag.
   - PayPal is pre-selected ahead of cash on delivery in checkout.
 - Full report and 10 evidence sheets: `review/audit-1214/`.
+
+## 463. Review fixes 1, 2, 3 and 5 from the 14 Dec review (14 Dec)
+
+- **Owner:** "Yes let's do 1, 2, 3 and 5".
+- **1. Arabic size and price order.**
+  - The buy box showed "mL 30". `snippets/pdp2-option.liquid` now wraps the size in Unicode isolates before it goes into
+    `pdp2.single_sub`.
+  - The " · " was stranded at the end of the line on the home routine and shop cards. In `sections/day-line.liquid` and
+    `snippets/product-card.liquid` the dot now sits outside the LTR span: «399 ج.م · 200 mL».
+- **2. Set product photos.** The four sets that had none now use the photos the site already shows: The Clear & Protect
+  Trio, Clear & Protect Duo, SPF Stock-Up and Serum Stock-Up.
+  - Done with `fileUpdate` `referencesToAdd`, which adds no new files.
+  - The photos now show in quick search and checkout, and will in order emails.
+  - This is product data, so Version 1.1 shows them too (owner told beforehand).
+- **3. Arabic top menu (laptop and tablet).**
+  - The menu "bts-staging-primary" link translations changed: Shop «تسوّق» → «تسوّقي», Find Your Routine «اكتشف روتينك»
+    → «اكتشفي روتينك», About «من نحن» → «حكايتنا» (the footer's word).
+  - The menu is shared store data, so Version 1.1 shows it too.
+  - Locale keys `header.mega.find_routine` and `sections.hero.cta_secondary` → «اكتشفي روتينك».
+- **5. Duplicate concern chips.** The serum and sets no longer show "Uneven tone" next to "Dark spots & uneven tone"
+  (`snippets/pdp2-concerns.liquid`). The quiz's own chips are unchanged.
+- **QA:**
+  - theme-check 0; flows 416/416; spacing EN/AR 190/196 (the same 6 older About/Creators items); finish 0 failures;
+    layout sweep clean.
+  - Deployed 5 files to Version 1.2 (168818671874); checksums match. Live index MD5 unchanged.
+  - Before/after shots taken on the real store: `review/audit-1214/fixes-463-*.jpg`.

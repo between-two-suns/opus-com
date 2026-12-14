@@ -18,6 +18,7 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Review fixes B1, B2, B3, B5 done (DECISIONS 463).** Still open from the 14 Dec list: B4, B6–B14 (owner to pick).
 - **Second award review (14 Dec, DECISIONS 462):** real-store review of Version 1.2, overall 8.3. Report and fix list in
   `review/audit-1214/report.md` (A = launch clean-up, B = 14 fixes on my side awaiting the owner's pick, C = admin items).
 - **Full email check (13 Dec, DECISIONS 459):** K1 repeats, K2 bare prices, squashed set photo and duplicate rows in order emails fixed. Done 13 Dec: re-pasted by the Mac session, Arabic order emails re-registered (all 5 up to date).

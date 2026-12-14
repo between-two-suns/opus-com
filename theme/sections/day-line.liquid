@@ -68,7 +68,7 @@
                   <p class="dayline__benefit">{%- assign line_set = 'line_' | append: s -%}{% if section.settings[line_set] != blank %}{{ section.settings[line_set] }}{% else %}{{ line_key | t }}{% endif %}</p>
                   <p class="dayline__price">
                     {%- render 'price', product: product, variant: v -%}
-                    {%- if product.metafields.bts.size != blank -%}<span class="t-muted u-ltr"> · {{ product.metafields.bts.size }}</span>{%- endif -%}
+                    {%- if product.metafields.bts.size != blank -%}<span class="t-muted"> · <span class="u-ltr">{{ product.metafields.bts.size }}</span></span>{%- endif -%}
                   </p>
                   <div class="dayline__actions">
                     <product-form>
