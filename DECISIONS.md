@@ -1997,3 +1997,30 @@ Each entry: decision · why · reversibility. Newest last.
 - QA: theme-check 0; flows 416/416; spacing EN/AR 190/196 (6 older About/Creators items, unchanged); finish 0 failures;
   layout sweep clean. Deployed 13 files to Version 1.2 (168818671874), all checksums match; live index MD5 unchanged.
   Before/after sheet: `review/audit-1213/fixes-before-after.jpg`.
+
+## 462. Second award review of Version 1.2 on the real store (14 Dec)
+
+- **Owner:** "review it in detail across every design element every flow every interaction every conversion tactic and
+  every screen view", limited to what we can fix now. Review only; nothing changed.
+- Checked on the real store preview (store password at runtime only):
+  - 98 page views: phone, laptop and tablet, EN and AR, plus a small phone.
+  - Real-scroll walkthroughs.
+  - Every flow up to and including Shopify checkout in EN and AR.
+  - Keyboard and speed.
+- **Results:**
+  - No sideways scroll, no missing translations, no broken images and no missing alt text.
+  - One H1 per page, and focus rings everywhere.
+  - LCP 0.56–0.86 s on a fast connection; CLS 0.
+- **Score:** 8.3 as an award entry. Expected about 8.7 after section B, about 9 after the launch clean-up; 9.5+ needs a
+  shoot, real creators and real reviews.
+- **Main findings:**
+  - Judge.me test reviews and payment logos show live (launch list).
+  - Arabic price/size order ("mL 30").
+  - Four sets have no product image in Shopify (blank in search, checkout and emails).
+  - The laptop Arabic menu is masculine.
+  - The laptop sticky add-to-bag bar covers content.
+  - Duplicate concern chips.
+  - The routine upsell repeats three times on product pages.
+  - No Stock-Up swap in the bag.
+  - PayPal is pre-selected ahead of cash on delivery in checkout.
+- Full report and 10 evidence sheets: `review/audit-1214/`.
