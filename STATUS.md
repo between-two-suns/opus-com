@@ -18,6 +18,8 @@ Full OS 2.0 theme is built and deployed to an **unpublished** staging theme, wit
 | Last commit | see `git log -1 origin/opus-build` (pushed; GitHub access restored) |
 
 ## Owner action points
+- **Second award review (14 Dec, DECISIONS 462):** real-store review of Version 1.2, overall 8.3. Report and fix list in
+  `review/audit-1214/report.md` (A = launch clean-up, B = 14 fixes on my side awaiting the owner's pick, C = admin items).
 - **Full email check (13 Dec, DECISIONS 459):** K1 repeats, K2 bare prices, squashed set photo and duplicate rows in order emails fixed. Done 13 Dec: re-pasted by the Mac session, Arabic order emails re-registered (all 5 up to date).
 - **Flow redesign (9 Dec, DECISIONS 448):** Run code isn't allowed inside loops, so the per-order code moved to the new `BTS · Delivered · process`, and Daily 1 is deleted. Mac builds it during test visit A, before the order (`review/launch/mac-flow-redesign.md`).
 - **Email audit (9 Dec, DECISIONS 450):** all 36 phase-1 emails checked at phone width under Gmail-app conditions. Fixed: welcome-code width, Arabic brand wrap, W2 dead photo links, P1 step numbers and wrapping, the stray line before the footer, "+1" in Arabic, SPF 50+ splitting, and cropped order-email thumbnails. To install: `mac-arabic-repaste.md` (34 Messaging pastes and 5 English order emails), then the cloud session registers the 5 Arabic order emails.
