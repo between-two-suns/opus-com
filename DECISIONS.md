@@ -2050,3 +2050,31 @@ Each entry: decision · why · reversibility. Newest last.
     layout sweep clean.
   - Deployed 5 files to Version 1.2 (168818671874); checksums match. Live index MD5 unchanged.
   - Before/after shots taken on the real store: `review/audit-1214/fixes-463-*.jpg`.
+
+## 464. Review follow-ups: Stock-Up saving in the bag, one routine offer per product page, delivery dates, polish (14 Dec)
+
+- **Owner (answering the plain-words list):** 1 show me the laptop "Add to bag" bar; 2 merge the repeated offers "but
+  don't mess up the design or flow"; 3 Stock-Up saving in the bag "if you think it's better yes"; 4 dates everywhere,
+  «عناية», bigger dot tap area, welcome pill lower, laptop hero demo first, tablet before/after shots, Arabic review count.
+- **Stock-Up saving in the bag** (`sections/cart-drawer.liquid`, `assets/theme.js`): with 2 or more of the serum or the
+  sunscreen in the bag, a card says "Save EGP 99: the same 2 bottles as Serum Stock-Up." with one tap to switch
+  (2 bottles become 1 Stock-Up; extra bottles stay). AR «وفّري 99 ج.م لو خدتي العبوتين كمجموعة واحدة.» / «خديهم كمجموعة».
+  - Matched by product handle; the list of sets is assigned before the loop (Liquid doesn't allow filters in `for`).
+  - Honest note: WELCOME75 doesn't apply to Stock-Ups, so a customer using the code saves EGP 24, not 99, by switching.
+- **One routine offer per product page** (`sections/pdp-howto.liquid`): the "Works best with" cards are now off by
+  default (new checkbox `show_pair`). The buy box's set option and "Where it sits in your routine" stay.
+- **Delivery dates everywhere**: the date script moved from `sections/set-textures.liquid` into
+  `snippets/delivery-dates.liquid`, now also rendered by `sections/main-product-v2.liquid`. Single products show
+  "Usually arrives Tue 15 – Thu 17 Dec in Cairo & Giza…" like the sets.
+- **Arabic serum stage word**: `product.stage_word.s2` «صفاء» → «عناية» (owner's choice; matches the step label).
+- **Photo dots on phone product pages**: same look, 44px-tall tap area (`assets/product.css`).
+- **Welcome pill on home**: waits until she scrolls past the first screen (`assets/welcome-offer.js`); the flow test
+  now checks this.
+- **Arabic review count**: «4 تقييمات» instead of Judge.me's English "4 reviews" (`snippets/jdgm-badge.liquid`,
+  `product.reviews_count`, `assets/base.css`).
+- **Shown, not changed:** the laptop sticky bar covering text (`review/audit-1214/464-sticky.jpg`), the laptop hero
+  demo (`464-hero-demo.jpg`; bottles get smaller), the tablet two-column demo (`464-tablet-*.jpg`; patch kept in the
+  session scratchpad, to be reapplied on a yes).
+- **QA:** theme-check 0; flows 420/420; spacing EN/AR 190/196 (same 6 older About/Creators items); finish 0 failures;
+  layout sweep clean. Deployed 12 files to Version 1.2; checksums match; live index MD5 unchanged. Checked on the real
+  store: dates, Arabic count, no "Works best with", dot tap area.

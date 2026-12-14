@@ -114,6 +114,35 @@
           {%- endif -%}
         {%- endif -%}
 
+        {%- comment -%}
+          Two or more of the same serum or sunscreen in the bag: the Stock-Up set is the same two bottles for less.
+          Say so honestly and switch in one tap (2 bottles become 1 Stock-Up; any extra bottles stay). DECISIONS 464.
+        {%- endcomment -%}
+        {%- assign su_handles = 'serum-stock-up,spf-stock-up' | split: ',' -%}
+        {%- for su_handle in su_handles -%}
+          {%- assign su = all_products[su_handle] -%}
+          {%- if su_handle == 'spf-stock-up' -%}{%- assign su_single = 'daily-defense-sunscreen-spf-50' -%}{%- else -%}{%- assign su_single = 'clarity-serum' -%}{%- endif -%}
+          {%- if su.id == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign suv = su.selected_or_first_available_variant -%}
+          {%- unless suv.available -%}{%- continue -%}{%- endunless -%}
+          {%- for item in cart.items -%}
+            {%- if item.product.handle == su_single and item.quantity >= 2 -%}
+              {%- assign su_save = item.final_price | times: 2 | minus: suv.price -%}
+              {%- if su_save > 0 -%}
+                {%- capture su_save_money -%}{% render 'egp', cents: su_save %}{%- endcapture -%}
+                {%- capture su_name -%}{%- assign su_key = 'bundles.names.' | append: su_handle -%}{%- assign su_t = su_key | t -%}{%- if su_t contains 'ranslation missing' -%}{{ su.title }}{%- else -%}{{ su_t | replace: '&amp;', '&' }}{%- endif -%}{%- endcapture -%}
+                <div class="cart-upgrade" data-step="{% if su_handle == 'spf-stock-up' %}4{% else %}2{% endif %}">
+                  <p class="t-small"><strong>{{ 'bundles.stockup_swap' | t: bundle: su_name, amount: su_save_money }}</strong></p>
+                  <button type="button" class="btn btn--deep btn--small" data-upgrade-line="{{ item.key }}" data-upgrade-to="{{ suv.id }}" data-upgrade-keep="{{ item.quantity | minus: 2 }}">
+                    <span class="btn__label">{{ 'bundles.stockup_cta' | t: bundle: su_name }}</span>
+                  </button>
+                </div>
+              {%- endif -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+
         {%- comment -%} A three-step set in the bag: switching to The Full Ritual beats adding its missing step alone, so offer that instead. {%- endcomment -%}
         {%- capture swap -%}{% render 'ritual-swap' %}{%- endcapture -%}
         {%- assign swap = swap | strip | split: '|' -%}

@@ -96,7 +96,8 @@
       </ol>
     {%- endif -%}
 
-    {%- if pair_steps.size > 0 -%}
+    {%- comment -%} Off by default since DECISIONS 464: "Where it sits in your routine" right below already offers the other steps and the set. {%- endcomment -%}
+    {%- if pair_steps.size > 0 and section.settings.show_pair -%}
       <div class="v2-pair" aria-labelledby="V2Pair-{{ section.id }}">
         <p class="t-eyebrow" id="V2Pair-{{ section.id }}">{% if section.settings.pair_label != blank %}{{ section.settings.pair_label }}{% else %}{{ 'pdp2.pair_eyebrow' | t }}{% endif %}</p>
         <ul class="v2-pair__list" role="list">
@@ -161,6 +162,7 @@
       "label": "Heading",
       "info": "Leave empty to keep the built-in English and Arabic text."
     },
+    { "type": "checkbox", "id": "show_pair", "label": "Show \"Works best with\" cards", "default": false, "info": "Off: the routine section below already offers the other steps and The Full Ritual." },
     {
       "type": "text",
       "id": "pair_label",

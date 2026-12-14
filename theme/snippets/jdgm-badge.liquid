@@ -8,5 +8,10 @@
   <div class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}'>
     {{ product.metafields.judgeme.badge }}
   </div>
+  {%- comment -%} Judge.me writes "4 reviews" in English only; in Arabic the count is ours (DECISIONS 464). {%- endcomment -%}
+  {%- if request.locale.iso_code == 'ar' -%}
+    {%- assign jb_n = product.metafields.judgeme.badge | append: '' | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0 -%}
+    {%- if jb_n > 0 -%}<span class="reviews-badge__count">{{ 'product.reviews_count' | t: count: jb_n }}</span>{%- endif -%}
+  {%- endif -%}
   <!-- End of Judge.me code -->
 </div>

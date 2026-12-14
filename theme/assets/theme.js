@@ -724,6 +724,7 @@ document.addEventListener('change', (event) => {
 });
 
 // Bag: upgrade a set in one tap (a duo to The Clear & Protect Trio, a three-step set to The Full Ritual).
+// Also two of the same serum or sunscreen to its Stock-Up: data-upgrade-keep leaves any extra bottles in the bag.
 // Add the bigger set FIRST and remove the smaller line only once that add succeeded: if the add fails
 // (sold out, network), her bag stays exactly as it was instead of losing the set she had (DECISIONS 453).
 document.addEventListener('click', async (event) => {
@@ -738,7 +739,7 @@ document.addEventListener('click', async (event) => {
   try {
     await Cart.add([{ id: Number(btn.dataset.upgradeTo), quantity: 1 }]);
     try {
-      const removed = await Cart.request(BTS.routes.cartChange + '.js', { id: btn.dataset.upgradeLine, quantity: 0 });
+      const removed = await Cart.request(BTS.routes.cartChange + '.js', { id: btn.dataset.upgradeLine, quantity: Number(btn.dataset.upgradeKeep || 0) });
       await Cart.render(removed.sections);
     } catch (err) {
       // The bigger set is in; only the old line is still there. Say so plainly; she can remove it herself.

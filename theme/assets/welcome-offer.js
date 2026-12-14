@@ -49,6 +49,16 @@ class WelcomeOffer extends HTMLElement {
   tryShow() {
     if (store.get()) return;
     if (this.busy()) { setTimeout(() => this.tryShow(), 8000); return; }
+    // Home: never over the hero bottles. Wait until she has scrolled past the first screen (DECISIONS 464).
+    if (document.body.classList.contains('template-index') && scrollY < innerHeight * 0.9) {
+      const onScroll = () => {
+        if (scrollY < innerHeight * 0.9) return;
+        removeEventListener('scroll', onScroll);
+        this.tryShow();
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      return;
+    }
     store.set('seen');
     // phones: a slim tab above the dock (the full card covered close to half the screen); a tap opens the card
     if (matchMedia('(max-width: 749px)').matches) this.mini();

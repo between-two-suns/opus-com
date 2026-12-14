@@ -28,6 +28,9 @@
 .gallery__dots { display: flex; gap: 2px; }
 .gallery__dot { inline-size: 28px; block-size: 28px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
 .gallery__dot::before { content: ''; inline-size: 8px; block-size: 8px; border-radius: 999px; background: var(--c-line-strong); transition: inline-size var(--dur), background var(--dur); }
+/* 44px-tall tap area around each dot without changing how the dots look (DECISIONS 464) */
+.gallery__dot { position: relative; }
+.gallery__dot::after { content: ''; position: absolute; inset: -8px -3px; }
 .gallery__dot[aria-current='true']::before { inline-size: 22px; background: var(--c-ink); }
 .gallery__arrow { inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1.5px solid var(--c-line-strong); background: var(--c-paper); display: grid; place-items: center; }
 .gallery__arrow:disabled { opacity: 0.35; }

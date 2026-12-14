@@ -506,7 +506,11 @@
       "s3": "Moisturize",
       "s4": "Protect"
     },
-    "shop_short": "Shop the {{ name }}"
+    "shop_short": "Shop the {{ name }}",
+    "reviews_count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    }
   },
   "collection": {
     "eyebrow": "Shop",
@@ -1109,6 +1113,8 @@
     "ships_free": "Free in Cairo & Giza",
     "upgrade": "Add {{ product }} for {{ amount }} more and get free delivery in Cairo and Giza",
     "upgrade_cta": "Switch to {{ bundle }}",
+    "stockup_swap": "Save {{ amount }}: the same 2 bottles as {{ bundle }}.",
+    "stockup_cta": "Switch to {{ bundle }}",
     "match": "Your picks make {{ bundle }}",
     "qty_limit": "Maximum {{ count }} per order",
     "complete_heading": "Complete the routine",

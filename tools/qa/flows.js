@@ -415,7 +415,11 @@ for (const loc of ['', '/ar']) {
     const w = await wctx.newPage();
     await w.goto(`${BASE}${loc}/`, { waitUntil: 'networkidle' });
     ok(`${tag} welcome card hidden on arrival`, await w.locator('welcome-offer').isHidden());
+    // Home: the card waits until she scrolls past the first screen (DECISIONS 464)
     await w.evaluate(() => document.querySelector('welcome-offer').tryShow());
+    await w.waitForTimeout(700);
+    ok(`${tag} welcome card waits on the first screen`, await w.locator('welcome-offer .welcome__card').isHidden());
+    await w.evaluate(() => window.scrollTo(0, window.innerHeight * 1.2));
     await w.waitForTimeout(700);
     ok(`${tag} welcome card shows`, await w.locator('welcome-offer .welcome__card').isVisible());
     ok(`${tag} welcome card doesn't steal focus`, await w.evaluate(() => !document.querySelector('welcome-offer').contains(document.activeElement)));
