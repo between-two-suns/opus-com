@@ -33,6 +33,12 @@
 //     dueS: String!
 //     dueM: String!
 //     dueD: String!
+//     "The date each product was due before this order (YYYY-MM-DD); empty if none or not in this order.
+//      Used to remove the old bts-r1-<product>-<date> customer tag before adding the new one."
+//     oldC: String!
+//     oldS: String!
+//     oldM: String!
+//     oldD: String!
 //   }
 //
 // Rule (approved): new due = later of (today, current due) + units bought × days per unit. Days per unit come from
@@ -62,12 +68,14 @@ export default function main(input) {
   }
   const cust = order.customer || {};
   const out = {};
+  const old = { oldC: '', oldS: '', oldM: '', oldD: '' };
   for (const k of 'csmd') {
     const name = 'due' + k.toUpperCase();
     if (!units[k]) { out[name] = ''; continue; }
     const cur = cust[name] && cust[name].value ? Date.parse(cust[name].value) : NaN;
+    if (Number.isFinite(cur)) old['old' + k.toUpperCase()] = iso(cur);
     const base = Number.isFinite(cur) && cur > today ? cur : today;
     out[name] = iso(base + units[k] * days[k] * DAY);
   }
-  return out;
+  return { ...out, ...old };
 }
