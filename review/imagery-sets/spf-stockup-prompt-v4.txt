@@ -1,0 +1,17 @@
+REFERENCES ATTACHED: Image 1 = real sunscreen bottle packshot. Image 2 = flat printed label artwork.
+
+High-end photoreal CGI product photograph, premium beauty campaign style: airy, chalky, sun-bleached pastels, crisp midday light. Two identical sunscreen bottles standing between two suns.
+
+PRODUCT. Image 1 is the real bottle: orange sunscreen with a clear cap over an orange pump. Reproduce it exactly, twice: same shape, proportions, clear cap, colour and label layout. Image 2 is the flat label artwork: print every line exactly, letter for letter, identical on both bottles: "BETWEEN TWO SUNS" / "Daily Defense Sunscreen SPF 50+" / "Climate-adapted skincare" / outlined pill "UVA + UVB Filters" / white pill "For All Skin Types" / "Invisible. Lightweight. Fast-absorbing." / )( / "50 gm". Label text crisp pure white; the white pill has orange lettering. Bottle colour is the true orange of Image 1 (about #F28A4A), soft-touch matte, not the paler label-artwork tone, not neon.
+
+SET. Seamless matte pale apricot wall (#F6D5C0), fine plaster texture, in soft shade, meeting a lighter peach floor (#FAE6D8). On the wall, two crisp-edged pools of sunlight (#FFF4E8), like sun through two round windows behind the camera: perfect circles, not ovals, each about a third of the frame wide. One left of centre, one right, the left slightly higher (about a quarter-circle). Both mostly visible, below the top quarter, clear of the corners.
+
+COMPOSITION. Camera at label height, lens parallel to the wall, 100mm. The bottles stand side by side in the gap between the two suns, small space between them, within the middle half of the width, about 60% of frame height; each just overlaps the inner edge of its circle. Left bottle on the floor; right bottle on a wide, low matte peach plinth (#F2CDB4), a fifth of its height. Top quarter: plain wall.
+
+LIGHT. Hard clean sun from front-left, slightly above; labels evenly lit, no glare. Each bottle casts one crisp, short shadow to the right in cool lilac-grey (#CBC4D8), never black. Small highlight on each cap.
+
+FINISH. Everything but the bottles pale and low-contrast; the orange bottles are the only saturated colour. High-key, fresh, cool.
+
+Avoid: misspelled or extra text, oval or hidden circles, saturated wall, golden or sunset light, glossy plastic CG, haze, lens flare, tilted or floating bottles, props.
+
+Settings: 4:3, 2K.
