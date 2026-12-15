@@ -270,7 +270,7 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 
 ## R1d · Restock reminder · sunscreen
 
-The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). A new delivered order of that product moves the date (Flow swaps the bts-r1 customer tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -297,7 +297,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R2d · Restock reminder 2 · sunscreen
 
-7 days after R1, only if she hasn’t ordered since R1.
+7 days after R1, only if no new order of that product was delivered since (bts-r2-<product>-wait tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -316,7 +316,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R1s · Restock reminder · serum
 
-The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). A new delivered order of that product moves the date (Flow swaps the bts-r1 customer tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -343,7 +343,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R2s · Restock reminder 2 · serum
 
-7 days after R1, only if she hasn’t ordered since R1.
+7 days after R1, only if no new order of that product was delivered since (bts-r2-<product>-wait tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -362,7 +362,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R1m · Restock reminder · cream
 
-The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). A new delivered order of that product moves the date (Flow swaps the bts-r1 customer tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -383,7 +383,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R2m · Restock reminder 2 · cream
 
-7 days after R1, only if she hasn’t ordered since R1.
+7 days after R1, only if no new order of that product was delivered since (bts-r2-<product>-wait tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -402,7 +402,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R1c · Restock reminder · cleanser
 
-The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). A new delivered order of that product moves the date (Flow swaps the bts-r1 customer tag).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -423,7 +423,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 ## R2c · Restock reminder 2 · cleanser
 
-7 days after R1, only if she hasn’t ordered since R1.
+7 days after R1, only if no new order of that product was delivered since (bts-r2-<product>-wait tag).
 
 | Part | English | Arabic |
 |---|---|---|

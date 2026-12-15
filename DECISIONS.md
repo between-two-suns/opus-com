@@ -2078,3 +2078,27 @@ Each entry: decision · why · reversibility. Newest last.
 - **QA:** theme-check 0; flows 420/420; spacing EN/AR 190/196 (same 6 older About/Creators items); finish 0 failures;
   layout sweep clean. Deployed 12 files to Version 1.2; checksums match; live index MD5 unchanged. Checked on the real
   store: dates, Arabic count, no "Works best with", dot tap area.
+
+## 465. Bag, browse and restock emails + Judge.me request: designed, approved, Mac build task written (15 Dec)
+
+- **Owner:** asked why these were "planned but not built", then "Yes" to building bag (C1), browse (B1), restock (R1/R2)
+  and the Judge.me review request now, switched off. After review ("Running low on cleanser sounds weird", the big
+  3%/5% "doesn't look like anything we use", "I can't see English") and the fixes below: "Look good".
+- **C1 bag reminder:** lists her bag from Shopify's `abandoned_visit.products_added_to_cart` (no prices: Shopify gives
+  none) and links to `abandoned_visit.url`. Shopify's own product section is deleted. Names come from Shopify and may
+  be English in the Arabic email (to check when built).
+- **B1 browse reminder:** one version per product (B1 serum, B1c, B1m, B1d). Key ingredients now use the product
+  page's outlined pill line (copy.products.<handle>.ingredients) instead of big coloured numbers. Serum headline now
+  the copy master's "Less shine. More even-looking skin." / «لمعان أقل. ولون بشرة أكثر تجانسًا.»
+- **R1/R2 restock:** one pair per product. R1 "Keep your routine going." / «كمّلي روتينك.» with "may be close to
+  finishing"; serum and sunscreen also offer the Stock-Up (save EGP 99). R2 "A gentle reminder." / «تذكير بسيط.»
+  7 days later.
+- **Restock mechanics (Flow, no code in loops):** `restock-dates.js` now also outputs the previous date (oldC/S/M/D).
+  `BTS · Delivered · process` swaps customer tag `bts-r1-<k>-<old>` for `bts-r1-<k>-<new>` and removes
+  `bts-r2-<k>-wait`. Daily 4<k> (09:00) finds `bts-r1-<k>-<today|yesterday>`, removes it, adds `bts-r2-<k>-wait` +
+  `bts-r2-<k>-<+7 days>`, sends R1<k>. Daily 5<k> sends R2<k> only while `bts-r2-<k>-wait` is still there. Tests 44/44.
+- **Judge.me:** free-plan settings from `content/retention/judgeme-setup.md` §2 (Fulfilled + 18 days, 1 product,
+  30-day cooldown, publish all ratings, bilingual body).
+- **Mac task:** `review/launch/mac-build-task-465.md`. Everything gated to `bts-test` and left Off; no sends.
+- Review sheets (EN | AR): `review/emails/465-bag-restock.jpg`, `465-restock.jpg`, `465-browse-serum-sun.jpg`,
+  `465-browse-clean-cream.jpg`. Email QA: 72 previews, 0 issues, 28/28 links.

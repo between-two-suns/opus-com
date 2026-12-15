@@ -121,7 +121,7 @@ const restock1 = (k) => {
   const [en, ar] = RNOUN[k];
   return {
     id: `R1${k}`, name: `Restock reminder · ${SLOT[k]}`, family: 'D commerce',
-    when: 'The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.',
+    when: 'The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). A new delivered order of that product moves the date (Flow swaps the bts-r1 customer tag).',
     copy: { en: { subject: 'Keep your routine going', preview: `Your ${short(COPY.en.name[k])} may be close to finishing.${RSTOCK[k] ? ' Reorder it, or keep a spare.' : ' Reorder it whenever you’re ready.'}` },
       ar: { subject: 'كمّلي روتينك من غير ما يقف', preview: `غالبًا ${ar} بتاعك قرّب يخلص.${RSTOCK[k] ? ' اطلبيه تاني، أو خلّي عندك عبوة زيادة.' : ' اطلبيه تاني وقت ما تكوني جاهزة.'}` } },
     modules: (lang, c) => [
@@ -140,7 +140,7 @@ const restock2 = (k) => {
   const [en, ar] = RNOUN[k];
   return {
     id: `R2${k}`, name: `Restock reminder 2 · ${SLOT[k]}`, family: 'D commerce',
-    when: '7 days after R1, only if she hasn’t ordered since R1.',
+    when: '7 days after R1, only if no new order of that product was delivered since (bts-r2-<product>-wait tag).',
     copy: { en: { subject: `Your ${en}, when you need it`, preview: 'A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200.' }, ar: { subject: `${ar}، وقت ما تحتاجيه`, preview: 'تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, title: tx(lang, 'A gentle reminder.', 'تذكير بسيط.'), size: 38, lead: tx(lang, `In case your ${c.name[k]} is nearly finished, it’s here whenever you’re ready.`, `لو ${ar} بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة.`) },
