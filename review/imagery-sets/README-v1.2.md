@@ -9,3 +9,4 @@
 - Phone menu Full Ritual card: used the product's own photo; now uses bts-r2-the-full-ritual.jpg (sections/header.liquid).
 - Phone and tablet set pages: the set photo now shows whole inside the gallery frame instead of a tall crop (assets/pdp-v2.css).
 - Phone menu Full Ritual picture: 4:3 instead of a square crop (assets/bag-menu.css).
+- Fix: the set-page phone rule moved from assets/pdp-v2.css to assets/base.css; pdp-v2.css is back to its original 425 lines. (The owner's phone showed the first set-page picture unstyled, a giant cleanser, right after pdp-v2.css was changed.)
