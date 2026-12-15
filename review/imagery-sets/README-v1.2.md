@@ -5,3 +5,5 @@
 - Card crop focus changed in snippets/bundle-def.liquid (Trio, Night Ritual, Core Duo).
 - White delivery badge on set photo cards (assets/base.css).
 - Preview: https://qfj1gi-c9.myshopify.com/?preview_theme_id=168818671874
+- Home page Night Ritual card: a photo chosen in the section settings used to override the set photo. The new bts-r2 photo now wins (snippets/bundle-card.liquid).
+- Phone menu Full Ritual card: used the product's own photo; now uses bts-r2-the-full-ritual.jpg (sections/header.liquid).
