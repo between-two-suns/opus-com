@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-15",
  "results": [
   {
    "file": "B1.ar.html",
@@ -382,42 +382,162 @@
    "issues": []
   },
   {
-   "file": "R1.ar.html",
+   "file": "R1c.ar.html",
    "width": 320,
    "issues": []
   },
   {
-   "file": "R1.ar.html",
+   "file": "R1c.ar.html",
    "width": 390,
    "issues": []
   },
   {
-   "file": "R1.en.html",
+   "file": "R1c.en.html",
    "width": 320,
    "issues": []
   },
   {
-   "file": "R1.en.html",
+   "file": "R1c.en.html",
    "width": 390,
    "issues": []
   },
   {
-   "file": "R2.ar.html",
+   "file": "R1d.ar.html",
    "width": 320,
    "issues": []
   },
   {
-   "file": "R2.ar.html",
+   "file": "R1d.ar.html",
    "width": 390,
    "issues": []
   },
   {
-   "file": "R2.en.html",
+   "file": "R1d.en.html",
    "width": 320,
    "issues": []
   },
   {
-   "file": "R2.en.html",
+   "file": "R1d.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1m.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1m.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1m.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1m.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1s.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1s.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R1s.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R1s.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2c.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2c.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2c.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2c.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2d.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2d.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2d.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2d.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2m.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2m.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2m.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2m.en.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2s.ar.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2s.ar.html",
+   "width": 390,
+   "issues": []
+  },
+  {
+   "file": "R2s.en.html",
+   "width": 320,
+   "issues": []
+  },
+  {
+   "file": "R2s.en.html",
    "width": 390,
    "issues": []
   },
@@ -644,19 +764,19 @@
    "status": "200"
   },
   {
-   "href": "/ar/cart",
-   "status": "200"
-  },
-  {
-   "href": "/cart",
-   "status": "200"
-  },
-  {
    "href": "/ar/products/spf-stock-up",
    "status": "200"
   },
   {
    "href": "/products/spf-stock-up",
+   "status": "200"
+  },
+  {
+   "href": "/ar/products/serum-stock-up",
+   "status": "200"
+  },
+  {
+   "href": "/products/serum-stock-up",
    "status": "200"
   },
   {

@@ -192,7 +192,7 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 
 ## C1 · Bag recovery
 
-2 hours after adding to the bag (subscribers). Stops when checkout starts or she orders. Products come from Shopify’s dynamic bag section.
+2 hours after adding to the bag (subscribers). Stops when checkout starts or she orders. Products and the bag link come from Shopify’s abandoned-visit data (abandoned_visit.products_added_to_cart / .url).
 
 | Part | English | Arabic |
 |---|---|---|
@@ -270,14 +270,14 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | text · p | This is our last reminder about this checkout. | ده آخر تذكير مننا بالطلب ده. |
 | text · button | Complete your order | كمّلي طلبك |
 
-## R1 · Restock reminder · by product
+## R1d · Restock reminder · sunscreen
 
-From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Stops if she reorders that product.
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
 
 | Part | English | Arabic |
 |---|---|---|
 | Subject | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
-| Preview | Reorder your Daily Defense SPF 50+, or keep a spare. | اطلبي واقي الشمس ديلي ديفنس تاني، أو خلّي عندك عبوة احتياطي. |
+| Preview | Reorder your Daily Defense Sunscreen, or keep a spare. | اطلبي واقي الشمس تاني، أو خلّي عندك عبوة احتياطي. |
 | head · eyebrow | Your routine | روتينك |
 | head · title | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
 | head · lead | If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock. | لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
@@ -297,18 +297,9 @@ From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 d
 | reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
 | reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
 
-**Variants:**
+## R2d · Restock reminder 2 · sunscreen
 
-| Variant | English | Arabic |
-|---|---|---|
-| Serum | Clarity Serum + Serum Stock-Up (save EGP 99) | سيروم كلاريتي + عبوتين سيروم (وفّري 99 ج.م) |
-| Cream | Daily Barrier Moisturizing Cream only (no Stock-Up exists) | كريم ديلي باريير المرطّب بس (مفيش عبوتين) |
-| Cleanser | Daily Reset Cleanser only | غسول ديلي ريست بس |
-| From a set | Only the product that is due, never the whole set again | المنتج اللي قرّب يخلص بس، مش المجموعة كلها |
-
-## R2 · Restock reminder 2
-
-7 days after R1, only if she hasn’t reordered that product.
+7 days after R1, only if she hasn’t ordered since R1.
 
 | Part | English | Arabic |
 |---|---|---|
@@ -319,6 +310,132 @@ From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 d
 | rows · items[0].tag | Protect | حماية |
 | rows · items[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | rows · items[0].price | EGP 499 | 499 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R1s · Restock reminder · serum
+
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Running low on Clarity Serum? | سيروم كلاريتي قرّب يخلص؟ |
+| Preview | Reorder your Clarity Serum, or keep a spare. | اطلبي سيروم كلاريتي تاني، أو خلّي عندك عبوة احتياطي. |
+| head · eyebrow | Your routine | روتينك |
+| head · title | Running low on Clarity Serum? | سيروم كلاريتي قرّب يخلص؟ |
+| head · lead | If your Clarity Serum is getting low, now might be a good time to restock. | لو سيروم كلاريتي بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| rows · items[0].tag | Your usual | منتجك |
+| rows · items[0].name | Clarity Serum | سيروم كلاريتي |
+| rows · items[0].line | One pack, 30 mL | عبوة واحدة، ⁦30⁩ مل |
+| rows · items[0].price | EGP 499 | 499 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| rows · items[1].tag | Keep a spare | عبوة احتياطي |
+| rows · items[1].name | Serum Stock-Up | عبوتين سيروم |
+| rows · items[1].line | Two packs, 30 mL each | عبوتين، ⁦30⁩ مل لكل عبوة |
+| rows · items[1].price | EGP 899 | 899 ج.م |
+| rows · items[1].save | Save EGP 99 | وفّري 99 ج.م |
+| rows · items[1].cta | Shop the Stock-Up | تسوّقي العبوتين |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R2s · Restock reminder 2 · serum
+
+7 days after R1, only if she hasn’t ordered since R1.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Your Clarity Serum, when you need it | سيروم كلاريتي، وقت ما تحتاجيه |
+| Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
+| head · title | A gentle reminder. | تذكير بسيط. |
+| head · lead | In case your Clarity Serum is nearly finished, it’s here whenever you’re ready. | لو سيروم كلاريتي بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| rows · items[0].tag | Treat | عناية |
+| rows · items[0].name | Clarity Serum | سيروم كلاريتي |
+| rows · items[0].price | EGP 499 | 499 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R1m · Restock reminder · cream
+
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Running low on moisturizer? | الكريم المرطّب قرّب يخلص؟ |
+| Preview | Reorder your Daily Barrier Moisturizing Cream whenever you’re ready. | اطلبي الكريم المرطّب تاني وقت ما تكوني جاهزة. |
+| head · eyebrow | Your routine | روتينك |
+| head · title | Running low on moisturizer? | الكريم المرطّب قرّب يخلص؟ |
+| head · lead | If your Daily Barrier Moisturizing Cream is getting low, now might be a good time to restock. | لو الكريم المرطّب بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| rows · items[0].tag | Your usual | منتجك |
+| rows · items[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| rows · items[0].line | One pack, 50 g | عبوة واحدة، ⁦50⁩ جم |
+| rows · items[0].price | EGP 449 | 449 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R2m · Restock reminder 2 · cream
+
+7 days after R1, only if she hasn’t ordered since R1.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Your moisturizer, when you need it | الكريم المرطّب، وقت ما تحتاجيه |
+| Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
+| head · title | A gentle reminder. | تذكير بسيط. |
+| head · lead | In case your Daily Barrier Moisturizing Cream is nearly finished, it’s here whenever you’re ready. | لو الكريم المرطّب بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| rows · items[0].tag | Moisturize | ترطيب |
+| rows · items[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
+| rows · items[0].price | EGP 449 | 449 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R1c · Restock reminder · cleanser
+
+The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Running low on cleanser? | الغسول قرّب يخلص؟ |
+| Preview | Reorder your Daily Reset Cleanser whenever you’re ready. | اطلبي الغسول تاني وقت ما تكوني جاهزة. |
+| head · eyebrow | Your routine | روتينك |
+| head · title | Running low on cleanser? | الغسول قرّب يخلص؟ |
+| head · lead | If your Daily Reset Cleanser is getting low, now might be a good time to restock. | لو الغسول بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| rows · items[0].tag | Your usual | منتجك |
+| rows · items[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| rows · items[0].line | One pack, 200 mL | عبوة واحدة، ⁦200⁩ مل |
+| rows · items[0].price | EGP 399 | 399 ج.م |
+| rows · items[0].cta | Reorder | اطلبيه تاني |
+| reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
+| reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
+| reassure · rows[1][0] | Cash on delivery | الدفع عند الاستلام |
+| reassure · rows[1][1] | pay when your order arrives | ادفعي لما طلبك يوصلك |
+
+## R2c · Restock reminder 2 · cleanser
+
+7 days after R1, only if she hasn’t ordered since R1.
+
+| Part | English | Arabic |
+|---|---|---|
+| Subject | Your cleanser, when you need it | الغسول، وقت ما تحتاجيه |
+| Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
+| head · title | A gentle reminder. | تذكير بسيط. |
+| head · lead | In case your Daily Reset Cleanser is nearly finished, it’s here whenever you’re ready. | لو الغسول بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| rows · items[0].tag | Cleanse | تنظيف |
+| rows · items[0].name | Daily Reset Cleanser | غسول ديلي ريست |
+| rows · items[0].price | EGP 399 | 399 ج.م |
 | rows · items[0].cta | Reorder | اطلبيه تاني |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
 | reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |

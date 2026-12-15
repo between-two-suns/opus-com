@@ -1,7 +1,7 @@
 // Automated checks on the lifecycle email previews (review/emails/*.html), EN + AR, at narrow phone widths.
 // Usage (from tools/, after node email/build.mjs): node email/qa.mjs   → prints a table and writes review/emails/qa.json
 // Checks: no sideways scroll at 320/390px · no button text on two lines · no text under 11px · text contrast ≥ 4.5:1
-// (≥ 3:1 for 18px+ or 14px+ bold) · every image has alt · every link is https://betweentwosuns.co…, #checkout or # (RV
+// (≥ 3:1 for 18px+ or 14px+ bold) · every image has alt · every link is https://betweentwosuns.co…, #checkout, #cart or # (RV
 // stars, Judge.me fills them) · site paths resolve on the local preview (http://localhost:4321, start it first).
 // Also saves images-off shots of W1 EN/AR to review/emails/shots/*.imagesoff.png.
 import fs from 'node:fs';
@@ -54,7 +54,7 @@ for (const f of files) {
       return { issues: [...new Set(issues)], hrefs };
     });
     for (const h of r.hrefs) links.add(h);
-    for (const h of r.hrefs) if (!(h === '#' || h === '#checkout' || h.startsWith('https://betweentwosuns.co'))) r.issues.push(`unexpected link ${h}`);
+    for (const h of r.hrefs) if (!(h === '#' || h === '#checkout' || h === '#cart' || h.startsWith('https://betweentwosuns.co'))) r.issues.push(`unexpected link ${h}`);
     results.push({ file: f, width, issues: r.issues });
     await page.close();
   }

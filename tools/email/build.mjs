@@ -116,7 +116,7 @@ export function render(email, lang, raw = false) {
 ${bar()}${header()}
 ${rows}
 ${bar(4)}
-</table></td></tr></table></body></html>`.replaceAll('{{CHECKOUT}}', '#checkout');
+</table></td></tr></table></body></html>`.replaceAll('{{CHECKOUT}}', '#checkout').replaceAll('{{CART}}', '#cart');
   return lang === 'ar' && !raw ? hardenRtl(html) : html;
 }
 
@@ -138,7 +138,9 @@ console.log('built', built.length, 'previews in', path.relative(ROOT, OUT));
 // section (English button, cropped photo, left-aligned) can be deleted. Documented fields: abandoned_checkout.url and
 // abandoned_checkout.line_items (first five: image_url, product_title, variant_title, quantity). Photos keep their shape
 // (fixed width, natural height) so a tall bottle is never cut.
-const liquidLines = (t, lang) => `<tr><td style="padding:24px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{% for line in abandoned_checkout.line_items %}<tr><td width="88" valign="middle" style="width:88px;padding:12px 0;{% unless forloop.first %}border-top:1px solid ${C.line};{% endunless %}">{% if line.image_url %}<img src="{{ line.image_url }}" width="72" alt="" style="display:block;width:72px;height:auto;max-height:108px;border:0">{% endif %}</td><td valign="middle" style="padding:12px 0;{% unless forloop.first %}border-top:1px solid ${C.line};{% endunless %}font-family:${t.font};font-size:16px;line-height:1.4;color:${C.ink}"><strong>{{ line.product_title }}</strong>{% if line.variant_title != blank %}<br><span style="font-size:14px;color:${C.muted}">{{ line.variant_title }}</span>{% endif %}<br><span style="font-size:14px;color:${C.muted}">${lang === 'ar' ? 'الكمية' : 'Qty'}: <span dir="ltr">{{ line.quantity }}</span></span></td></tr>{% endfor %}{% if abandoned_checkout.remaining_products_count > 0 %}<tr><td colspan="2" style="padding:8px 0 0;font-family:${t.font};font-size:14px;color:${C.muted}">${lang === 'ar' ? 'ومنتجات تانية في سلتك' : 'More in your cart'}: \u2066+{{ abandoned_checkout.remaining_products_count }}\u2069</td></tr>{% endif %}</table></td></tr>`;
+// K: abandoned checkout; C: abandoned cart (abandoned_visit, documented: title, image_url, variant_title, quantity, url)
+const LQ = { K: { loop: 'abandoned_checkout.line_items', title: 'product_title', rest: 'abandoned_checkout.remaining_products_count' }, C: { loop: 'abandoned_visit.products_added_to_cart', title: 'title', rest: 'abandoned_visit.remaining_cart_products_count' } };
+const liquidLines = (t, lang, src = LQ.K) => `<tr><td style="padding:24px ${PAD}px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{% for line in ${src.loop} %}<tr><td width="88" valign="middle" style="width:88px;padding:12px 0;{% unless forloop.first %}border-top:1px solid ${C.line};{% endunless %}">{% if line.image_url %}<img src="{{ line.image_url }}" width="72" alt="" style="display:block;width:72px;height:auto;max-height:108px;border:0">{% endif %}</td><td valign="middle" style="padding:12px 0;{% unless forloop.first %}border-top:1px solid ${C.line};{% endunless %}font-family:${t.font};font-size:16px;line-height:1.4;color:${C.ink}"><strong>{{ line.${src.title} }}</strong>{% if line.variant_title != blank %}<br><span style="font-size:14px;color:${C.muted}">{{ line.variant_title }}</span>{% endif %}<br><span style="font-size:14px;color:${C.muted}">${lang === 'ar' ? 'الكمية' : 'Qty'}: <span dir="ltr">{{ line.quantity }}</span></span></td></tr>{% endfor %}{% if ${src.rest} > 0 %}<tr><td colspan="2" style="padding:8px 0 0;font-family:${t.font};font-size:14px;color:${C.muted}">${lang === 'ar' ? 'ومنتجات تانية في سلتك' : 'More in your cart'}: \u2066+{{ ${src.rest} }}\u2069</td></tr>{% endif %}</table></td></tr>`;
 
 // paste files for Shopify Email "Custom Liquid": body only (Shopify's header shows the logo, its footer the address
 // and unsubscribe link), ASCII with HTML entities so a text editor can't garble it, brand fonts via Google Fonts
@@ -160,9 +162,12 @@ const liquidLines = (t, lang) => `<tr><td style="padding:24px ${PAD}px 0"><table
     if (e.id.startsWith('K')) {
       body = body.replace(/<!--BTS-LINES-->[\s\S]*?<!--\/BTS-LINES-->/g, liquidLines(T[lang], lang)).replaceAll('href="#checkout"', 'href="{{ abandoned_checkout.url }}"');
     }
+    if (e.id === 'C1') {
+      body = body.replace(/<!--BTS-LINES-->[\s\S]*?<!--\/BTS-LINES-->/g, liquidLines(T[lang], lang, LQ.C)).replaceAll('href="#cart"', 'href="{{ abandoned_visit.url }}"');
+    }
     body = body.replace(/<!--\/?BTS-LINES-->/g, '');
     if (lang === 'ar') body = hardenRtl(body);
-    const out = `{% comment %} Between Two Suns · ${e.id} ${e.name} · ${lang.toUpperCase()} · paste into a Custom Liquid section. Subject: ${e.copy[lang].subject} · Preview text: ${e.copy[lang].preview}${e.id.startsWith('K') ? ' · Products and buttons come from the abandoned checkout (abandoned_checkout.line_items / .url): delete Shopify’s own checkout section from this email' : ''} · Generated by tools/email/build.mjs (edit there). {% endcomment %}\n${fontsLink}\n<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}"${lang === 'ar' ? ' style="direction:rtl"' : ''}>\n${body}\n</div>\n`;
+    const out = `{% comment %} Between Two Suns · ${e.id} ${e.name} · ${lang.toUpperCase()} · paste into a Custom Liquid section. Subject: ${e.copy[lang].subject} · Preview text: ${e.copy[lang].preview}${e.id.startsWith('K') ? ' · Products and buttons come from the abandoned checkout (abandoned_checkout.line_items / .url): delete Shopify’s own checkout section from this email' : e.id === 'C1' ? ' · Products and the button come from the abandoned bag (abandoned_visit.products_added_to_cart / .url): delete Shopify’s own product section from this email' : ''} · Generated by tools/email/build.mjs (edit there). {% endcomment %}\n${fontsLink}\n<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}"${lang === 'ar' ? ' style="direction:rtl"' : ''}>\n${body}\n</div>\n`;
     fs.writeFileSync(path.join(PASTE, `${e.id}.${lang}.txt`), [...out].map((ch) => (ch.codePointAt(0) < 128 ? ch : `&#${ch.codePointAt(0)};`)).join(''));
   }
   console.log('paste files in', path.relative(ROOT, PASTE));

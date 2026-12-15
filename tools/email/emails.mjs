@@ -109,6 +109,45 @@ const spotlight = (k, id) => ({
   },
 });
 
+// restock (D family): one R1 and one R2 per product (DECISIONS 465). Flow picks the version from the product that is due.
+const RNOUN = { d: ['sunscreen', 'واقي الشمس'], s: ['Clarity Serum', 'سيروم كلاريتي'], m: ['moisturizer', 'الكريم المرطّب'], c: ['cleanser', 'الغسول'] };
+const RSIZE = { d: ['50 g', '⁦50⁩ جم'], s: ['30 mL', '⁦30⁩ مل'], m: ['50 g', '⁦50⁩ جم'], c: ['200 mL', '⁦200⁩ مل'] };
+const RSTOCK = { d: ['spf2', 'set-spf-stock-up', 'spf-stock-up'], s: ['srm2', 'set-serum-stock-up', 'serum-stock-up'] };
+const RRULE = { c: '#7DB993', s: '#89C3C8', m: '#D7A6DA', d: '#FFA37B' };
+const restock1 = (k) => {
+  const [en, ar] = RNOUN[k];
+  return {
+    id: `R1${k}`, name: `Restock reminder · ${SLOT[k]}`, family: 'D commerce',
+    when: 'The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.',
+    copy: { en: { subject: `Running low on ${en}?`, preview: RSTOCK[k] ? `Reorder your ${short(COPY.en.name[k])}, or keep a spare.` : `Reorder your ${short(COPY.en.name[k])} whenever you’re ready.` },
+      ar: { subject: `${ar} قرّب يخلص؟`, preview: RSTOCK[k] ? `اطلبي ${ar} تاني، أو خلّي عندك عبوة احتياطي.` : `اطلبي ${ar} تاني وقت ما تكوني جاهزة.` } },
+    modules: (lang, c) => [
+      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your routine', 'روتينك'), rule: RRULE[k], title: tx(lang, `Running low on ${en}?`, `${ar} قرّب يخلص؟`), size: 40,
+        lead: tx(lang, `If your ${c.name[k]} is getting low, now might be a good time to restock.`, `لو ${ar} بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني.`) },
+      { type: 'rows', pad: 24, items: [
+        { src: E(`${SLOT[k]}-studio`), tag: tx(lang, 'Your usual', 'منتجك'), name: c.name[k], line: tx(lang, `One pack, ${RSIZE[k][0]}`, `عبوة واحدة، ${RSIZE[k][1]}`), price: c.price[k], cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, `/products/${H[k]}`) },
+        ...(RSTOCK[k] ? [{ src: E(RSTOCK[k][1]), tag: tx(lang, 'Keep a spare', 'عبوة احتياطي'), name: c.sets[RSTOCK[k][0]], line: tx(lang, `Two packs, ${RSIZE[k][0]} each`, `عبوتين، ${RSIZE[k][1]} لكل عبوة`), price: c.price[RSTOCK[k][0]], save: c.save(99), cta: tx(lang, 'Shop the Stock-Up', 'تسوّقي العبوتين'), href: U(lang, `/products/${RSTOCK[k][2]}`) }] : []),
+      ] },
+      { type: 'reassure', rows: c.reassure },
+      ...foot(c),
+    ],
+  };
+};
+const restock2 = (k) => {
+  const [en, ar] = RNOUN[k];
+  return {
+    id: `R2${k}`, name: `Restock reminder 2 · ${SLOT[k]}`, family: 'D commerce',
+    when: '7 days after R1, only if she hasn’t ordered since R1.',
+    copy: { en: { subject: `Your ${en}, when you need it`, preview: 'A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200.' }, ar: { subject: `${ar}، وقت ما تحتاجيه`, preview: 'تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م.' } },
+    modules: (lang, c) => [
+      { type: 'head', pad: 28, title: tx(lang, 'A gentle reminder.', 'تذكير بسيط.'), size: 38, lead: tx(lang, `In case your ${c.name[k]} is nearly finished, it’s here whenever you’re ready.`, `لو ${ar} بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة.`) },
+      { type: 'rows', items: [{ src: E(`${SLOT[k]}-studio`), tag: c.step[`s${STEPN[k]}`], name: c.name[k], price: c.price[k], cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, `/products/${H[k]}`) }] },
+      { type: 'reassure', rows: c.reassure },
+      ...foot(c),
+    ],
+  };
+};
+
 // getting started (C family): personalised by the steps she bought ('mine'). One version per step combination that a
 // product, set or Stock-Up produces, plus a neutral fallback for other mixed orders (Flow chooses; see P1 variants).
 const SETOF = { 'c,s,m,d': 'full', 'c,s,d': 'trio', 'c,s,m': 'night', 's,d': 'cpduo', 'c,s': 'core' };
@@ -258,12 +297,12 @@ export const EMAILS = [
     ],
   },
   {
-    id: 'C1', name: 'Bag recovery', family: 'D commerce', when: '2 hours after adding to the bag (subscribers). Stops when checkout starts or she orders. Products come from Shopify’s dynamic bag section.',
+    id: 'C1', name: 'Bag recovery', family: 'D commerce', when: '2 hours after adding to the bag (subscribers). Stops when checkout starts or she orders. Products and the bag link come from Shopify’s abandoned-visit data (abandoned_visit.products_added_to_cart / .url).',
     copy: { en: { subject: 'Your bag, whenever you’re ready', preview: 'Free delivery in Cairo & Giza from EGP 1,200. Pay on arrival if you prefer.' }, ar: { subject: 'سلّتك، وقت ما تكوني جاهزة', preview: 'توصيل مجاني للقاهرة والجيزة من 1,200 ج.م، والدفع عند الاستلام لو تحبي.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, title: tx(lang, 'Ready when you are.', 'وقت ما تكوني جاهزة.'), lead: tx(lang, 'Here’s what you picked.', 'دي المنتجات اللي اخترتيها.'), size: 38 },
       { type: 'lines', items: [{ src: E('sunscreen-studio'), name: c.name.d, qty: c.qty, price: c.price.d }, { src: E('serum-studio'), name: c.name.s, qty: c.qty, price: c.price.s }] },
-      { type: 'text', p: '', button: tx(lang, 'Go to my bag', 'روحي للسلة'), href: U(lang, '/cart') },
+      { type: 'text', p: '', button: tx(lang, 'Go to my bag', 'روحي للسلة'), href: '{{CART}}' },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
     ],
@@ -300,36 +339,7 @@ export const EMAILS = [
       ...foot(c),
     ],
   },
-  {
-    id: 'R1', name: 'Restock reminder · by product', family: 'D commerce', when: 'From verified delivery × units (sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Stops if she reorders that product.',
-    copy: { en: { subject: 'Running low on sunscreen?', preview: 'Reorder your Daily Defense SPF 50+, or keep a spare.' }, ar: { subject: 'واقي الشمس قرّب يخلص؟', preview: 'اطلبي واقي الشمس ديلي ديفنس تاني، أو خلّي عندك عبوة احتياطي.' } },
-    modules: (lang, c) => [
-      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your routine', 'روتينك'), rule: '#FFA37B', title: tx(lang, 'Running low on sunscreen?', 'واقي الشمس قرّب يخلص؟'), size: 40,
-        lead: tx(lang, 'If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock.', 'لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني.') },
-      { type: 'rows', pad: 24, items: [
-        { src: E('sunscreen-studio'), tag: tx(lang, 'Your usual', 'منتجك'), name: c.name.d, line: tx(lang, 'One pack, 50 g', 'عبوة واحدة، ⁦50⁩ جم'), price: c.price.d, cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, '/products/daily-defense-sunscreen-spf-50') },
-        { src: E('set-spf-stock-up'), tag: tx(lang, 'Keep a spare', 'عبوة احتياطي'), name: c.sets.spf2, line: tx(lang, 'Two packs, 50 g each', 'عبوتين، ⁦50⁩ جم لكل عبوة'), price: c.price.spf2, save: c.save(99), cta: tx(lang, 'Shop the Stock-Up', 'تسوّقي العبوتين'), href: U(lang, '/products/spf-stock-up') },
-      ] },
-      { type: 'reassure', rows: c.reassure },
-      ...foot(c),
-    ],
-    variants: [
-      ['Serum', 'Clarity Serum + Serum Stock-Up (save EGP 99)', 'سيروم كلاريتي + عبوتين سيروم (وفّري 99 ج.م)'],
-      ['Cream', 'Daily Barrier Moisturizing Cream only (no Stock-Up exists)', 'كريم ديلي باريير المرطّب بس (مفيش عبوتين)'],
-      ['Cleanser', 'Daily Reset Cleanser only', 'غسول ديلي ريست بس'],
-      ['From a set', 'Only the product that is due, never the whole set again', 'المنتج اللي قرّب يخلص بس، مش المجموعة كلها'],
-    ],
-  },
-  {
-    id: 'R2', name: 'Restock reminder 2', family: 'D commerce', when: '7 days after R1, only if she hasn’t reordered that product.',
-    copy: { en: { subject: 'Your sunscreen, when you need it', preview: 'A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200.' }, ar: { subject: 'واقي الشمس، وقت ما تحتاجيه', preview: 'تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م.' } },
-    modules: (lang, c) => [
-      { type: 'head', pad: 28, title: tx(lang, 'A gentle reminder.', 'تذكير بسيط.'), size: 38, lead: tx(lang, 'In case your Daily Defense Sunscreen SPF 50+ is nearly finished, it’s here whenever you’re ready.', 'لو واقي الشمس بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة.') },
-      { type: 'rows', items: [{ src: E('sunscreen-studio'), tag: c.step.s4, name: c.name.d, price: c.price.d, cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, '/products/daily-defense-sunscreen-spf-50') }] },
-      { type: 'reassure', rows: c.reassure },
-      ...foot(c),
-    ],
-  },
+  ...'dsmc'.split('').flatMap((k) => [restock1(k), restock2(k)]),
   {
     id: 'WB2', name: 'Win-back · repeat customer', family: 'D commerce', when: 'Repeat customer past her usual reorder gap + 30 days. No discount at launch.',
     copy: { en: { subject: 'Your usual, whenever you need it', preview: 'Everything you reorder, in one place.' }, ar: { subject: 'منتجاتك المعتادة، وقت ما تحتاجيها', preview: 'كل اللي بتطلبيه، في مكان واحد.' } },
