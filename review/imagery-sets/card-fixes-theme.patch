@@ -1,17 +1,16 @@
 diff --git a/theme/assets/base.css b/theme/assets/base.css
-index a92d7be..c81e28a 100644
+index a92d7be..c0f497a 100644
 --- a/theme/assets/base.css
 +++ b/theme/assets/base.css
-@@ -1574,3 +1574,7 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
+@@ -1574,3 +1574,6 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
  [dir='rtl'] .rail-arrow .icon { transform: scaleX(-1); }
  @media (min-width: 750px) and (hover: hover) and (pointer: fine) { .rail-arrow:not([hidden]) { display: grid; } }
  
 +
-+/* Set card photos, imagery round 2: white delivery badge on photos; bigger Full Ritual on phones, zoomed from the top so the SPF cap stays clear of the badge. */
++/* Set card photos, imagery round 2: white delivery badge on photos. */
 +.ship-badge.bundle__ship { background: #fff; color: #0f5132; box-shadow: 0 1px 4px rgba(32, 35, 58, .12); }
-+@media (max-width: 749px) { .bundle[data-handle="the-full-ritual"] img.set-visual { scale: 1.15; transform-origin: 50% 0%; } }
 diff --git a/theme/snippets/bundle-def.liquid b/theme/snippets/bundle-def.liquid
-index 356859d..1be5dd0 100644
+index 356859d..97fb083 100644
 --- a/theme/snippets/bundle-def.liquid
 +++ b/theme/snippets/bundle-def.liquid
 @@ -8,10 +8,10 @@
@@ -24,7 +23,7 @@ index 356859d..1be5dd0 100644
 -  {%- when 'the-night-ritual' -%}1,2,3||sets|ritual|30
 -  {%- when 'the-core-duo' -%}1,2||sets|duo|56
 +  {%- when 'the-night-ritual' -%}1,2,3||sets|ritual
-+  {%- when 'the-core-duo' -%}1,2||sets|duo|0
++  {%- when 'the-core-duo' -%}1,2||sets|duo
    {%- when 'spf-stock-up' -%}4,4||pdp-4|stock
    {%- when 'serum-stock-up' -%}2,2||pdp-2|stock
  {%- endcase -%}
