@@ -70,7 +70,7 @@ const stepRows = (c, keys, line = 'how', thumbs) => keys.map((k) => ({ step: STE
 // a product link near the end beside the finder link. Serum lead stays the site line (owner decided twice: keep it).
 const BENEFIT = {
   c: ['Fresh skin. Without the tight feeling.', 'بشرة نضيفة ومنتعشة، من غير إحساس الشد.'],
-  s: ['A little more clarity.', 'خطوة لبشرة بلون أكثر تجانسًا.'],
+  s: ['Less shine. More even-looking skin.', 'لمعان أقل. ولون بشرة أكثر تجانسًا.'],
   m: ['Hydration without the heavy feel.', 'ترطيب من غير إحساس تقيل.'],
   d: ['High protection. Light on skin.', 'حماية عالية، خفيفة على بشرتك.'],
 };
@@ -78,13 +78,16 @@ const BENEFIT = {
 const LEAD = { c: ['A gel cleanser that washes off oil and the day, and keeps your skin hydrated.', 'جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك.'],
   // sunscreen: the site line is the same as "How it feels" below, so the lead says when to use it instead (DECISIONS 459)
   d: ['The last step every morning, to protect your skin from the sun.', 'آخر خطوة كل صبح، عشان تحمي بشرتك من الشمس.'] };
+// key ingredients: the same pill line as the product page (copy.products.<handle>.ingredients), not big numbers
+const ACTIVES = { c: ['Zinc PCA + Centella', 'زنك PCA + سنتيلا'], s: ['5% Niacinamide + 3% Tranexamic Acid', '⁦5%⁩ نياسيناميد + ⁦3%⁩ ترانيكساميك أسيد'],
+  m: ['Ceramides + Zinc PCA', 'سيراميدات + زنك PCA'], d: ['UVA + UVB Filters', 'فلاتر UVA + UVB'] };
 const SPOT = {
-  s: (lang, c) => ({ stats: [['5%', tx(lang, 'Niacinamide', 'نياسيناميد')], ['3%', tx(lang, 'Tranexamic Acid', 'ترانيكساميك أسيد')]],
+  s: (lang, c) => ({
     feel: tx(lang, 'A lightweight serum, with Hyaluronic Acid for hydration without the heavy feel.', 'سيروم خفيف، فيه هيالورونيك أسيد للترطيب من غير إحساس تقيل.') }),
   // cleanser chip in Arabic: the owner's wording for "Non-stripping" (email only; the site shows the pack wording)
   c: (lang, c) => ({ chips: c.badges('c').map((b) => (b === 'لا يجرّد البشرة' ? 'من غير إحساس بالجفاف أو الشد' : b)), feel: tx(lang, 'A gel cleanser with Zinc PCA, Panthenol and Centella that removes excess oil without that tight, stripped feeling.', 'غسول جل فيه زنك PCA وبانثينول وسنتيلا، بيشيل الدهون الزايدة من غير إحساس بالجفاف أو الشد.') }),
   m: (lang, c) => ({ chips: c.badges('m'), feel: tx(lang, 'A lightweight cream with Ceramides, Niacinamide and Zinc PCA: hydration without the extra weight.', 'كريم خفيف فيه سيراميدات ونياسيناميد وزنك PCA: ترطيب من غير إحساس تقيل.') }),
-  d: (lang, c) => ({ stats: [['SPF 50+', tx(lang, 'Broad-spectrum', 'حماية واسعة الطيف')], ['UVA + UVB', tx(lang, 'Filters', 'فلاتر')]], chips: c.badges('d'),
+  d: (lang, c) => ({ chips: c.badges('d'),
     feel: tx(lang, 'Lightweight and fast-absorbing, with an invisible finish.', 'خفيف وبيتشرب بسرعة، ومش بيبان على بشرتك.') }),
 };
 const spotlight = (k, id) => ({
@@ -98,7 +101,7 @@ const spotlight = (k, id) => ({
     const x = SPOT[k](lang, c);
     return [
       { type: 'spotlight', step: STEPN[k], src: E(`${SLOT[k]}-studio`), alt: c.name[k], eyebrow: c.name[k],
-        title: tx(lang, ...BENEFIT[k]), lead: LEAD[k] ? tx(lang, ...LEAD[k]) : c.line(k), stats: x.stats, chips: x.chips,
+        title: tx(lang, ...BENEFIT[k]), lead: LEAD[k] ? tx(lang, ...LEAD[k]) : c.line(k), actives: tx(lang, ...ACTIVES[k]), chips: x.chips,
         button: tx(lang, 'See the details', 'شوفي التفاصيل'), href: U(lang, `/products/${H[k]}`) },
       { type: 'photo', src: E(`${SLOT[k]}-applied`), inset: true, pad: 28, alt: tx(lang, `${c.name[k]} being applied`, `${c.name[k]} وهو بيتحط`) },
       { type: 'faq', items: [[tx(lang, 'How it feels', 'إحساسه على البشرة'), x.feel], [tx(lang, 'How to use it', 'طريقة الاستخدام'), c.how(k)]] },
@@ -119,14 +122,14 @@ const restock1 = (k) => {
   return {
     id: `R1${k}`, name: `Restock reminder · ${SLOT[k]}`, family: 'D commerce',
     when: 'The morning her estimated date for this product arrives (delivery × units: sunscreen 28, serum 35, cream 35, cleanser 60 days per unit; internal, never shown). Skipped if she ordered in the last 14 days.',
-    copy: { en: { subject: `Running low on ${en}?`, preview: RSTOCK[k] ? `Reorder your ${short(COPY.en.name[k])}, or keep a spare.` : `Reorder your ${short(COPY.en.name[k])} whenever you’re ready.` },
-      ar: { subject: `${ar} قرّب يخلص؟`, preview: RSTOCK[k] ? `اطلبي ${ar} تاني، أو خلّي عندك عبوة احتياطي.` : `اطلبي ${ar} تاني وقت ما تكوني جاهزة.` } },
+    copy: { en: { subject: 'Keep your routine going', preview: `Your ${short(COPY.en.name[k])} may be close to finishing.${RSTOCK[k] ? ' Reorder it, or keep a spare.' : ' Reorder it whenever you’re ready.'}` },
+      ar: { subject: 'كمّلي روتينك من غير ما يقف', preview: `غالبًا ${ar} بتاعك قرّب يخلص.${RSTOCK[k] ? ' اطلبيه تاني، أو خلّي عندك عبوة زيادة.' : ' اطلبيه تاني وقت ما تكوني جاهزة.'}` } },
     modules: (lang, c) => [
-      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your routine', 'روتينك'), rule: RRULE[k], title: tx(lang, `Running low on ${en}?`, `${ar} قرّب يخلص؟`), size: 40,
-        lead: tx(lang, `If your ${c.name[k]} is getting low, now might be a good time to restock.`, `لو ${ar} بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني.`) },
+      { type: 'head', pad: 28, eyebrow: tx(lang, 'Your routine', 'روتينك'), rule: RRULE[k], title: tx(lang, 'Keep your routine going.', 'كمّلي روتينك.'), size: 40,
+        lead: tx(lang, `Your ${c.name[k]} may be close to finishing by now. Reorder it today, so your routine doesn’t have to pause.`, `غالبًا ${ar} بتاعك قرّب يخلص دلوقتي. اطلبيه تاني، عشان روتينك ما يقفش.`) },
       { type: 'rows', pad: 24, items: [
         { src: E(`${SLOT[k]}-studio`), tag: tx(lang, 'Your usual', 'منتجك'), name: c.name[k], line: tx(lang, `One pack, ${RSIZE[k][0]}`, `عبوة واحدة، ${RSIZE[k][1]}`), price: c.price[k], cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, `/products/${H[k]}`) },
-        ...(RSTOCK[k] ? [{ src: E(RSTOCK[k][1]), tag: tx(lang, 'Keep a spare', 'عبوة احتياطي'), name: c.sets[RSTOCK[k][0]], line: tx(lang, `Two packs, ${RSIZE[k][0]} each`, `عبوتين، ${RSIZE[k][1]} لكل عبوة`), price: c.price[RSTOCK[k][0]], save: c.save(99), cta: tx(lang, 'Shop the Stock-Up', 'تسوّقي العبوتين'), href: U(lang, `/products/${RSTOCK[k][2]}`) }] : []),
+        ...(RSTOCK[k] ? [{ src: E(RSTOCK[k][1]), tag: tx(lang, 'Keep a spare', 'خلّي عندك عبوة زيادة'), name: c.sets[RSTOCK[k][0]], line: tx(lang, `Two packs, ${RSIZE[k][0]} each`, `عبوتين، ${RSIZE[k][1]} لكل عبوة`), price: c.price[RSTOCK[k][0]], save: c.save(99), cta: tx(lang, 'Shop the Stock-Up', 'تسوّقي العبوتين'), href: U(lang, `/products/${RSTOCK[k][2]}`) }] : []),
       ] },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
@@ -140,7 +143,7 @@ const restock2 = (k) => {
     when: '7 days after R1, only if she hasn’t ordered since R1.',
     copy: { en: { subject: `Your ${en}, when you need it`, preview: 'A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200.' }, ar: { subject: `${ar}، وقت ما تحتاجيه`, preview: 'تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م.' } },
     modules: (lang, c) => [
-      { type: 'head', pad: 28, title: tx(lang, 'A gentle reminder.', 'تذكير بسيط.'), size: 38, lead: tx(lang, `In case your ${c.name[k]} is nearly finished, it’s here whenever you’re ready.`, `لو ${ar} بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة.`) },
+      { type: 'head', pad: 28, title: tx(lang, 'A gentle reminder.', 'تذكير بسيط.'), size: 38, lead: tx(lang, `In case your ${c.name[k]} is nearly finished, it’s here whenever you’re ready.`, `لو ${ar} بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة.`) },
       { type: 'rows', items: [{ src: E(`${SLOT[k]}-studio`), tag: c.step[`s${STEPN[k]}`], name: c.name[k], price: c.price[k], cta: tx(lang, 'Reorder', 'اطلبيه تاني'), href: U(lang, `/products/${H[k]}`) }] },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
@@ -301,7 +304,7 @@ export const EMAILS = [
     copy: { en: { subject: 'Your bag, whenever you’re ready', preview: 'Free delivery in Cairo & Giza from EGP 1,200. Pay on arrival if you prefer.' }, ar: { subject: 'سلّتك، وقت ما تكوني جاهزة', preview: 'توصيل مجاني للقاهرة والجيزة من 1,200 ج.م، والدفع عند الاستلام لو تحبي.' } },
     modules: (lang, c) => [
       { type: 'head', pad: 28, title: tx(lang, 'Ready when you are.', 'وقت ما تكوني جاهزة.'), lead: tx(lang, 'Here’s what you picked.', 'دي المنتجات اللي اخترتيها.'), size: 38 },
-      { type: 'lines', items: [{ src: E('sunscreen-studio'), name: c.name.d, qty: c.qty, price: c.price.d }, { src: E('serum-studio'), name: c.name.s, qty: c.qty, price: c.price.s }] },
+      { type: 'lines', items: [{ src: E('sunscreen-studio'), name: c.name.d, qty: c.qty }, { src: E('serum-studio'), name: c.name.s, qty: c.qty }] },
       { type: 'text', p: '', button: tx(lang, 'Go to my bag', 'روحي للسلة'), href: '{{CART}}' },
       { type: 'reassure', rows: c.reassure },
       ...foot(c),
