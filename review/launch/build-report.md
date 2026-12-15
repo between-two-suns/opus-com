@@ -332,3 +332,13 @@ just before its paste. No sends. Flow workflows untouched.
 - In Shopify's sample preview data for K1/K2, the "Clear & Protect Duo" line has no photo; that comes from the sample
   checkout, not from our code.
 - **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
+
+## Round 465 (in progress: stopped at the usage limit)
+
+- **C1 bag reminder:** done. `BTS · C1 · bag reminder`, wait 2 hours, gate `bts-test`, locale split to C1 AR/EN (Custom Liquid, subjects and previews from the table). Inactive. Emails left as Draft. The gate sits after the template's own checks. Shots: 465-C1-ar.jpg, 465-C1-flow.jpg.
+- **B1 browse reminder:** done. `BTS · B1 · browse reminder`, wait 4 hours, gate `bts-test`, then handle checks serum → sunscreen → moisturizer → cleanser, each with a locale split to its AR/EN email. Inactive. Emails left as Draft. Shots: 465-B1-ar.jpg, 465-B1-flow.jpg.
+- **Delivered · process (§3):** partly done, in an unapplied Draft version (the live version is unchanged and the workflow is still Inactive).
+  - Run code replaced with `tools/flow/restock-dates.js`. The second description in its output schema spans two lines, which Flow rejects; I joined it onto one line. Please fix the file header the same way.
+  - Tag steps added under the cleanser update and the first serum update (Remove old/wait tags, then Add new due tag). They hang as a parallel branch under the metafield update, because Flow's "+" on a step that already has a child starts a new branch.
+  - Still to do: the other serum update, 4 moisturizer and 8 sunscreen updates, then Apply changes.
+- **Not started:** §4 Daily 4 (R1), §5 Daily 5 (R2), §6 Judge.me, final list screenshots.
