@@ -202,10 +202,8 @@ Welcome flow · day 5. Stops if she orders. Featured set = The Clear & Protect T
 | head · lead | Here’s what you picked. | دي المنتجات اللي اخترتيها. |
 | lines · items[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | lines · items[0].qty | Qty 1 | الكمية: 1 |
-| lines · items[0].price | EGP 499 | 499 ج.م |
 | lines · items[1].name | Clarity Serum | سيروم كلاريتي |
 | lines · items[1].qty | Qty 1 | الكمية: 1 |
-| lines · items[1].price | EGP 499 | 499 ج.م |
 | text · button | Go to my bag | روحي للسلة |
 | reassure · rows[0][0] | Free delivery in Cairo & Giza | توصيل مجاني للقاهرة والجيزة |
 | reassure · rows[0][1] | on orders of EGP 1,200 or more | للطلبات من ⁦1,200⁩ ج.م |
@@ -276,17 +274,17 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
-| Preview | Reorder your Daily Defense Sunscreen, or keep a spare. | اطلبي واقي الشمس تاني، أو خلّي عندك عبوة احتياطي. |
+| Subject | Keep your routine going | كمّلي روتينك من غير ما يقف |
+| Preview | Your Daily Defense Sunscreen may be close to finishing. Reorder it, or keep a spare. | غالبًا واقي الشمس بتاعك قرّب يخلص. اطلبيه تاني، أو خلّي عندك عبوة زيادة. |
 | head · eyebrow | Your routine | روتينك |
-| head · title | Running low on sunscreen? | واقي الشمس قرّب يخلص؟ |
-| head · lead | If your Daily Defense Sunscreen SPF 50+ is getting low, now might be a good time to restock. | لو واقي الشمس بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| head · title | Keep your routine going. | كمّلي روتينك. |
+| head · lead | Your Daily Defense Sunscreen SPF 50+ may be close to finishing by now. Reorder it today, so your routine doesn’t have to pause. | غالبًا واقي الشمس بتاعك قرّب يخلص دلوقتي. اطلبيه تاني، عشان روتينك ما يقفش. |
 | rows · items[0].tag | Your usual | منتجك |
 | rows · items[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | rows · items[0].line | One pack, 50 g | عبوة واحدة، ⁦50⁩ جم |
 | rows · items[0].price | EGP 499 | 499 ج.م |
 | rows · items[0].cta | Reorder | اطلبيه تاني |
-| rows · items[1].tag | Keep a spare | عبوة احتياطي |
+| rows · items[1].tag | Keep a spare | خلّي عندك عبوة زيادة |
 | rows · items[1].name | SPF Stock-Up | عبوتين واقي شمس |
 | rows · items[1].line | Two packs, 50 g each | عبوتين، ⁦50⁩ جم لكل عبوة |
 | rows · items[1].price | EGP 899 | 899 ج.م |
@@ -306,7 +304,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 | Subject | Your sunscreen, when you need it | واقي الشمس، وقت ما تحتاجيه |
 | Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
 | head · title | A gentle reminder. | تذكير بسيط. |
-| head · lead | In case your Daily Defense Sunscreen SPF 50+ is nearly finished, it’s here whenever you’re ready. | لو واقي الشمس بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| head · lead | In case your Daily Defense Sunscreen SPF 50+ is nearly finished, it’s here whenever you’re ready. | لو واقي الشمس بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة. |
 | rows · items[0].tag | Protect | حماية |
 | rows · items[0].name | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | rows · items[0].price | EGP 499 | 499 ج.م |
@@ -322,17 +320,17 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Running low on Clarity Serum? | سيروم كلاريتي قرّب يخلص؟ |
-| Preview | Reorder your Clarity Serum, or keep a spare. | اطلبي سيروم كلاريتي تاني، أو خلّي عندك عبوة احتياطي. |
+| Subject | Keep your routine going | كمّلي روتينك من غير ما يقف |
+| Preview | Your Clarity Serum may be close to finishing. Reorder it, or keep a spare. | غالبًا سيروم كلاريتي بتاعك قرّب يخلص. اطلبيه تاني، أو خلّي عندك عبوة زيادة. |
 | head · eyebrow | Your routine | روتينك |
-| head · title | Running low on Clarity Serum? | سيروم كلاريتي قرّب يخلص؟ |
-| head · lead | If your Clarity Serum is getting low, now might be a good time to restock. | لو سيروم كلاريتي بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| head · title | Keep your routine going. | كمّلي روتينك. |
+| head · lead | Your Clarity Serum may be close to finishing by now. Reorder it today, so your routine doesn’t have to pause. | غالبًا سيروم كلاريتي بتاعك قرّب يخلص دلوقتي. اطلبيه تاني، عشان روتينك ما يقفش. |
 | rows · items[0].tag | Your usual | منتجك |
 | rows · items[0].name | Clarity Serum | سيروم كلاريتي |
 | rows · items[0].line | One pack, 30 mL | عبوة واحدة، ⁦30⁩ مل |
 | rows · items[0].price | EGP 499 | 499 ج.م |
 | rows · items[0].cta | Reorder | اطلبيه تاني |
-| rows · items[1].tag | Keep a spare | عبوة احتياطي |
+| rows · items[1].tag | Keep a spare | خلّي عندك عبوة زيادة |
 | rows · items[1].name | Serum Stock-Up | عبوتين سيروم |
 | rows · items[1].line | Two packs, 30 mL each | عبوتين، ⁦30⁩ مل لكل عبوة |
 | rows · items[1].price | EGP 899 | 899 ج.م |
@@ -352,7 +350,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 | Subject | Your Clarity Serum, when you need it | سيروم كلاريتي، وقت ما تحتاجيه |
 | Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
 | head · title | A gentle reminder. | تذكير بسيط. |
-| head · lead | In case your Clarity Serum is nearly finished, it’s here whenever you’re ready. | لو سيروم كلاريتي بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| head · lead | In case your Clarity Serum is nearly finished, it’s here whenever you’re ready. | لو سيروم كلاريتي بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة. |
 | rows · items[0].tag | Treat | عناية |
 | rows · items[0].name | Clarity Serum | سيروم كلاريتي |
 | rows · items[0].price | EGP 499 | 499 ج.م |
@@ -368,11 +366,11 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Running low on moisturizer? | الكريم المرطّب قرّب يخلص؟ |
-| Preview | Reorder your Daily Barrier Moisturizing Cream whenever you’re ready. | اطلبي الكريم المرطّب تاني وقت ما تكوني جاهزة. |
+| Subject | Keep your routine going | كمّلي روتينك من غير ما يقف |
+| Preview | Your Daily Barrier Moisturizing Cream may be close to finishing. Reorder it whenever you’re ready. | غالبًا الكريم المرطّب بتاعك قرّب يخلص. اطلبيه تاني وقت ما تكوني جاهزة. |
 | head · eyebrow | Your routine | روتينك |
-| head · title | Running low on moisturizer? | الكريم المرطّب قرّب يخلص؟ |
-| head · lead | If your Daily Barrier Moisturizing Cream is getting low, now might be a good time to restock. | لو الكريم المرطّب بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| head · title | Keep your routine going. | كمّلي روتينك. |
+| head · lead | Your Daily Barrier Moisturizing Cream may be close to finishing by now. Reorder it today, so your routine doesn’t have to pause. | غالبًا الكريم المرطّب بتاعك قرّب يخلص دلوقتي. اطلبيه تاني، عشان روتينك ما يقفش. |
 | rows · items[0].tag | Your usual | منتجك |
 | rows · items[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | rows · items[0].line | One pack, 50 g | عبوة واحدة، ⁦50⁩ جم |
@@ -392,7 +390,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 | Subject | Your moisturizer, when you need it | الكريم المرطّب، وقت ما تحتاجيه |
 | Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
 | head · title | A gentle reminder. | تذكير بسيط. |
-| head · lead | In case your Daily Barrier Moisturizing Cream is nearly finished, it’s here whenever you’re ready. | لو الكريم المرطّب بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| head · lead | In case your Daily Barrier Moisturizing Cream is nearly finished, it’s here whenever you’re ready. | لو الكريم المرطّب بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة. |
 | rows · items[0].tag | Moisturize | ترطيب |
 | rows · items[0].name | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | rows · items[0].price | EGP 449 | 449 ج.م |
@@ -408,11 +406,11 @@ The morning her estimated date for this product arrives (delivery × units: suns
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | Running low on cleanser? | الغسول قرّب يخلص؟ |
-| Preview | Reorder your Daily Reset Cleanser whenever you’re ready. | اطلبي الغسول تاني وقت ما تكوني جاهزة. |
+| Subject | Keep your routine going | كمّلي روتينك من غير ما يقف |
+| Preview | Your Daily Reset Cleanser may be close to finishing. Reorder it whenever you’re ready. | غالبًا الغسول بتاعك قرّب يخلص. اطلبيه تاني وقت ما تكوني جاهزة. |
 | head · eyebrow | Your routine | روتينك |
-| head · title | Running low on cleanser? | الغسول قرّب يخلص؟ |
-| head · lead | If your Daily Reset Cleanser is getting low, now might be a good time to restock. | لو الغسول بتاعك قرّب يخلص، ممكن يكون ده الوقت المناسب إنك تطلبيه تاني. |
+| head · title | Keep your routine going. | كمّلي روتينك. |
+| head · lead | Your Daily Reset Cleanser may be close to finishing by now. Reorder it today, so your routine doesn’t have to pause. | غالبًا الغسول بتاعك قرّب يخلص دلوقتي. اطلبيه تاني، عشان روتينك ما يقفش. |
 | rows · items[0].tag | Your usual | منتجك |
 | rows · items[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | rows · items[0].line | One pack, 200 mL | عبوة واحدة، ⁦200⁩ مل |
@@ -432,7 +430,7 @@ The morning her estimated date for this product arrives (delivery × units: suns
 | Subject | Your cleanser, when you need it | الغسول، وقت ما تحتاجيه |
 | Preview | A gentle reminder. Free delivery in Cairo & Giza from EGP 1,200. | تذكير بسيط. وتوصيل مجاني للقاهرة والجيزة من 1,200 ج.م. |
 | head · title | A gentle reminder. | تذكير بسيط. |
-| head · lead | In case your Daily Reset Cleanser is nearly finished, it’s here whenever you’re ready. | لو الغسول بتاعك قرّب يخلص، موجود وقت ما تكوني جاهزة. |
+| head · lead | In case your Daily Reset Cleanser is nearly finished, it’s here whenever you’re ready. | لو الغسول بتاعك قرّب يخلص، هو موجود وقت ما تكوني جاهزة. |
 | rows · items[0].tag | Cleanse | تنظيف |
 | rows · items[0].name | Daily Reset Cleanser | غسول ديلي ريست |
 | rows · items[0].price | EGP 399 | 399 ج.م |
@@ -470,15 +468,12 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 
 | Part | English | Arabic |
 |---|---|---|
-| Subject | A little more clarity. | خطوة لبشرة بلون أكثر تجانسًا. |
+| Subject | Less shine. More even-looking skin. | لمعان أقل. ولون بشرة أكثر تجانسًا. |
 | Preview | Clarity Serum: how it feels, and how to use it. | سيروم كلاريتي: إحساسه على البشرة، وطريقة استخدامه. |
 | spotlight · eyebrow | Clarity Serum | سيروم كلاريتي |
-| spotlight · title | A little more clarity. | خطوة لبشرة بلون أكثر تجانسًا. |
+| spotlight · title | Less shine. More even-looking skin. | لمعان أقل. ولون بشرة أكثر تجانسًا. |
 | spotlight · lead | Controls oil, hydrates and evens out your skin tone. | بيتحكم في الدهون، ويرطّب، ويوحّد لون بشرتك. |
-| spotlight · stats[0][0] | 5% | 5% |
-| spotlight · stats[0][1] | Niacinamide | نياسيناميد |
-| spotlight · stats[1][0] | 3% | 3% |
-| spotlight · stats[1][1] | Tranexamic Acid | ترانيكساميك أسيد |
+| spotlight · actives | 5% Niacinamide + 3% Tranexamic Acid | ⁦5%⁩ نياسيناميد + ⁦3%⁩ ترانيكساميك أسيد |
 | spotlight · button | See the details | شوفي التفاصيل |
 | faq · items[0][0] | How it feels | إحساسه على البشرة |
 | faq · items[0][1] | A lightweight serum, with Hyaluronic Acid for hydration without the heavy feel. | سيروم خفيف، فيه هيالورونيك أسيد للترطيب من غير إحساس تقيل. |
@@ -500,6 +495,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | spotlight · eyebrow | Daily Reset Cleanser | غسول ديلي ريست |
 | spotlight · title | Fresh skin. Without the tight feeling. | بشرة نضيفة ومنتعشة، من غير إحساس الشد. |
 | spotlight · lead | A gel cleanser that washes off oil and the day, and keeps your skin hydrated. | جل منظّف بيشيل الدهون وتعب اليوم، ويحافظ على ترطيب بشرتك. |
+| spotlight · actives | Zinc PCA + Centella | زنك PCA + سنتيلا |
 | spotlight · chips[0] | Non-stripping | من غير إحساس بالجفاف أو الشد |
 | spotlight · chips[1] | Soap-free | خالٍ من الصابون |
 | spotlight · chips[2] | Non-comedogenic | لا يسد المسام |
@@ -524,6 +520,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | spotlight · eyebrow | Daily Barrier Moisturizing Cream | كريم ديلي باريير المرطّب |
 | spotlight · title | Hydration without the heavy feel. | ترطيب من غير إحساس تقيل. |
 | spotlight · lead | Hydrates, supports your skin barrier and feels light. | بيرطّب، وبيدعم حاجز بشرتك، وخفيف على البشرة. |
+| spotlight · actives | Ceramides + Zinc PCA | سيراميدات + زنك PCA |
 | spotlight · chips[0] | Oil-control | يتحكم في الدهون |
 | spotlight · chips[1] | Non-comedogenic | لا يسد المسام |
 | spotlight · chips[2] | Fragrance-free | خالٍ من العطور |
@@ -548,10 +545,7 @@ Repeat customer past her usual reorder gap + 30 days. No discount at launch.
 | spotlight · eyebrow | Daily Defense Sunscreen SPF 50+ | واقي الشمس ديلي ديفنس ⁦SPF 50+⁩ |
 | spotlight · title | High protection. Light on skin. | حماية عالية، خفيفة على بشرتك. |
 | spotlight · lead | The last step every morning, to protect your skin from the sun. | آخر خطوة كل صبح، عشان تحمي بشرتك من الشمس. |
-| spotlight · stats[0][0] | SPF 50+ | SPF 50+ |
-| spotlight · stats[0][1] | Broad-spectrum | حماية واسعة الطيف |
-| spotlight · stats[1][0] | UVA + UVB | UVA + UVB |
-| spotlight · stats[1][1] | Filters | فلاتر |
+| spotlight · actives | UVA + UVB Filters | فلاتر UVA + UVB |
 | spotlight · chips[0] | Hydrating | مرطّب |
 | spotlight · chips[1] | No white cast | بدون أثر أبيض |
 | spotlight · chips[2] | Non-greasy | غير دهني |
