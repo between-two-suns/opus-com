@@ -1,14 +1,64 @@
+diff --git a/theme/assets/bag-menu.css b/theme/assets/bag-menu.css
+index e63eb83..8de9e75 100644
+--- a/theme/assets/bag-menu.css
++++ b/theme/assets/bag-menu.css
+@@ -197,3 +197,7 @@
+ :lang(ar) .swap__title { font-size: 16px; line-height: 1.45; }
+ :lang(ar) .swap__offer { font-size: 15px; line-height: 1.6; }
+ :lang(ar) .swap__single { font-size: 13px; line-height: 1.6; }
++
++/* Imagery round 2: the Full Ritual set photo is landscape, so its menu picture is 4:3, not a square crop. */
++.ritual-card { grid-template-columns: 112px minmax(0, 1fr) auto; }
++.ritual-card img { inline-size: 112px; block-size: 84px; }
 diff --git a/theme/assets/base.css b/theme/assets/base.css
-index a92d7be..c0f497a 100644
+index 0672ed4..725db3a 100644
 --- a/theme/assets/base.css
 +++ b/theme/assets/base.css
-@@ -1574,3 +1574,6 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
+@@ -1577,3 +1577,10 @@ p, li, dd, figcaption, .t-lead, .t-small { text-wrap: pretty; }
  [dir='rtl'] .rail-arrow .icon { transform: scaleX(-1); }
  @media (min-width: 750px) and (hover: hover) and (pointer: fine) { .rail-arrow:not([hidden]) { display: grid; } }
  
 +
-+/* Set card photos, imagery round 2: white delivery badge on photos. */
++/* Imagery round 2: white delivery badge on set photo cards. */
 +.ship-badge.bundle__ship { background: #fff; color: #0f5132; box-shadow: 0 1px 4px rgba(32, 35, 58, .12); }
++/* Imagery round 2: set photos are landscape (4:3). On phones and tablets the set page gallery shows the whole photo. */
++@media (max-width: 989px) {
++  .pdp__gallery .gallery__slide--set .set-visual--photo { object-fit: contain; object-position: 50% 50% !important; }
++}
+diff --git a/theme/sections/header.liquid b/theme/sections/header.liquid
+index 5b49337..311af8d 100644
+--- a/theme/sections/header.liquid
++++ b/theme/sections/header.liquid
+@@ -178,7 +178,7 @@
+           {%- assign ritual = all_products['the-full-ritual'] -%}
+           {%- if ritual.id -%}
+             <a class="ritual-card" href="{{ ritual.url }}">
+-              {%- if ritual.featured_media -%}{{ ritual.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '88px', alt: '' }}{%- endif -%}
++              {%- assign rc_photo = images['bts-r2-the-full-ritual.jpg'] -%}{%- if rc_photo != blank -%}{{ rc_photo | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '112px', alt: '' }}{%- elsif ritual.featured_media -%}{{ ritual.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '88px', alt: '' }}{%- endif -%}
+               <span><span class="pick-chip">{% if section.settings.t_shop_menu_pick != blank %}{{ section.settings.t_shop_menu_pick }}{% else %}{{ 'shop_menu.pick' | t }}{% endif %}</span><strong>{{ ritual.title | escape }}</strong><em>{% if section.settings.t_shop_menu_all_four != blank %}{{ section.settings.t_shop_menu_all_four }}{% else %}{{ 'shop_menu.all_four' | t }}{% endif %}</em></span>
+               <span class="ritual-card__price">{% render 'price', product: ritual %}</span>
+             </a>
+diff --git a/theme/snippets/bundle-card.liquid b/theme/snippets/bundle-card.liquid
+index 8d0ab49..615aeae 100644
+--- a/theme/snippets/bundle-card.liquid
++++ b/theme/snippets/bundle-card.liquid
+@@ -58,6 +58,7 @@
+   endcapture
+ -%}
+ <{{ wrap }} class="bundle" data-count="{{ steps.size }}" data-concerns="{{ concerns | escape }}" data-handle="{{ product.handle }}" style="--a: var(--c-step-{{ first }}); --b: var(--c-step-{{ last }}); --g: {{ grad | strip }};">
++  {%- assign bc_r2key = 'bts-r2-' | append: product.handle | append: '.jpg' -%}{%- assign bc_r2 = images[bc_r2key] -%}
+   <a class="bundle__stage bundle__stage--photo" href="{{ product.url }}" tabindex="-1" aria-hidden="true" data-cursor="{{ 'general.view' | t }}">
+     <span class="bundle__glow"></span>
+     {%- if badge != blank -%}
+@@ -68,7 +69,7 @@
+     {%- if stage -%}
+       {%- comment -%} Every set shows the packs picture, the same as its page and the menu (DECISIONS 277) {%- endcomment -%}
+       {%- render 'mega-set-stage', handle: product.handle -%}
+-    {%- elsif image != blank -%}
++    {%- elsif image != blank and bc_r2 == blank -%}
+       {{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,600,800,1000,1200', sizes: '(min-width: 990px) 40vw, 86vw', alt: '', class: 'set-visual set-visual--photo' }}
+     {%- else -%}
+       {%- render 'set-visual', product: product, priority: priority, phone_crop: true -%}
 diff --git a/theme/snippets/bundle-def.liquid b/theme/snippets/bundle-def.liquid
 index 356859d..97fb083 100644
 --- a/theme/snippets/bundle-def.liquid
@@ -27,3 +77,31 @@ index 356859d..97fb083 100644
    {%- when 'spf-stock-up' -%}4,4||pdp-4|stock
    {%- when 'serum-stock-up' -%}2,2||pdp-2|stock
  {%- endcase -%}
+diff --git a/theme/snippets/set-visual.liquid b/theme/snippets/set-visual.liquid
+index d975bf0..d4ec1c7 100644
+--- a/theme/snippets/set-visual.liquid
++++ b/theme/snippets/set-visual.liquid
+@@ -15,12 +15,21 @@
+   assign sv_focus = sv_parts[4] | default: 50 | plus: 0
+   assign sv_handles = ',daily-reset-cleanser,clarity-serum,daily-barrier-moisturizing-cream,daily-defense-sunscreen-spf-50' | split: ','
+   assign sv_key = 'bts-' | append: product.handle | append: '.jpg'
+-  assign sv_photo = images[sv_key]
++  comment
++    Imagery round 2: the new set photos are bts-r2-<handle>.jpg in Files (already 4:3); used first when present.
++  endcomment
++  assign sv_r2key = 'bts-r2-' | append: product.handle | append: '.jpg'
++  assign sv_photo = images[sv_r2key]
++  assign sv_r2 = true
++  if sv_photo == blank
++    assign sv_r2 = false
++    assign sv_photo = images[sv_key]
++  endif
+   if sv_photo == blank
+     assign sv_photo = false
+   endif
+   assign sv_wide = false
+-  if wide and sv_photo and phone_crop != true
++  if wide and sv_photo and phone_crop != true and sv_r2 == false
+     assign sv_wkey = 'bts-' | append: product.handle | append: '-4x3.jpg'
+     assign sv_wide = images[sv_wkey]
+     if sv_wide.width == blank

@@ -10,3 +10,9 @@
 - Phone and tablet set pages: the set photo now shows whole inside the gallery frame instead of a tall crop (assets/pdp-v2.css).
 - Phone menu Full Ritual picture: 4:3 instead of a square crop (assets/bag-menu.css).
 - Fix: the set-page phone rule moved from assets/pdp-v2.css to assets/base.css; pdp-v2.css is back to its original 425 lines. (The owner's phone showed the first set-page picture unstyled, a giant cleanser, right after pdp-v2.css was changed.)
+
+## Incident 2026-12-16 and fix
+- The Shopify theme_bash tool worked on a stale copy of Version 1.2 (no set3-stage, older base.css, pdp-v2.css, header, bag-menu, bundle-card). Committing from it replaced newer files with older ones, so the set-page "RITUAL" stage lost its styling (giant cleanser on phones).
+- Fixed by rebuilding from opus-build c0c6b99 (matches 1.2's untouched files by checksum), applying only the imagery changes (card-fixes-theme.patch), testing on an emulated iPhone, and uploading the 7 files with themeFilesUpsert. Checksums on 1.2 match the tested files.
+- Do not use theme_bash/theme_commit on Version 1.2 again: it starts from the stale copy.
+- snippets/tile.liquid on 1.2 is an orphan the stale copy recreated; nothing renders it.
