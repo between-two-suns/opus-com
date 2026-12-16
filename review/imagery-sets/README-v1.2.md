@@ -16,3 +16,8 @@
 - Fixed by rebuilding from opus-build c0c6b99 (matches 1.2's untouched files by checksum), applying only the imagery changes (card-fixes-theme.patch), testing on an emulated iPhone, and uploading the 7 files with themeFilesUpsert. Checksums on 1.2 match the tested files.
 - Do not use theme_bash/theme_commit on Version 1.2 again: it starts from the stale copy.
 - snippets/tile.liquid on 1.2 is an orphan the stale copy recreated; nothing renders it.
+
+## 2026-12-16: square set photos
+- Seven square copies (bts-r2sq-<handle>.jpg, 1792x1792) in Shopify Files; sources in shopify-files-pack-square/.
+- set-visual.liquid takes `square: true` and uses the square copy when present; pdp-bundle (set page gallery), bundle-bar (set offer thumbnail) and cart-line pass it.
+- Tested on emulated iPhone 13 and a 1440px laptop, locally and on the real Version 1.2 preview. Live theme untouched.

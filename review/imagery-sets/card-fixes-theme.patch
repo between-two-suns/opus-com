@@ -38,6 +38,19 @@ index 5b49337..311af8d 100644
                <span><span class="pick-chip">{% if section.settings.t_shop_menu_pick != blank %}{{ section.settings.t_shop_menu_pick }}{% else %}{{ 'shop_menu.pick' | t }}{% endif %}</span><strong>{{ ritual.title | escape }}</strong><em>{% if section.settings.t_shop_menu_all_four != blank %}{{ section.settings.t_shop_menu_all_four }}{% else %}{{ 'shop_menu.all_four' | t }}{% endif %}</em></span>
                <span class="ritual-card__price">{% render 'price', product: ritual %}</span>
              </a>
+diff --git a/theme/snippets/bundle-bar.liquid b/theme/snippets/bundle-bar.liquid
+index 8aa858a..1e5cd5f 100644
+--- a/theme/snippets/bundle-bar.liquid
++++ b/theme/snippets/bundle-bar.liquid
+@@ -38,7 +38,7 @@
+   {%- assign ships_free = false -%}{%- if threshold > 0 and v.price >= threshold -%}{%- assign ships_free = true -%}{%- endif -%}
+   <div class="offer-wrap"><article class="offer {{ class }}" data-handle="{{ bp.handle }}" style="--g: {{ grad | strip }};" aria-labelledby="Offer-{{ bp.id }}-{{ class | handleize }}">
+     <a class="offer__visual" href="{{ bp.url }}" tabindex="-1" aria-hidden="true">
+-      {%- render 'set-visual', product: bp, sizes: '(min-width: 990px) 220px, 120px' -%}
++      {%- render 'set-visual', product: bp, sizes: '(min-width: 990px) 220px, 120px', square: true -%}
+     </a>
+     <div class="offer__head">
+       <p class="offer__eyebrow">{{ eyebrow }}</p>
 diff --git a/theme/snippets/bundle-card.liquid b/theme/snippets/bundle-card.liquid
 index 8d0ab49..615aeae 100644
 --- a/theme/snippets/bundle-card.liquid
@@ -77,11 +90,45 @@ index 356859d..97fb083 100644
    {%- when 'spf-stock-up' -%}4,4||pdp-4|stock
    {%- when 'serum-stock-up' -%}2,2||pdp-2|stock
  {%- endcase -%}
+diff --git a/theme/snippets/cart-line.liquid b/theme/snippets/cart-line.liquid
+index 9e5d3a4..6e6fa83 100644
+--- a/theme/snippets/cart-line.liquid
++++ b/theme/snippets/cart-line.liquid
+@@ -21,7 +21,7 @@
+ <li class="cart-line{% if cl_def != blank %} cart-line--set{% endif %}" data-step="{{ cl_step }}">
+   <a href="{{ item.url }}" class="cart-line__media{% if cl_studio or cl_def != blank or cl_cutout == blank %} cart-line__media--photo{% endif %}{% if cl_def != blank %} cart-line__media--set{% endif %}" tabindex="-1" aria-hidden="true">
+     {%- if cl_def != blank -%}
+-      {%- render 'set-visual', product: item.product, sizes: '96px' -%}
++      {%- render 'set-visual', product: item.product, sizes: '96px', square: true -%}
+     {%- elsif cl_studio -%}
+       {{ cl_studio | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '96px', alt: '' }}
+     {%- elsif cl_cutout -%}
+diff --git a/theme/snippets/pdp-bundle.liquid b/theme/snippets/pdp-bundle.liquid
+index 748450d..099fb99 100644
+--- a/theme/snippets/pdp-bundle.liquid
++++ b/theme/snippets/pdp-bundle.liquid
+@@ -22,7 +22,7 @@
+ <div class="gallery__slide gallery__slide--set" role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_n' | t: index: g1, count: count }}" data-slide>
+   {%- comment -%} After the packs stage (offset) this photo is the second slide: it waits until the first screen is in (DECISIONS 210) {%- endcomment -%}
+   {%- if offset -%}{%- assign bg_load = 'lazy' -%}{%- else -%}{%- assign bg_load = 'eager' -%}{%- endif -%}
+-  {%- render 'set-visual', product: product, loading: bg_load, sizes: '(min-width: 990px) 46vw, 92vw', wide: true -%}
++  {%- render 'set-visual', product: product, loading: bg_load, sizes: '(min-width: 990px) 46vw, 92vw', wide: true, square: true -%}
+ </div>
+ {%- assign buniq = bundle_steps | uniq -%}
+ {%- for st in buniq -%}
 diff --git a/theme/snippets/set-visual.liquid b/theme/snippets/set-visual.liquid
-index d975bf0..d4ec1c7 100644
+index d975bf0..6668452 100644
 --- a/theme/snippets/set-visual.liquid
 +++ b/theme/snippets/set-visual.liquid
-@@ -15,12 +15,21 @@
+@@ -3,6 +3,7 @@
+   colour bands, one per product, from the studio photos (the same language as the home hero).
+   Params: product (the set), sizes, loading ('lazy'), class, priority (true: eager + fetched first, for a page's first card),
+   phone_crop (true: on phones the photo is cut to the card's 4:3 frame on Shopify's side, so hidden pixels aren't downloaded)
++  square (true: the frame is square; use the square copy bts-r2sq-<handle>.jpg from Files when there is one)
+   wide (true: on laptops use the widened copy bts-<handle>-4x3.jpg from Files when there is one; DECISIONS 310)
+   Set cards show every photo at 4:3 (DECISIONS 239); a square photo is placed by the set's focus (snippets/bundle-def).
+ {%- endcomment -%}
+@@ -15,12 +16,28 @@
    assign sv_focus = sv_parts[4] | default: 50 | plus: 0
    assign sv_handles = ',daily-reset-cleanser,clarity-serum,daily-barrier-moisturizing-cream,daily-defense-sunscreen-spf-50' | split: ','
    assign sv_key = 'bts-' | append: product.handle | append: '.jpg'
@@ -91,6 +138,13 @@ index d975bf0..d4ec1c7 100644
 +  endcomment
 +  assign sv_r2key = 'bts-r2-' | append: product.handle | append: '.jpg'
 +  assign sv_photo = images[sv_r2key]
++  if square
++    assign sv_sqkey = 'bts-r2sq-' | append: product.handle | append: '.jpg'
++    assign sv_sq = images[sv_sqkey]
++    if sv_sq != blank
++      assign sv_photo = sv_sq
++    endif
++  endif
 +  assign sv_r2 = true
 +  if sv_photo == blank
 +    assign sv_r2 = false
