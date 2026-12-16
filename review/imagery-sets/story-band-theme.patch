@@ -1,0 +1,16 @@
+diff --git a/theme/templates/index.json b/theme/templates/index.json
+index 608bc66..fd81c75 100644
+--- a/theme/templates/index.json
++++ b/theme/templates/index.json
+@@ -29,7 +29,10 @@
+     },
+     "editorial": {
+       "type": "editorial-band",
+-      "settings": {}
++      "settings": {
++        "image": "shopify://shop_images/bts-story-band-r2.jpg",
++        "image_mobile": "shopify://shop_images/bts-story-band-r2-phone.jpg"
++      }
+     },
+     "faq": {
+       "type": "faq",
