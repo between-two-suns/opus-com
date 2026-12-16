@@ -103,6 +103,24 @@ index 9e5d3a4..6e6fa83 100644
      {%- elsif cl_studio -%}
        {{ cl_studio | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '96px', alt: '' }}
      {%- elsif cl_cutout -%}
+diff --git a/theme/snippets/mega-set-fig.liquid b/theme/snippets/mega-set-fig.liquid
+index e646428..4e538dd 100644
+--- a/theme/snippets/mega-set-fig.liquid
++++ b/theme/snippets/mega-set-fig.liquid
+@@ -3,7 +3,12 @@
+   photo as on its page (owner, DECISIONS 315); otherwise the packs side by side (snippets/mega-set-stage). Params: handle
+ {%- endcomment -%}
+ {%- assign msf_key = 'bts-' | append: handle | append: '.jpg' -%}
+-{%- assign msf = images[msf_key] -%}
++{%- comment -%} Imagery round 2: the new square set photo first, then the new 4:3 one, then the old photo. {%- endcomment -%}
++{%- assign msf_sq = 'bts-r2sq-' | append: handle | append: '.jpg' -%}
++{%- assign msf_r2 = 'bts-r2-' | append: handle | append: '.jpg' -%}
++{%- assign msf = images[msf_sq] -%}
++{%- if msf.width == blank -%}{%- assign msf = images[msf_r2] -%}{%- endif -%}
++{%- if msf.width == blank -%}{%- assign msf = images[msf_key] -%}{%- endif -%}
+ {%- if msf.width != blank -%}
+   {{ msf | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,600,900', sizes: '(min-width: 990px) 30vw, 1px', alt: '', class: 'dm-fig__photo' }}
+ {%- else -%}
 diff --git a/theme/snippets/pdp-bundle.liquid b/theme/snippets/pdp-bundle.liquid
 index 748450d..099fb99 100644
 --- a/theme/snippets/pdp-bundle.liquid
@@ -117,7 +135,7 @@ index 748450d..099fb99 100644
  {%- assign buniq = bundle_steps | uniq -%}
  {%- for st in buniq -%}
 diff --git a/theme/snippets/set-visual.liquid b/theme/snippets/set-visual.liquid
-index d975bf0..6668452 100644
+index d975bf0..3ea7d09 100644
 --- a/theme/snippets/set-visual.liquid
 +++ b/theme/snippets/set-visual.liquid
 @@ -3,6 +3,7 @@
@@ -128,7 +146,7 @@ index d975bf0..6668452 100644
    wide (true: on laptops use the widened copy bts-<handle>-4x3.jpg from Files when there is one; DECISIONS 310)
    Set cards show every photo at 4:3 (DECISIONS 239); a square photo is placed by the set's focus (snippets/bundle-def).
  {%- endcomment -%}
-@@ -15,12 +16,28 @@
+@@ -15,12 +16,39 @@
    assign sv_focus = sv_parts[4] | default: 50 | plus: 0
    assign sv_handles = ',daily-reset-cleanser,clarity-serum,daily-barrier-moisturizing-cream,daily-defense-sunscreen-spf-50' | split: ','
    assign sv_key = 'bts-' | append: product.handle | append: '.jpg'
@@ -146,6 +164,17 @@ index d975bf0..6668452 100644
 +    endif
 +  endif
 +  assign sv_r2 = true
++  comment
++    Laptop set cards are wider (3:2): a wider copy bts-r2w-<handle>.jpg from Files is used there when present.
++  endcomment
++  assign sv_w = false
++  if phone_crop
++    assign sv_wkey2 = 'bts-r2w-' | append: product.handle | append: '.jpg'
++    assign sv_w = images[sv_wkey2]
++    if sv_w.width == blank
++      assign sv_w = false
++    endif
++  endif
 +  if sv_photo == blank
 +    assign sv_r2 = false
 +    assign sv_photo = images[sv_key]
@@ -159,3 +188,11 @@ index d975bf0..6668452 100644
      assign sv_wkey = 'bts-' | append: product.handle | append: '-4x3.jpg'
      assign sv_wide = images[sv_wkey]
      if sv_wide.width == blank
+@@ -43,6 +71,7 @@
+       assign sv_ws = '500,700,900,1100' | split: ','
+     -%}
+     <picture><source media="(max-width: 749px)" srcset="{% for w in sv_ws %}{% assign hh = w | times: 3 | divided_by: 4 %}{{ sv_photo | image_url: width: w, height: hh, crop: 'region', crop_left: 0, crop_top: sv_top, crop_width: sv_photo.width, crop_height: sv_ch }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="86vw">
++    {%- if sv_w -%}<source media="(min-width: 990px)" srcset="{% assign sv_wws2 = '700,900,1200,1600' | split: ',' %}{% for w in sv_wws2 %}{{ sv_w | image_url: width: w }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(min-width: 990px) 46vw, 86vw">{%- endif -%}
+   {%- endif -%}
+   {%- if sv_wide -%}<picture><source media="(min-width: 990px)" srcset="{% assign sv_wws = '800,1000,1200,1600,2000' | split: ',' %}{% for w in sv_wws %}{{ sv_wide | image_url: width: w }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="60vw">{%- endif -%}
+   {%- if priority -%}

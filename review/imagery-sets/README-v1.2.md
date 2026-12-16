@@ -21,3 +21,8 @@
 - Seven square copies (bts-r2sq-<handle>.jpg, 1792x1792) in Shopify Files; sources in shopify-files-pack-square/.
 - set-visual.liquid takes `square: true` and uses the square copy when present; pdp-bundle (set page gallery), bundle-bar (set offer thumbnail) and cart-line pass it.
 - Tested on emulated iPhone 13 and a 1440px laptop, locally and on the real Version 1.2 preview. Live theme untouched.
+
+## 2026-12-16: wide laptop cards and laptop menu
+- bts-r2w-<handle>.jpg (2400x1600, 3:2) for the Full Ritual, Night Ritual and Trio, from the uncropped originals; set-visual serves them to laptop set cards (min-width 990px).
+- mega-set-fig.liquid (laptop Shop menu) now uses bts-r2sq, then bts-r2, then the old photo.
+- Tested locally and on the real Version 1.2 preview (laptop + emulated iPhone 13). Live theme untouched.
