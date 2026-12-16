@@ -333,12 +333,53 @@ just before its paste. No sends. Flow workflows untouched.
   checkout, not from our code.
 - **Next (cloud session):** install the Arabic order emails through the API, now that the English bodies are saved.
 
-## Round 465 (in progress: stopped at the usage limit)
+## Round 465
 
-- **C1 bag reminder:** done. `BTS · C1 · bag reminder`, wait 2 hours, gate `bts-test`, locale split to C1 AR/EN (Custom Liquid, subjects and previews from the table). Inactive. Emails left as Draft. The gate sits after the template's own checks. Shots: 465-C1-ar.jpg, 465-C1-flow.jpg.
-- **B1 browse reminder:** done. `BTS · B1 · browse reminder`, wait 4 hours, gate `bts-test`, then handle checks serum → sunscreen → moisturizer → cleanser, each with a locale split to its AR/EN email. Inactive. Emails left as Draft. Shots: 465-B1-ar.jpg, 465-B1-flow.jpg.
-- **Delivered · process (§3):** partly done, in an unapplied Draft version (the live version is unchanged and the workflow is still Inactive).
-  - Run code replaced with `tools/flow/restock-dates.js`. The second description in its output schema spans two lines, which Flow rejects; I joined it onto one line. Please fix the file header the same way.
-  - Tag steps added under the cleanser update and the first serum update (Remove old/wait tags, then Add new due tag). They hang as a parallel branch under the metafield update, because Flow's "+" on a step that already has a child starts a new branch.
-  - Still to do: the other serum update, 4 moisturizer and 8 sunscreen updates, then Apply changes.
-- **Not started:** §4 Daily 4 (R1), §5 Daily 5 (R2), §6 Judge.me, final list screenshots.
+Everything built in this round is **Inactive**, and every new email is a **Draft**. No test sends, no test orders, and
+nothing outside this task was changed. Proof: `465-flow-list.jpg` (all new workflows Inactive),
+`465-flow-active-none.jpg` (Flow's Active filter shows no workflows at all), `465-messaging-list-1.jpg` and
+`465-messaging-list-2.jpg` (every Messaging automation Inactive, including Shopify's "Recover abandoned checkout").
+
+| Section | Status |
+|---|---|
+| §1 C1 bag reminder | **Done, Inactive.** Shots: 465-C1-ar.jpg, 465-C1-flow.jpg |
+| §2 B1 browse reminder | **Done, Inactive.** Shots: 465-B1-ar.jpg, 465-B1-flow.jpg |
+| §3 Delivered · process | **Done, Inactive.** New code plus 15 restock tag pairs. Shot: 465-delivered-flow.jpg |
+| §4 Daily 4c/s/m/d restock reminder | **Done, all 4 Inactive**, R1 AR/EN emails as Draft. Shots: 465-D4c-flow.jpg, 465-R1c-ar.jpg |
+| §5 Daily 5c/s/m/d restock follow-up | **Done, all 4 Inactive**, R2 AR/EN emails as Draft. Shot: 465-D5d-flow.jpg |
+| §6 Judge.me | **Checked; nothing needed changing.** Shots: 465-judgeme-timing.jpg, 465-judgeme-cooldown.jpg, 465-judgeme-publishing.jpg, 465-judgeme-email.jpg |
+| §7 Report and list screenshots | Done (this section) |
+
+### Notes
+
+- **C1 / B1:** wait 2 hours (C1) and 4 hours (B1). B1 checks the product handle in the order serum → sunscreen →
+  moisturizer → cleanser, then splits by locale. In both, the `bts-test` gate comes after the template's own checks,
+  because the template starts with them.
+- **Delivered · process:**
+  - Flow rejected `tools/flow/restock-dates.js` as given: one description in the output schema spans two lines. I
+    joined it onto one line in Flow. Please fix the file header the same way.
+  - Each tag pair (remove old/wait tags, then add the new due tag) hangs as a parallel branch under its metafield
+    update. Flow's "+" on a step that already has a step below it starts a new branch; it can't insert in between.
+    The result is the same.
+  - On sunscreen update 3, `bts-test` was ticked by mistake in the remove list. I unticked it before applying.
+- **Queries and tags with Liquid:** Flow accepted Liquid (`{{ scheduledAt | date: … }}`, `date_minus`, `date_plus`) in
+  the customer query and in tag names. I pasted the queries instead of typing them, because the editor auto-closes
+  `{{`. I checked both ends of every query by zoom.
+- **Daily 5:** built by duplicating Daily 4d, deleting its "Add customer tags" step and reconnecting the locale
+  condition. I added `bts-r2-X-wait` to the gate and to the True-branch remove step. Duplicates lose their emails, so
+  every R2 email was set up fresh: Blank template → Custom Liquid → paste.
+- **Clipboard:** once, something else on the Mac replaced the clipboard. The Daily 4m query got the wrong text. I
+  cleared it, copied again and checked it. After that I copied each file right before pasting.
+- **Wrong template, once:** on Daily 4d's Arabic step the template search hadn't filtered yet, and the
+  "Abandoned browse" template was picked. The step can't change template, so I deleted it and added a new one with
+  Blank. The draft email made by the deleted step may still exist in Messaging. It isn't attached to anything and can't
+  send. Delete it by hand if you see it.
+- **Judge.me:**
+  - Domestic orders: after fulfilled, 18 days, no reminders.
+  - Request cooldown: "Limit by frequency", 30 days. This was set since the last round; I only checked it.
+  - Auto-publish is on for every rating. The rating, verification and sentiment rules are paid and stay greyed out at
+    "Publish all reviews automatically", so there is no "4–5 only" gating.
+  - "Verified buyers only" isn't offered on the free plan.
+  - The email body has the English and Arabic lines from `judgeme-setup.md` §3.
+  - No reply-to setting, the logo and the paid styling are unchanged from the earlier round (see "§7 Judge.me" above).
+  - No sample email was sent.
