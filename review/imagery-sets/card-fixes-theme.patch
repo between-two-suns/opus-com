@@ -25,6 +25,49 @@ index 0672ed4..725db3a 100644
 +@media (max-width: 989px) {
 +  .pdp__gallery .gallery__slide--set .set-visual--photo { object-fit: contain; object-position: 50% 50% !important; }
 +}
+diff --git a/theme/sections/bundles.liquid b/theme/sections/bundles.liquid
+index 97f5997..53085bd 100644
+--- a/theme/sections/bundles.liquid
++++ b/theme/sections/bundles.liquid
+@@ -12,10 +12,27 @@
+   if text == blank
+     assign text = 'sections.bundles.text' | t | replace: '&amp;', '&'
+   endif
++  comment
++    A row of stock-ups only (Sets page): its own short "Stock up" heading, no intro text or skin-check link.
++  endcomment
++  assign bs_stock = false
++  assign bs_first = section.blocks.first.settings.product
++  if bs_first != blank and bs_first.handle contains '-stock-up'
++    assign bs_stock = true
++    if section.settings.heading == blank
++      assign heading = 'bundles.stock_heading' | t | replace: '&amp;', '&'
++    endif
++  endif
+ -%}
+-<section class="section bundles" id="sets" data-tone="lilac" aria-labelledby="BundlesTitle-{{ section.id }}">
++<section class="section bundles{% if bs_stock %} bundles--stock{% endif %}" id="{% if bs_stock %}stock-up{% else %}sets{% endif %}" data-tone="lilac" aria-labelledby="BundlesTitle-{{ section.id }}">
+   <div class="container">
+-    {%- unless section.settings.hide_head -%}
++    {%- if bs_stock and section.settings.hide_head != true -%}
++    <div class="section-head">
++      <div class="section-head__text">
++        <h2 class="t-display-l" id="BundlesTitle-{{ section.id }}">{{ heading | escape }}</h2>
++      </div>
++    </div>
++    {%- elsif section.settings.hide_head != true -%}
+     <div class="section-head">
+       <div class="section-head__text">
+         <p class="t-eyebrow">{% if section.settings.t_sections_bundles_eyebrow != blank %}{{ section.settings.t_sections_bundles_eyebrow }}{% else %}{{ 'sections.bundles.eyebrow' | t }}{% endif %}</p>
+@@ -31,7 +48,7 @@
+     </div>
+     {%- else -%}
+       <h2 class="visually-hidden" id="BundlesTitle-{{ section.id }}">{{ heading | escape }}</h2>
+-    {%- endunless -%}
++    {%- endif -%}
+ 
+     {%- comment -%}
+       Highest price first, whatever order the blocks are in (DECISIONS 240): each set becomes "price|handle" with the
 diff --git a/theme/sections/header.liquid b/theme/sections/header.liquid
 index 5b49337..311af8d 100644
 --- a/theme/sections/header.liquid
@@ -196,3 +239,44 @@ index d975bf0..3ea7d09 100644
    {%- endif -%}
    {%- if sv_wide -%}<picture><source media="(min-width: 990px)" srcset="{% assign sv_wws = '800,1000,1200,1600,2000' | split: ',' %}{% for w in sv_wws %}{{ sv_wide | image_url: width: w }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="60vw">{%- endif -%}
    {%- if priority -%}
+diff --git a/theme/templates/page.sets.json b/theme/templates/page.sets.json
+index 1bdbfe2..64635e4 100644
+--- a/theme/templates/page.sets.json
++++ b/theme/templates/page.sets.json
+@@ -102,11 +102,36 @@
+         "show_contact": true,
+         "schema": false
+       }
++    },
++    "stockups": {
++      "type": "bundles",
++      "blocks": {
++        "stock_1": {
++          "type": "bundle",
++          "settings": {
++            "product": "spf-stock-up"
++          }
++        },
++        "stock_2": {
++          "type": "bundle",
++          "settings": {
++            "product": "serum-stock-up"
++          }
++        }
++      },
++      "block_order": [
++        "stock_1",
++        "stock_2"
++      ],
++      "settings": {
++        "hide_head": false
++      }
+     }
+   },
+   "order": [
+     "hero",
+     "bundles",
++    "stockups",
+     "builder",
+     "faq"
+   ]

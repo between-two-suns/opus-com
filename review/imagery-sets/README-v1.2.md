@@ -26,3 +26,8 @@
 - bts-r2w-<handle>.jpg (2400x1600, 3:2) for the Full Ritual, Night Ritual and Trio, from the uncropped originals; set-visual serves them to laptop set cards (min-width 990px).
 - mega-set-fig.liquid (laptop Shop menu) now uses bts-r2sq, then bts-r2, then the old photo.
 - Tested locally and on the real Version 1.2 preview (laptop + emulated iPhone 13). Live theme untouched.
+
+## 2026-12-16: Stock up row on the Sets page
+- templates/page.sets.json: new "stockups" section (type bundles) after the sets, with SPF Stock-Up and Serum Stock-Up.
+- sections/bundles.liquid: a section whose first block is a stock-up gets the short heading from the existing locale key bundles.stock_heading (English "Stock up", Arabic present), no intro text, id "stock-up".
+- Tested locally and on the real Version 1.2 preview, English and Arabic, laptop and emulated iPhone 13. Live theme untouched.
