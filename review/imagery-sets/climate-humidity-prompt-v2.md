@@ -11,11 +11,11 @@ THE MOMENT. A young Egyptian woman, early 20s, wavy dark shoulder-length hair da
 
 THE HUMIDITY. It shows on her, not in the air: damp hair, frizzy strands, dewy skin and droplets on the bottle. The air itself is clear, with clean deep blue sky above her head.
 
-THE PRODUCT. Exact copy of Image 1, nothing redesigned: the same bottle shape, the same dropper cap, the same aqua colour, matte finish with a few mist droplets on it. Perfectly upright, not tilted, label facing the camera flat and fully lit. The wordmark and text are printed directly on the bottle exactly as in Image 2, with the bold white wordmark "BETWEEN TWO SUNS" and "Clarity Serum" crisp and correct. Smaller lines faithful or softly legible, never invented.
+THE PRODUCT. Exact copy of Image 1, nothing redesigned: the same bottle shape, the same dropper cap, the same aqua colour, matte finish with a few water droplets on it. Perfectly upright, not tilted, label facing the camera flat and fully lit. The wordmark and text are printed directly on the bottle exactly as in Image 2, with the bold white wordmark "BETWEEN TWO SUNS" and "Clarity Serum" crisp and correct. Smaller lines faithful or softly legible, never invented.
 
 SETTING. Deep cobalt-blue sky fills most of the background. Along the bottom fifth of the frame, soft: a pale weathered seafront railing and a wide band of bright turquoise Mediterranean sea. No buildings, no signs, no writing, no logos, no people, no palm trees.
 
-LIGHT. Hard bright midday sun from the upper left lights the spray and her damp hair; a white bounce reflector in front lights her face and the bottle so the label reads clearly.
+LIGHT. Hard bright midday sun from the upper left lights her damp hair and the droplets on her skin; a white bounce reflector in front lights her face and the bottle so the label reads clearly.
 
 CAMERA. Chest-up framing, low angle looking up, 28mm lens, f/8, everything sharp. Her face and the bottle sit in the central two-thirds of the frame, the bottle slightly left of centre, her face slightly right, with clear sky above her head. The top-left corner is plain blue sky. Fine film grain, natural saturated colour, real skin texture, photographed, not CGI.
 
