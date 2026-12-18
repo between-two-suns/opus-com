@@ -16,3 +16,5 @@ Other tabs (consensus): vary expression (only Heat laughs), vary hair and wardro
 Series rules: product nearest the lens, one hard sun, at least 40% blue sky, same grain, gold hoops.
 
 Not adopted: "paste the real label in afterwards" (owner rejected hand-patched labels).
+
+Owner decision 2026-12-18: Heat take 2 APPROVED as is (no retake).
