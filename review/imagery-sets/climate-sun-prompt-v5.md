@@ -17,3 +17,5 @@ CAMERA. Low angle looking up, 28mm lens, f/8, everything sharp. The bottle sits 
 
 Avoid: a different bottle shape, squat bottle, flip cap, cream or white label panel, thin or serif wordmark, sun icon on the label, tilted bottle, bottle in silhouette, starburst, streaky lens flare, a sun disc visible beside the bottle, big toothy grin, curly hair, sunglasses, extra fingers, a second bottle, any other product or brand, any text other than the label, misspelled label text, glossy plastic, airbrushed skin, neon colours, headscarf, strappy top, watermark.
 ```
+
+Owner decision 2026-12-18: Sun take 5 APPROVED. Sky extension tried: adding sky at top pushes her chin out of the phone crop, so the unshifted original is kept (cap touches the phone crop edge, nothing cut).
